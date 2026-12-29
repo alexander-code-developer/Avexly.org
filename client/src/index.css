@@ -1,42 +1,82 @@
 @import "tailwindcss";
 
 @theme {
+  /* ─── 1. FONDOS (Backgrounds) ─── */
+  /* Fondo base: un blanco cálido ligeramente rosado, muy limpio */
+  --color-bg-base: #FDF8F6;
+  /* Superficie de tarjetas: blanco puro para contraste sutil */
+  --color-bg-surface: #FFFFFF;
+  /* Elevado: un crema muy suave para hovers/inputs */
+  --color-bg-elevated: #F7EFEC;
+
+  /* ─── 2. TEXTOS (Typography) ─── */
+  /* Texto principal: vino oscuro casi negro, elegante */
+  --color-text-main: #2B1B1E;
+  /* Texto secundario: gris cálido con matiz vino */
+  --color-text-muted: #7A6A6D;
+  /* Texto sutil: gris rosado muy suave */
+  --color-text-subtle: #B8A8AB;
+
+  /* ─── 3. BORDES (Borders) ─── */
+  /* Bordes blancos/rosados muy sutiles (look minimalista) */
+  --color-border-main: #F0E4E1;
+  /* Bordes en hover: vino pastel */
+  --color-border-hover: #D9B8BC;
+
+  /* ─── 4. MARCA Y ACENTOS (Brand & Accents) ─── */
+  /* Vino principal (botones CTA, links, iconos activos) */
+  --color-brand-main: #7B2D3E;
+  /* Vino más claro para hover */
+  --color-brand-hover: #9B4458;
+  /* Éxito: verde salvia pastel (nada fosforescente) */
+  --color-brand-success: #8FA68E;
+  /* Error: terracota suave */
+  --color-brand-error: #C77B6B;
+
+  /* Acentos pastel adicionales para variedad */
+  --color-accent-rose: #E8C4C9;
+  --color-accent-sage: #C9D6C4;
+  --color-accent-cream: #F3E6D8;
+  --color-accent-mauve: #D4B8C0;
+
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
-  
-  --color-primary: #3b82f6;
-  --color-secondary: #8b5cf6;
-  --color-dark: #0f172a;
-  --color-darker: #020617;
+
+  --color-primary: #7B2D3E;
+  --color-secondary: #B08A8F;
+  --color-dark: #2B1B1E;
+  --color-darker: #1A1012;
+}
+
+body {
+  background-color: var(--color-bg-base);
+  color: var(--color-text-main);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
   }
-  
+
   body {
-    @apply bg-gradient-to-br from-darker to-dark text-white;
+    @apply bg-bg-base text-text-main;
     font-family: var(--font-sans);
   }
 }
 
 @layer components {
   .glass-effect {
-    @apply backdrop-blur-md bg-white/10 border border-white/20;
+    @apply backdrop-blur-md bg-white/60 border border-border-main;
   }
-  
+
   .gradient-text {
-    @apply bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-brand-main to-accent-mauve bg-clip-text text-transparent;
   }
 }
 
-
-
-
-
-
-/*Aditional Css */
+/* Animaciones adicionales */
 @keyframes float {
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-20px); }
@@ -48,32 +88,16 @@
 }
 
 @keyframes slideDown {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
-.animate-float {
-  animation: float 3s ease-in-out infinite;
-}
+.animate-float { animation: float 3s ease-in-out infinite; }
+.animate-blink { animation: blink 1s step-end infinite; }
+.animate-slideDown { animation: slideDown 0.3s ease-out; }
 
-.animate-blink {
-  animation: blink 1s step-end infinite;
-}
-
-.animate-slideDown {
-  animation: slideDown 0.3s ease-out;
-}
-
-
-/*Library*/
 @keyframes scan {
-  0% { transform: translateY(-100%); opacity: 0; }
-  50% { opacity: 1; }
+  0%   { transform: translateY(-100%); opacity: 0; }
+  50%  { opacity: 1; }
   100% { transform: translateY(500%); opacity: 0; }
 }

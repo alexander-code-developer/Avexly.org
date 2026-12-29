@@ -12,17 +12,13 @@ const Projects = () => {
   const [isMobile, setIsMobile] = useState(false);
   const [activeCardId, setActiveCardId] = useState(null);
 
-  // Detectar dispositivo móvil
   useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 1024);
-    };
+    const checkMobile = () => setIsMobile(window.innerWidth < 1024);
     checkMobile();
     window.addEventListener('resize', checkMobile);
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
-  // Extraer todos los filtros únicos del JSON
   const allFilters = useMemo(() => {
     const techs = new Set(['All']);
     data.projects.forEach(project => {
@@ -32,70 +28,57 @@ const Projects = () => {
     return Array.from(techs).sort();
   }, []);
 
-  // Filtrar proyectos
   const filteredProjects = useMemo(() => {
     if (activeFilter === 'All') return data.projects;
-    return data.projects.filter(project => 
+    return data.projects.filter(project =>
       project.category === activeFilter || project.tech.includes(activeFilter)
     );
   }, [activeFilter]);
 
-  // Handlers
-  
-const handleCardClick = (project) => {
-  setActiveCardId(null); 
-  setSelectedProject(project);
-};
+  const handleCardClick = (project) => {
+    setActiveCardId(null);
+    setSelectedProject(project);
+  };
 
-  
-const handleInfoClick = (project, e) => {
-  e.stopPropagation();
-  setActiveCardId(null); 
-  setSelectedProject(project);
-};
+  const handleInfoClick = (project, e) => {
+    e.stopPropagation();
+    setActiveCardId(null);
+    setSelectedProject(project);
+  };
 
   const handleMouseEnter = (projectId) => {
-    if (!isMobile) {
-      setActiveCardId(projectId);
-    }
+    if (!isMobile) setActiveCardId(projectId);
   };
 
   const handleMouseLeave = () => {
-    if (!isMobile) {
-      setActiveCardId(null);
-    }
+    if (!isMobile) setActiveCardId(null);
   };
 
   const handleMobileActivate = (projectId, e) => {
-  if (isMobile) {
-    e.stopPropagation();
-    if (activeCardId === projectId) {
-      handleCardClick(data.projects.find(p => p.id === projectId));
-    } else {
-      setActiveCardId(projectId);
+    if (isMobile) {
+      e.stopPropagation();
+      if (activeCardId === projectId) {
+        handleCardClick(data.projects.find(p => p.id === projectId));
+      } else {
+        setActiveCardId(projectId);
+      }
     }
-  }
-};
-
-  const handleResetFilter = () => {
-    setActiveFilter('All');
   };
 
-
-
+  const handleResetFilter = () => setActiveFilter('All');
 
   return (
-    <section className="min-h-screen pt-24 pb-20 px-4 md:px-6 bg-gradient-to-br from-[#020617] via-[#0a0f2a] to-[#020617] antialiased">
+    <section className="min-h-screen pt-24 pb-20 px-4 md:px-6 bg-bg-base antialiased">
       <div className="max-w-7xl mx-auto">
         <ProjectsHeader />
-        
-        <ProjectFilters 
+
+        <ProjectFilters
           filters={allFilters}
           activeFilter={activeFilter}
           onFilterChange={setActiveFilter}
           isMobile={isMobile}
         />
-        
+
         {filteredProjects.length > 0 ? (
           <ProjectsGrid
             projects={filteredProjects}
@@ -111,7 +94,7 @@ const handleInfoClick = (project, e) => {
           <EmptyState onResetFilter={handleResetFilter} />
         )}
       </div>
-      
+
       {selectedProject && (
         <ProjectModal
           project={selectedProject}

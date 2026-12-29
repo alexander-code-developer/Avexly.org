@@ -1,6 +1,4 @@
-// components/ui/CodeBlock.jsx
 import { useState } from 'react';
-import { motion } from 'framer-motion';
 import { FaCopy, FaCheckDouble } from 'react-icons/fa';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism';
@@ -15,19 +13,20 @@ export const CodeBlock = ({ title, code, language }) => {
   };
 
   return (
-    <div className="rounded-xl border border-slate-700 overflow-hidden bg-slate-950">
-      <div className="flex justify-between items-center px-4 py-3 bg-slate-800/50 border-b border-slate-700">
+    <div className="overflow-hidden rounded-xl border border-border-main bg-[#1A1012]">
+      <div className="flex items-center justify-between border-b border-white/10 bg-[#2B1B1E] px-4 py-3">
         <div className="flex gap-1.5">
-          <div className="w-2.5 h-2.5 rounded-full bg-red-500" />
-          <div className="w-2.5 h-2.5 rounded-full bg-yellow-500" />
-          <div className="w-2.5 h-2.5 rounded-full bg-green-500" />
+          <div className="h-2.5 w-2.5 rounded-full bg-accent-rose/70" />
+          <div className="h-2.5 w-2.5 rounded-full bg-accent-cream/70" />
+          <div className="h-2.5 w-2.5 rounded-full bg-accent-sage/70" />
         </div>
-        <span className="text-blue-400 font-mono text-xs">{title}</span>
+        <span className="font-mono text-xs text-accent-rose">{title}</span>
         <button
+          type="button"
           onClick={handleCopy}
-          className="flex items-center gap-1.5 px-3 py-1 rounded-md bg-slate-700 hover:bg-slate-600 text-white text-xs transition-colors"
+          className="flex items-center gap-1.5 rounded-md bg-white/10 px-3 py-1 text-xs text-white transition-colors hover:bg-white/20"
         >
-          {copied ? <FaCheckDouble className="text-emerald-400" /> : <FaCopy />}
+          {copied ? <FaCheckDouble className="text-brand-success" /> : <FaCopy />}
           {copied ? 'Copiado' : 'Copiar'}
         </button>
       </div>

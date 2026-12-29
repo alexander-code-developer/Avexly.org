@@ -5,17 +5,15 @@ import SocialSidebar from '../components/SocialSidebar';
 
 const Layout = () => {
   const location = useLocation();
-  
-  
   const isLibraryRoute = location.pathname.startsWith('/library');
 
   return (
-    <div className="relative overflow-x-hidden bg-[#020617]">
+    <div className="relative overflow-x-hidden bg-bg-base">
       <Navbar />
-      
+
       {/* Solo mostramos el Sidebar de redes si NO estamos en la librería */}
       {!isLibraryRoute && <SocialSidebar />}
-      
+
       <main className="relative z-10">
         <Outlet />
       </main>

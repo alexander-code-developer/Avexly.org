@@ -1,19 +1,23 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Code2, Sparkles, ChevronRight } from 'lucide-react';
-import data from "../data/avexly.json";
+import { Menu, X, Code2, ArrowUpRight, ChevronRight } from 'lucide-react';
+
+const navLinks = [
+  { path: '/', label: 'Home' },
+  { path: '/projects', label: 'Projects' },
+  { path: '/about', label: 'About' },
+  { path: '/howWorking', label: 'How Working' },
+  { path: '/library', label: 'Library' },
+];
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [activeIndicator, setActiveIndicator] = useState({ left: 0, width: 0 });
   const location = useLocation();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
+    const handleScroll = () => setIsScrolled(window.scrollY > 20);
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -22,99 +26,91 @@ const Navbar = () => {
     setIsOpen(false);
   }, [location]);
 
-  // Actualizar indicador activo
-  useEffect(() => {
-    const activeLink = document.querySelector(`[data-path="${location.pathname}"]`);
-    if (activeLink) {
-      const { offsetLeft, offsetWidth } = activeLink;
-      setActiveIndicator({ left: offsetLeft, width: offsetWidth });
-    }
-  }, [location]);
-
   return (
     <>
-      {/* Espaciador para evitar que el contenido quede debajo */}
-      <div className={`transition-all duration-700 ${isScrolled ? 'h-20' : 'h-28'}`} />
-      
-      <header className={`
-        fixed top-0 left-0 w-full transition-all duration-700 ease-out
-        z-[9999] px-4 md:px-0
-        ${isScrolled ? 'py-2' : 'py-4'}
-      `}>
-        <div className="max-w-6xl mx-auto">
-          <motion.nav 
-            initial={{ y: -100, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.6, type: "spring", stiffness: 100 }}
-            className={`
-              relative flex justify-between items-center transition-all duration-700
-              px-4 md:px-6 py-2 rounded-2xl md:rounded-full border
-              ${isScrolled 
-                ? 'bg-black/80 backdrop-blur-2xl border-white/10 shadow-2xl shadow-black/50' 
-                : 'bg-black/40 backdrop-blur-md border-white/5'}
-            `}
-          >
-            {/* Logo */}
-            <Link to="/" className="relative group">
-              <div className="absolute -inset-3 bg-blue-500/20 blur-xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-              <div className="relative flex items-center gap-2">
-                <div className="relative">
-                  <Code2 className="w-7 h-7 text-blue-400 relative z-10" />
-                  <div className="absolute inset-0 bg-blue-500/30 blur-md rounded-full group-hover:blur-xl transition-all duration-500" />
-                </div>
-                <div className="flex items-baseline">
-                  <span className="text-xl font-bold tracking-wider text-white">AVE</span>
-                  <span className="text-xl font-bold bg-gradient-to-r from-blue-400 via-cyan-400 to-blue-500 bg-clip-text text-transparent animate-gradient ml-0.5">
-                    XLY
-                  </span>
-                </div>
-              </div>
-            </Link>
+      {/* Espaciador dinámico */}
+      <div className={`transition-all duration-500 ${isScrolled ? 'h-16' : 'h-20'}`} />
 
-            {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center gap-1">
-              {/* Indicador de navegación activa */}
-              <motion.div
-                className="absolute h-8 bg-blue-500/10 rounded-full border border-blue-500/20 backdrop-blur-sm"
-                initial={false}
-                animate={{ left: activeIndicator.left, width: activeIndicator.width }}
-                transition={{ type: "spring", stiffness: 500, damping: 30 }}
-                style={{ top: 'calc(50% - 16px)' }}
-              />
-              
-              {navLinks.map((link) => {
-                const isActive = location.pathname === link.path;
-                return (
-                  <Link
-                    key={link.path}
-                    to={link.path}
-                    data-path={link.path}
-                    className={`
-                      relative px-5 py-2 text-sm font-medium tracking-wide transition-all duration-500
-                      ${isActive 
-                        ? 'text-blue-400' 
-                        : 'text-gray-400 hover:text-white'
-                      }
-                    `}
-                  >
-                    <span className="relative z-10">{link.label}</span>
-                    {isActive && (
-                      <motion.div
-                        layoutId="activeGlow"
-                        className="absolute inset-0 bg-blue-500/20 rounded-full blur-md"
-                        transition={{ type: "spring", stiffness: 500, damping: 30 }}
-                      />
-                    )}
-                  </Link>
-                );
-              })}
+      <header
+        className={`
+          fixed top-0 left-0 w-full z-[9999] transition-all duration-500 ease-out
+          bg-brand-main border-b
+          ${
+            isScrolled
+              ? 'h-16 border-white/15 shadow-[0_8px_30px_-15px_rgba(0,0,0,0.45)]'
+              : 'h-20 border-white/10'
+          }
+        `}
+      >
+        <div className="w-full h-full px-6 md:px-10 lg:px-12 flex items-center justify-between">
+          {/* ZONA 1: Logo */}
+          <Link to="/" className="relative group flex items-center gap-2.5 shrink-0">
+            <div className="relative flex items-center justify-center w-9 h-9 rounded-xl bg-white/10 border border-white/15 group-hover:border-white/30 group-hover:bg-white/15 transition-all duration-300">
+              <Code2 className="w-5 h-5 text-white relative z-10" />
+              <div className="absolute inset-0 bg-accent-rose/20 blur-md rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             </div>
+            <div className="flex items-baseline tracking-wider">
+              <span className="text-xl font-bold text-white">AVE</span>
+              <span className="text-xl font-bold bg-gradient-to-r from-accent-rose to-white bg-clip-text text-transparent ml-0.5">
+                XLY
+              </span>
+            </div>
+          </Link>
+
+          {/* ZONA 2: Desktop Navigation (Centrada) */}
+          <nav className="hidden md:flex items-center gap-1 p-1 rounded-full bg-white/[0.04] border border-white/10">
+            {navLinks.map((link) => {
+              const isActive =
+                link.path === '/'
+                  ? location.pathname === '/'
+                  : location.pathname.startsWith(link.path);
+
+              return (
+                <Link
+                  key={link.path}
+                  to={link.path}
+                  className={`
+                    relative px-4 lg:px-5 py-1.5 text-sm font-medium tracking-wide rounded-full transition-colors duration-300
+                    ${isActive ? 'text-white' : 'text-white/65 hover:text-white'}
+                  `}
+                >
+                  {isActive && (
+                    <motion.div
+                      layoutId="activeNavPill"
+                      transition={{ type: 'spring', stiffness: 450, damping: 32 }}
+                      className="absolute inset-0 rounded-full bg-white/15 border border-white/20 shadow-[0_0_20px_rgba(255,255,255,0.08)]"
+                    />
+                  )}
+                  <span className="relative z-10">{link.label}</span>
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* ZONA 3: Acción derecha (CTA) + Botón móvil */}
+          <div className="flex items-center gap-3 shrink-0">
+            <Link
+              to="/contact"
+              className={`
+                hidden md:inline-flex items-center gap-1.5 px-5 py-2 rounded-full text-sm font-medium
+                transition-all duration-300 group
+                ${
+                  location.pathname === '/contact'
+                    ? 'bg-white text-brand-main shadow-[0_0_25px_rgba(255,255,255,0.25)]'
+                    : 'bg-white/10 text-white border border-white/20 hover:bg-white hover:text-brand-main'
+                }
+              `}
+            >
+              <span>Contact</span>
+              <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
 
             {/* Mobile Menu Button */}
             <motion.button
-              whileTap={{ scale: 0.95 }}
+              whileTap={{ scale: 0.94 }}
               onClick={() => setIsOpen(!isOpen)}
-              className="md:hidden relative w-10 h-10 flex items-center justify-center rounded-xl bg-white/5 border border-white/10 hover:bg-blue-500/20 hover:border-blue-500/30 transition-all duration-300"
+              aria-label="Toggle menu"
+              className="md:hidden relative w-10 h-10 flex items-center justify-center rounded-xl bg-white/10 border border-white/20 hover:bg-white/20 transition-colors"
             >
               <AnimatePresence mode="wait">
                 {isOpen ? (
@@ -123,9 +119,9 @@ const Navbar = () => {
                     initial={{ rotate: -90, opacity: 0 }}
                     animate={{ rotate: 0, opacity: 1 }}
                     exit={{ rotate: 90, opacity: 0 }}
-                    transition={{ duration: 0.2 }}
+                    transition={{ duration: 0.18 }}
                   >
-                    <X className="w-5 h-5 text-blue-400" />
+                    <X className="w-5 h-5 text-white" />
                   </motion.div>
                 ) : (
                   <motion.div
@@ -133,87 +129,64 @@ const Navbar = () => {
                     initial={{ rotate: 90, opacity: 0 }}
                     animate={{ rotate: 0, opacity: 1 }}
                     exit={{ rotate: -90, opacity: 0 }}
-                    transition={{ duration: 0.2 }}
+                    transition={{ duration: 0.18 }}
                   >
-                    <Menu className="w-5 h-5 text-white/70" />
+                    <Menu className="w-5 h-5 text-white/85" />
                   </motion.div>
                 )}
               </AnimatePresence>
             </motion.button>
-          </motion.nav>
-
-          {/* Mobile Menu */}
-          <AnimatePresence>
-            {isOpen && (
-              <motion.div
-                initial={{ opacity: 0, y: -20, scale: 0.95 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -20, scale: 0.95 }}
-                transition={{ duration: 0.3, ease: "easeOut" }}
-                className="md:hidden absolute left-4 right-4 mt-4 overflow-hidden"
-              >
-                <div className="bg-black/90 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-2xl overflow-hidden">
-                  <div className="p-2">
-                    {navLinks.map((link, i) => {
-                      const isActive = location.pathname === link.path;
-                      return (
-                        <motion.div
-                          key={link.path}
-                          initial={{ opacity: 0, x: -20 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          transition={{ delay: i * 0.05 }}
-                        >
-                          <Link
-                            to={link.path}
-                            className={`
-                              flex items-center justify-between px-5 py-4 rounded-xl text-base font-medium transition-all duration-300
-                              ${isActive 
-                                ? 'bg-gradient-to-r from-blue-600/20 to-blue-500/10 text-blue-400 border border-blue-500/20' 
-                                : 'text-gray-300 hover:bg-white/5 hover:text-white'
-                              }
-                            `}
-                          >
-                            <span>{link.label}</span>
-                            {isActive && (
-                              <ChevronRight className="w-4 h-4 text-blue-400" />
-                            )}
-                          </Link>
-                        </motion.div>
-                      );
-                    })}
-                  </div>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
+          </div>
         </div>
-      </header>
 
-      {/* Agregar estilos de animación */}
-      <style>{`
-        @keyframes gradient {
-          0% { background-position: 0% 50%; }
-          50% { background-position: 100% 50%; }
-          100% { background-position: 0% 50%; }
-        }
-        
-        .animate-gradient {
-          background-size: 200% auto;
-          animation: gradient 2s linear infinite;
-        }
-      `}</style>
+        {/* Mobile Menu */}
+        <AnimatePresence>
+          {isOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.25, ease: 'easeOut' }}
+              className="md:hidden w-full bg-brand-main border-b border-white/15 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.5)]"
+            >
+              <div className="px-6 py-4 flex flex-col gap-1.5">
+                {[...navLinks, { path: '/contact', label: 'Contact' }].map((link, i) => {
+                  const isActive =
+                    link.path === '/'
+                      ? location.pathname === '/'
+                      : location.pathname.startsWith(link.path);
+
+                  return (
+                    <motion.div
+                      key={link.path}
+                      initial={{ opacity: 0, x: -12 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: i * 0.04 }}
+                    >
+                      <Link
+                        to={link.path}
+                        className={`
+                          flex items-center justify-between px-4 py-3.5 rounded-xl text-base font-medium transition-all duration-200
+                          ${
+                            isActive
+                              ? 'bg-white/15 text-white border border-white/20'
+                              : 'text-white/70 hover:bg-white/10 hover:text-white'
+                          }
+                        `}
+                      >
+                        <span>{link.label}</span>
+                        {isActive && <ChevronRight className="w-4 h-4 text-accent-rose" />}
+                      </Link>
+                    </motion.div>
+                  );
+                })}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </header>
     </>
   );
 };
-
-const navLinks = [
-  { path: '/', label: 'Home' },
-  { path: '/projects', label: 'Projects' },
-  { path: '/about', label: 'About', },
-  { path: '/howWorking', label: 'How Working'},
-  { path: '/contact', label: 'Contact', },
-  { path: '/library', label: 'Library', },
-  /*{ path: '/Certifications', label: 'Certifications'}*/
-];
 
 export default Navbar;

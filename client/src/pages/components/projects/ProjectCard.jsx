@@ -1,98 +1,121 @@
-import { FaGithub, FaExternalLinkAlt, FaInfoCircle, FaVideo, FaChartLine } from "react-icons/fa";
+// ProjectCard.jsx
+import {
+  FaGithub,
+  FaExternalLinkAlt,
+  FaInfoCircle,
+  FaVideo,
+  FaChartLine,
+} from "react-icons/fa";
 import GlassCard from "../../../components/ui/GlassCard";
 import TechBadge from "../../../components/ui/TechBadge";
 import { getTechIcon } from "../../../utils/icons";
 
-const ProjectCard = ({ 
-  project, 
-  index, 
-  isActive, 
-  isMobile, 
-  onCardClick, 
-  onInfoClick, 
-  onMouseEnter, 
+/* ────────────────────────────────────────────────────────────
+   CARD PRINCIPAL
+   ──────────────────────────────────────────────────────────── */
+const ProjectCard = ({
+  project,
+  index,
+  isActive,
+  isMobile,
+  onCardClick,
+  onInfoClick,
+  onMouseEnter,
   onMouseLeave,
-  onMobileActivate 
+  onMobileActivate,
 }) => {
   const techInfo = getTechIcon(project.category);
   const IconComponent = techInfo.icon;
 
   return (
-    <div 
+    <div
       className="group relative animate-fade-in-up"
       style={{ animationDelay: `${index * 100}ms` }}
       onMouseEnter={() => onMouseEnter(project.id)}
       onMouseLeave={onMouseLeave}
     >
-      <GlassCard 
-        className={`!p-0 cursor-pointer h-full transition-all duration-500 border ${
-          isActive 
-            ? 'border-blue-500/60 shadow-2xl shadow-blue-500/20 scale-[1.02]' 
-            : 'border-slate-800/50 hover:border-blue-500/40 hover:shadow-2xl hover:shadow-blue-500/10 hover:-translate-y-2'
-        } overflow-hidden`}
+      <GlassCard
+        className={`!p-0 h-full cursor-pointer overflow-hidden border transition-all duration-500 ${
+          isActive
+            ? 'scale-[1.02] border-brand-main/50 shadow-[0_20px_50px_-25px_rgba(123,45,62,0.4)]'
+            : 'border-border-main hover:-translate-y-2 hover:border-brand-main/30 hover:shadow-[0_20px_50px_-25px_rgba(123,45,62,0.3)]'
+        }`}
         onClick={() => onCardClick(project)}
       >
-        {/* Contenedor de Imagen o Video de Cloudinary */}
-        <div className="relative h-48 sm:h-52 md:h-56 overflow-hidden bg-gradient-to-br from-slate-800 to-slate-900">
-          
-          {/* Lógica de Video: Se activa cuando isActive es true */}
+        {/* ─── MEDIA (imagen / video / fallback) ─── */}
+        <div className="relative h-48 overflow-hidden bg-bg-elevated sm:h-52 md:h-56">
           {isActive && project.video ? (
-  <video
-    src={project.video}
-    autoPlay
-    loop
-    playsInline
-    muted={true} // <--- CAMBIO: Mantenlo muteado en la rejilla
-    className="w-full h-full object-cover animate-fade-in transition-all duration-700"
-  />
+            <video
+              src={project.video}
+              autoPlay
+              loop
+              playsInline
+              muted
+              className="h-full w-full animate-fade-in object-cover transition-all duration-700"
+            />
           ) : project.image ? (
-            <img 
-              src={project.image} 
+            <img
+              src={project.image}
               alt={project.title}
               loading="lazy"
-              className={`w-full h-full object-cover transition-all duration-700 ${
+              className={`h-full w-full object-cover transition-all duration-700 ${
                 isActive ? 'scale-110' : 'group-hover:scale-110'
               }`}
             />
           ) : (
-            <div className="w-full h-full flex items-center justify-center">
-              <IconComponent className="text-6xl text-slate-600" />
+            <div className="flex h-full w-full items-center justify-center">
+              <IconComponent className="text-6xl text-text-subtle" />
             </div>
           )}
-          
-          {/* Overlay gradiente */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#020617] via-transparent to-transparent opacity-60 pointer-events-none" />
-          
+
+          {/* Overlay gradiente sutil (oscuro abajo para legibilidad) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-text-main/50 via-transparent to-transparent opacity-70"
+          />
+
           {/* Categoría flotante */}
-          <div className={`absolute top-3 left-3 flex items-center gap-1.5 px-2.5 py-1 bg-black/60 backdrop-blur-md rounded-full border border-white/10 transition-all duration-300 z-10 ${
-            isActive ? 'scale-110 bg-blue-600/80' : ''
-          }`}>
-            <IconComponent className={`text-[10px] ${techInfo.color}`} />
-            <span className="text-[9px] font-bold text-white uppercase tracking-wider">
+          <div
+            className={`absolute left-3 top-3 z-10 flex items-center gap-1.5 rounded-full border px-2.5 py-1 backdrop-blur-md transition-all duration-300 ${
+              isActive
+                ? 'scale-110 border-brand-main bg-brand-main text-white'
+                : 'border-border-main bg-bg-surface/90 text-text-main'
+            }`}
+          >
+            <IconComponent
+              className={`text-[10px] ${
+                isActive ? 'text-white' : 'text-brand-main'
+              }`}
+            />
+            <span className="text-[9px] font-bold uppercase tracking-wider">
               {project.category}
             </span>
           </div>
-          
+
           {/* Indicador de video */}
           {project.video && (
-            <div className="absolute bottom-3 left-3 flex items-center gap-1.5 px-2 py-1 bg-black/60 backdrop-blur-md rounded-full border border-white/10 z-10">
-              <FaVideo className={`text-[10px] ${isActive ? 'text-red-500 animate-pulse' : 'text-red-400'}`} />
-              <span className="text-[9px] font-medium text-white">Demo</span>
+            <div className="absolute bottom-3 left-3 z-10 flex items-center gap-1.5 rounded-full border border-border-main bg-bg-surface/90 px-2 py-1 backdrop-blur-md">
+              <FaVideo
+                className={`text-[10px] ${
+                  isActive ? 'animate-pulse text-brand-error' : 'text-brand-error/80'
+                }`}
+              />
+              <span className="text-[9px] font-medium text-text-main">Demo</span>
             </div>
           )}
-          
+
           {/* Botones flotantes */}
-          <ProjectCardButtons 
-            project={project} 
-            isActive={isActive} 
-            isMobile={isMobile} 
+          <ProjectCardButtons
+            project={project}
+            isActive={isActive}
+            isMobile={isMobile}
             onInfoClick={onInfoClick}
           />
-          
+
           {/* Overlay táctil para móvil */}
           {isMobile && (
             <div
-              className="absolute inset-0 z-5"
+              className="absolute inset-0 z-[5]"
               onClick={(e) => {
                 e.stopPropagation();
                 onMobileActivate(project.id, e);
@@ -101,53 +124,66 @@ const ProjectCard = ({
             />
           )}
         </div>
-        
-        {/* Contenido de la tarjeta */}
-        <ProjectCardContent project={project} isActive={isActive} isMobile={isMobile} />
+
+        {/* ─── CONTENIDO ─── */}
+        <ProjectCardContent
+          project={project}
+          isActive={isActive}
+          isMobile={isMobile}
+        />
       </GlassCard>
     </div>
   );
 };
 
-// Subcomponente: Botones flotantes
+/* ────────────────────────────────────────────────────────────
+   BOTONES FLOTANTES (GitHub / Demo / Info)
+   ──────────────────────────────────────────────────────────── */
 const ProjectCardButtons = ({ project, isActive, isMobile, onInfoClick }) => {
+  const showButtons = isMobile
+    ? 'opacity-100'
+    : `opacity-0 group-hover:opacity-100 translate-x-4 group-hover:translate-x-0 ${
+        isActive ? 'opacity-100 translate-x-0' : ''
+      }`;
+
   return (
-    <div className={`absolute top-3 right-3 flex gap-2 transition-all duration-300 z-20 ${
-      isMobile 
-        ? `opacity-100 ${isActive ? 'translate-x-0' : 'translate-x-0'}` 
-        : `opacity-0 group-hover:opacity-100 translate-x-4 group-hover:translate-x-0 ${isActive ? 'opacity-100 translate-x-0' : ''}`
-    }`}>
+    <div
+      className={`absolute right-3 top-3 z-20 flex gap-2 transition-all duration-300 ${showButtons}`}
+    >
       {project.github && project.github !== '#' && (
         <a
           href={project.github}
           target="_blank"
           rel="noopener noreferrer"
           onClick={(e) => e.stopPropagation()}
-          className="p-2 bg-black/70 backdrop-blur-md text-white rounded-lg hover:bg-blue-600 transition-all duration-200 border border-white/10 active:scale-95 hover:scale-110"
           aria-label="Ver código en GitHub"
+          className="rounded-lg border border-border-main bg-bg-surface/95 p-2 text-text-main backdrop-blur-md transition-all duration-200 hover:scale-110 hover:bg-brand-main hover:text-white active:scale-95"
         >
           <FaGithub size={16} />
         </a>
       )}
+
       {project.demo && project.demo !== '#' && (
         <a
           href={project.demo}
           target="_blank"
           rel="noopener noreferrer"
           onClick={(e) => e.stopPropagation()}
-          className="p-2 bg-black/70 backdrop-blur-md text-white rounded-lg hover:bg-emerald-600 transition-all duration-200 border border-white/10 active:scale-95 hover:scale-110"
           aria-label="Ver demo en vivo"
+          className="rounded-lg border border-border-main bg-bg-surface/95 p-2 text-text-main backdrop-blur-md transition-all duration-200 hover:scale-110 hover:bg-brand-success hover:text-white active:scale-95"
         >
           <FaExternalLinkAlt size={14} />
         </a>
       )}
+
       <button
+        type="button"
         onClick={(e) => {
           e.stopPropagation();
           onInfoClick(project, e);
         }}
-        className="p-2 bg-black/70 backdrop-blur-md text-white rounded-lg hover:bg-purple-600 transition-all duration-200 border border-white/10 active:scale-95 hover:scale-110"
         aria-label="Más información"
+        className="rounded-lg border border-border-main bg-bg-surface/95 p-2 text-text-main backdrop-blur-md transition-all duration-200 hover:scale-110 hover:bg-brand-hover hover:text-white active:scale-95"
       >
         <FaInfoCircle size={16} />
       </button>
@@ -155,50 +191,57 @@ const ProjectCardButtons = ({ project, isActive, isMobile, onInfoClick }) => {
   );
 };
 
-// Subcomponente: Contenido de la tarjeta
+/* ────────────────────────────────────────────────────────────
+   CONTENIDO DE LA TARJETA
+   ──────────────────────────────────────────────────────────── */
 const ProjectCardContent = ({ project, isActive, isMobile }) => {
-  const getTechIconForBadge = (tech) => {
-    const techInfo = getTechIcon(tech);
-    return { icon: techInfo.icon, color: techInfo.color };
-  };
+  const maxTech = isMobile ? 3 : 4;
+  const visibleTech = project.tech.slice(0, maxTech);
+  const remaining = project.tech.length - maxTech;
 
   return (
-    <div className={`p-5 md:p-6 space-y-3 transition-all duration-300 ${
-      isActive ? 'bg-blue-500/5' : ''
-    }`}>
-      <h3 className={`text-lg md:text-xl font-bold tracking-tight transition-colors duration-300 ${
-        isActive ? 'text-blue-400' : 'text-white group-hover:text-blue-400'
-      }`}>
+    <div
+      className={`space-y-3 p-5 transition-all duration-300 md:p-6 ${
+        isActive ? 'bg-brand-main/5' : ''
+      }`}
+    >
+      {/* Título */}
+      <h3
+        className={`text-lg font-bold tracking-tight transition-colors duration-300 md:text-xl ${
+          isActive ? 'text-brand-main' : 'text-text-main group-hover:text-brand-main'
+        }`}
+      >
         {project.title}
       </h3>
-      
-      <p className="text-slate-400 text-xs md:text-sm leading-relaxed line-clamp-2">
+
+      {/* Descripción */}
+      <p className="line-clamp-2 text-xs leading-relaxed text-text-muted md:text-sm">
         {project.description}
       </p>
-      
+
       {/* Tecnologías */}
-      <div className="flex flex-wrap gap-1.5 pt-3 border-t border-slate-800/40">
-        {project.tech.slice(0, isMobile ? 3 : 4).map(tech => {
-          const { icon: TechIcon, color } = getTechIconForBadge(tech);
+      <div className="flex flex-wrap gap-1.5 border-t border-border-main pt-3">
+        {visibleTech.map((tech) => {
+          const techInfo = getTechIcon(tech);
           return (
-            <TechBadge 
-              key={tech} 
-              name={tech} 
-              icon={TechIcon} 
-              color={color}
+            <TechBadge
+              key={tech}
+              name={tech}
+              icon={techInfo.icon}
+              color={techInfo.color}
             />
           );
         })}
-        {project.tech.length > (isMobile ? 3 : 4) && (
-          <span className="text-[9px] md:text-[10px] text-slate-500 font-medium self-center px-2">
-            +{project.tech.length - (isMobile ? 3 : 4)}
+        {remaining > 0 && (
+          <span className="self-center px-2 text-[9px] font-medium text-text-subtle md:text-[10px]">
+            +{remaining}
           </span>
         )}
       </div>
-      
-      {/* Estadísticas rápidas */}
-      {project.features && project.features.length > 0 && (
-        <div className="flex items-center gap-3 pt-2 text-[10px] text-slate-500">
+
+      {/* Stats rápidas */}
+      {project.features?.length > 0 && (
+        <div className="flex items-center gap-3 pt-2 text-[10px] text-text-subtle">
           <span className="flex items-center gap-1">
             <FaChartLine size={10} />
             {project.features.length} features

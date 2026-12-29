@@ -10,7 +10,7 @@
       "description_1": "I am a developer focused on the <strong class='text-blue-400 font-semibold'>MERN Stack</strong>, passionate about creating software architecture that is as clean as it is functional.",
       "description_2": "My approach goes beyond just 'writing code'; it's about solving complex problems through scalable solutions, always prioritizing 'user experience and performance'.",
       "stats": [
-        { "value": "50+", "label": "Projects" },
+        { "value": "20+", "label": "Projects" },
         { "value": "1K+", "label": "Coffees" },
         { "value": "12+", "label": "Courses" },
         { "value": "8+", "label": "Certificates" }

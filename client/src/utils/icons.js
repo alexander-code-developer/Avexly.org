@@ -1,30 +1,30 @@
 // utils/icons.js
-import { 
-  FaGithub, 
-  FaExternalLinkAlt, 
-  FaInfoCircle, 
-  FaVideo, 
-  FaCode, 
+import {
+  FaGithub,
+  FaExternalLinkAlt,
+  FaInfoCircle,
+  FaVideo,
+  FaCode,
   FaChartLine,
   FaTimes,
   FaDesktop,
   FaRocket,
   FaAws,
-  FaRobot
+  FaRobot,
 } from "react-icons/fa";
 
-import { 
-  SiReact, 
-  SiNodedotjs, 
-  SiMongodb, 
-  SiTailwindcss, 
-  SiNextdotjs, 
-  SiTypescript, 
-  SiPostgresql, 
-  SiPrisma, 
-  SiStripe, 
+import {
+  SiReact,
+  SiNodedotjs,
+  SiMongodb,
+  SiTailwindcss,
+  SiNextdotjs,
+  SiTypescript,
+  SiPostgresql,
+  SiPrisma,
+  SiStripe,
   SiExpress,
-  SiTensorflow, 
+  SiTensorflow,
   SiRedis,
   SiJavascript,
   SiPython,
@@ -34,70 +34,76 @@ import {
   SiKubernetes,
   SiFirebase,
   SiGraphql,
-  SiRedux
+  SiRedux,
 } from "react-icons/si";
 
-// Mapa de íconos
+/* ────────────────────────────────────────────────────────────
+   MAPA DE ÍCONOS — colores 100% desde el @theme vino/pastel
+   ──────────────────────────────────────────────────────────── */
 export const ICON_MAP = {
-  // Frontend
-  "React": { icon: SiReact, color: "text-sky-400" },
-  "React Native": { icon: SiReact, color: "text-sky-500" },
-  "Next.js": { icon: SiNextdotjs, color: "text-white" },
-  "Tailwind": { icon: SiTailwindcss, color: "text-cyan-400" },
-  "TypeScript": { icon: SiTypescript, color: "text-blue-500" },
-  "JavaScript": { icon: SiJavascript, color: "text-yellow-400" },
-  "Redux": { icon: SiRedux, color: "text-purple-400" },
-  "Framer Motion": { icon: FaCode, color: "text-pink-400" },
-  
-  // Backend
-  "Node.js": { icon: SiNodedotjs, color: "text-green-500" },
-  "Express": { icon: SiExpress, color: "text-gray-400" },
-  "Python": { icon: SiPython, color: "text-blue-400" },
-  "Django": { icon: SiDjango, color: "text-green-600" },
-  "Flask": { icon: SiFlask, color: "text-gray-300" },
-  
-  // Bases de datos
-  "MongoDB": { icon: SiMongodb, color: "text-emerald-500" },
-  "PostgreSQL": { icon: SiPostgresql, color: "text-blue-300" },
-  "Prisma": { icon: SiPrisma, color: "text-white" },
-  "Redis": { icon: SiRedis, color: "text-red-500" },
-  
-  // DevOps & Cloud
-  "Docker": { icon: SiDocker, color: "text-blue-400" },
-  "Kubernetes": { icon: SiKubernetes, color: "text-blue-500" },
-  "AWS": { icon: FaAws, color: "text-orange-400" },
-  "Firebase": { icon: SiFirebase, color: "text-yellow-500" },
-  
-  // Payments
-  "Stripe": { icon: SiStripe, color: "text-indigo-400" },
-  
-  // APIs
-  "GraphQL": { icon: SiGraphql, color: "text-pink-500" },
-  
-  // AI/ML
-  "AI": { icon: SiTensorflow, color: "text-purple-400" },
-  
-  // Categorías
-  "Frontend": { icon: FaCode, color: "text-blue-400" },
-  "Backend": { icon: FaCode, color: "text-emerald-400" },
-  "Full Stack": { icon: SiExpress, color: "text-purple-400" },
-  
-  // Default
-  "default": { icon: FaCode, color: "text-slate-400" }
+  // ─── Frontend ───
+  "React":          { icon: SiReact,       color: "text-brand-main" },
+  "React Native":   { icon: SiReact,       color: "text-brand-hover" },
+  "Next.js":        { icon: SiNextdotjs,   color: "text-text-main" },
+  "Tailwind":       { icon: SiTailwindcss, color: "text-accent-mauve" },
+  "Tailwind CSS":   { icon: SiTailwindcss, color: "text-accent-mauve" },
+  "TypeScript":     { icon: SiTypescript,  color: "text-brand-hover" },
+  "JavaScript":     { icon: SiJavascript,  color: "text-accent-cream" },
+  "Redux":          { icon: SiRedux,       color: "text-accent-mauve" },
+  "Framer Motion":  { icon: FaCode,        color: "text-brand-hover" },
+
+  // ─── Backend ───
+  "Node.js":        { icon: SiNodedotjs,   color: "text-brand-success" },
+  "Express":        { icon: SiExpress,     color: "text-text-muted" },
+  "Python":         { icon: SiPython,      color: "text-brand-hover" },
+  "Django":         { icon: SiDjango,      color: "text-brand-success" },
+  "Flask":          { icon: SiFlask,       color: "text-text-muted" },
+
+  // ─── Bases de datos ───
+  "MongoDB":        { icon: SiMongodb,     color: "text-brand-success" },
+  "PostgreSQL":     { icon: SiPostgresql,  color: "text-brand-hover" },
+  "Prisma":         { icon: SiPrisma,      color: "text-text-main" },
+  "Redis":          { icon: SiRedis,       color: "text-brand-error" },
+
+  // ─── DevOps & Cloud ───
+  "Docker":         { icon: SiDocker,      color: "text-brand-hover" },
+  "Kubernetes":     { icon: SiKubernetes,  color: "text-brand-main" },
+  "AWS":            { icon: FaAws,         color: "text-accent-cream" },
+  "Firebase":       { icon: SiFirebase,    color: "text-accent-cream" },
+  "Cloudinary":     { icon: FaCode,        color: "text-accent-mauve" },
+  "Cloud":          { icon: FaCode,        color: "text-accent-mauve" },
+
+  // ─── Payments ───
+  "Stripe":         { icon: SiStripe,      color: "text-accent-mauve" },
+
+  // ─── APIs ───
+  "GraphQL":        { icon: SiGraphql,     color: "text-brand-hover" },
+
+  // ─── AI/ML ───
+  "AI":             { icon: SiTensorflow,  color: "text-accent-mauve" },
+
+  // ─── Categorías ───
+  "Frontend":       { icon: FaCode,        color: "text-brand-main" },
+  "Backend":        { icon: FaCode,        color: "text-brand-success" },
+  "Full Stack":     { icon: SiExpress,     color: "text-brand-hover" },
+
+  // ─── Default ───
+  "default":        { icon: FaCode,        color: "text-text-muted" },
 };
 
-// Función helper para obtener ícono
-export const getTechIcon = (tech) => {
-  return ICON_MAP[tech] || ICON_MAP.default;
-};
+/* ────────────────────────────────────────────────────────────
+   HELPERS
+   ──────────────────────────────────────────────────────────── */
+export const getTechIcon = (tech) => ICON_MAP[tech] || ICON_MAP.default;
 
-// Función para obtener solo el ícono (sin color)
 export const getTechIconOnly = (tech) => {
   const iconInfo = ICON_MAP[tech] || ICON_MAP.default;
   return iconInfo.icon;
 };
 
-// Exportar íconos comunes
+/* ────────────────────────────────────────────────────────────
+   EXPORTS DE ÍCONOS COMUNES
+   ──────────────────────────────────────────────────────────── */
 export {
   FaGithub,
   FaExternalLinkAlt,
@@ -130,5 +136,5 @@ export {
   SiKubernetes,
   SiFirebase,
   SiGraphql,
-  SiRedux
+  SiRedux,
 };

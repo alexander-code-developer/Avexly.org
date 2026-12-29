@@ -1,9 +1,9 @@
 {
   "dependencies": {
+    "@getbrevo/brevo": "^6.2.0",
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
-    "express": "^5.2.1",
-    "sib-api-v3-sdk": "^8.5.0"
+    "express": "^5.2.1"
   },
   "scripts": {
     "start": "node index.js",

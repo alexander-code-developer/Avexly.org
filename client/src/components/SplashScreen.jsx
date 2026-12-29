@@ -3,8 +3,8 @@ import React, { useEffect, useState } from 'react';
 const SplashScreen = ({ onFinished }) => {
   const [text, setText] = useState('');
   const [fadeOut, setFadeOut] = useState(false);
-  
-  const fullText = "Avexly — Alexander Rivera | Portfolio 2026";
+
+  const fullText = 'Avexly — Alexander Rivera | Portfolio 2026';
 
   useEffect(() => {
     let index = 0;
@@ -22,7 +22,8 @@ const SplashScreen = ({ onFinished }) => {
   }, [onFinished]);
 
   return (
-    <div className="fixed inset-0 bg-[#020617] text-slate-50 flex flex-col justify-center items-center z-[9999] transition-all duration-700 ease-[cubic-bezier(0.4,0,0.2,1)] opacity-100 scale-100"
+    <div
+      className="fixed inset-0 bg-bg-base text-text-main flex flex-col justify-center items-center z-[9999] transition-all duration-700 ease-[cubic-bezier(0.4,0,0.2,1)]"
       style={{
         opacity: fadeOut ? 0 : 1,
         filter: fadeOut ? 'blur(10px)' : 'none',
@@ -39,9 +40,9 @@ const SplashScreen = ({ onFinished }) => {
           }
         `}
       </style>
-      
+
       <div className="flex items-center gap-3 md:gap-4">
-        <h1 className="font-['Inter',_'Segoe_UI',_sans-serif] text-base sm:text-lg md:text-2xl lg:text-3xl font-light tracking-[0.1em] border-r-2 border-blue-500 pr-2 md:pr-3 splash-cursor m-0">
+        <h1 className="text-base sm:text-lg md:text-2xl lg:text-3xl font-light tracking-[0.1em] border-r-2 border-brand-main pr-2 md:pr-3 splash-cursor m-0">
           {text}
         </h1>
       </div>

@@ -1,4 +1,3 @@
-// components/ui/ImageSlider.jsx
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaArrowLeft, FaArrowRight } from 'react-icons/fa';
@@ -10,7 +9,7 @@ export const ImageSlider = ({ images, title }) => {
   if (!images.length) return null;
 
   return (
-    <div className="relative group rounded-xl overflow-hidden border border-slate-700 bg-slate-900">
+    <div className="group relative overflow-hidden rounded-xl border border-border-main bg-bg-elevated">
       <div className="relative aspect-video">
         <AnimatePresence mode="wait">
           <motion.img
@@ -21,31 +20,39 @@ export const ImageSlider = ({ images, title }) => {
             transition={{ duration: 0.2 }}
             src={images[currentIndex]}
             alt={title}
-            className="w-full h-full object-cover"
+            className="h-full w-full object-cover"
           />
         </AnimatePresence>
-        
+
         {hasMultiple && (
           <>
             <button
-              onClick={() => setCurrentIndex(prev => prev === 0 ? images.length - 1 : prev - 1)}
-              className="absolute left-3 top-1/2 -translate-y-1/2 p-2 bg-black/50 hover:bg-blue-600 rounded-full opacity-0 group-hover:opacity-100 transition-all"
+              type="button"
+              aria-label="Anterior"
+              onClick={() => setCurrentIndex(prev => (prev === 0 ? images.length - 1 : prev - 1))}
+              className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-bg-surface/90 p-2 opacity-0 backdrop-blur transition-all hover:bg-brand-main hover:text-white group-hover:opacity-100"
             >
-              <FaArrowLeft className="text-white text-sm" />
+              <FaArrowLeft className="text-sm text-text-main" />
             </button>
             <button
-              onClick={() => setCurrentIndex(prev => prev === images.length - 1 ? 0 : prev + 1)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 p-2 bg-black/50 hover:bg-blue-600 rounded-full opacity-0 group-hover:opacity-100 transition-all"
+              type="button"
+              aria-label="Siguiente"
+              onClick={() => setCurrentIndex(prev => (prev === images.length - 1 ? 0 : prev + 1))}
+              className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-bg-surface/90 p-2 opacity-0 backdrop-blur transition-all hover:bg-brand-main hover:text-white group-hover:opacity-100"
             >
-              <FaArrowRight className="text-white text-sm" />
+              <FaArrowRight className="text-sm text-text-main" />
             </button>
-            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5">
+            <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5">
               {images.map((_, idx) => (
                 <button
                   key={idx}
+                  type="button"
+                  aria-label={`Ir a imagen ${idx + 1}`}
                   onClick={() => setCurrentIndex(idx)}
-                  className={`transition-all rounded-full ${
-                    idx === currentIndex ? 'w-6 h-1 bg-blue-500' : 'w-1.5 h-1.5 bg-white/50'
+                  className={`rounded-full transition-all ${
+                    idx === currentIndex
+                      ? 'h-1 w-6 bg-brand-main'
+                      : 'h-1.5 w-1.5 bg-white/60'
                   }`}
                 />
               ))}

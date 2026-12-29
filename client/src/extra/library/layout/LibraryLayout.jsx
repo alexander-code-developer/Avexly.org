@@ -1,6 +1,6 @@
 import { Outlet } from 'react-router-dom';
 import LibrarySidebar from './LibrarySidebar';
-import Navbar from "..//../components/Navbar"
+import Navbar from "../../../components/Navbar"
 import LibraryFooter from './LibraryFooter';
 
 const LibraryLayout = () => {
