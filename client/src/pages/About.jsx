@@ -17,6 +17,9 @@ import {
   FaFutbol,
   FaKeyboard,
   FaBook,
+  FaServer,
+  FaNetworkWired,
+  FaGlobe,
 } from "react-icons/fa";
 
 import {
@@ -90,6 +93,49 @@ const About = () => {
     { icon: FaChess, name: "Chess", color: "text-brand-hover" },
     { icon: FaFutbol, name: "Soccer", color: "text-brand-main" },
     { icon: GiPoolTriangle, name: "Billar", color: "text-brand-hover" },
+  ];
+
+  /* ─── CAPACIDADES END-TO-END (NUEVO) ─── */
+  const capabilities = [
+    {
+      title: "Software Engineering",
+      icon: FaCode,
+      items: [
+        "Web Apps & SaaS Development",
+        "Cross-platform Mobile Apps",
+        "REST APIs & Scalable Architectures",
+        "Custom UI Libraries & Design Systems",
+      ],
+      color: "text-brand-main",
+      bg: "bg-brand-main/10",
+      border: "border-brand-main/20",
+    },
+    {
+      title: "Infrastructure & DevOps",
+      icon: FaServer,
+      items: [
+        "Domain Purchase & DNS Configuration",
+        "Production Deployments (VPS, Railway, Vercel)",
+        "Linux Servers, Nginx, Apache, IIS",
+        "CI/CD, Docker & System Monitoring",
+      ],
+      color: "text-brand-hover",
+      bg: "bg-brand-hover/10",
+      border: "border-brand-hover/20",
+    },
+    {
+      title: "Networks, Systems & Hardware",
+      icon: FaNetworkWired,
+      items: [
+        "Router & Access Point Configuration",
+        "IP Addressing, Subnets & VLANs",
+        "OS Installation & Executable Builds",
+        "Hardware Integration (NFC, IoT, Sensors)",
+      ],
+      color: "text-brand-success",
+      bg: "bg-brand-success/10",
+      border: "border-brand-success/20",
+    },
   ];
 
   /* ─── TECNOLOGÍAS (colores → tokens vino/pastel) ─── */
@@ -241,12 +287,51 @@ const About = () => {
                 <div className="absolute -bottom-4 right-4 z-30 flex items-center gap-2 rounded-full border border-border-main bg-bg-surface/95 px-4 py-2 shadow-xl backdrop-blur-md transition-all duration-500 group-hover:-translate-y-1 md:right-8">
                   <span className="h-2 w-2 animate-pulse rounded-full bg-brand-success" />
                   <span className="text-[10px] font-black uppercase tracking-wider text-text-main">
-                    Disponible
+                    End-to-End Solver
                   </span>
                 </div>
 
                 {/* Círculo decorativo */}
                 <div className="absolute left-1/2 top-1/2 -z-0 h-48 w-48 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent-rose/40 blur-2xl" />
+              </div>
+            </div>
+
+            {/* ─── NUEVO: CAPACIDADES END-TO-END ─── */}
+            <div className="mt-10 border-t border-border-main pt-8">
+              <h4 className="mb-6 flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-brand-main/80">
+                <FaGlobe className="text-brand-main" size={12} />
+                What I Can Solve For You
+              </h4>
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                {capabilities.map((cap, idx) => {
+                  const CapIcon = cap.icon;
+                  return (
+                    <div
+                      key={idx}
+                      className={`group/cap rounded-2xl border ${cap.border} ${cap.bg} p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-md`}
+                    >
+                      <div className="mb-3 flex items-center gap-3">
+                        <div className="rounded-lg bg-bg-surface/80 p-2.5 shadow-sm">
+                          <CapIcon className={`h-5 w-5 ${cap.color}`} />
+                        </div>
+                        <h5 className="text-sm font-black uppercase tracking-wider text-text-main">
+                          {cap.title}
+                        </h5>
+                      </div>
+                      <ul className="space-y-2">
+                        {cap.items.map((item, i) => (
+                          <li
+                            key={i}
+                            className="flex items-start gap-2 text-xs leading-relaxed text-text-muted"
+                          >
+                            <FaCheckCircle className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${cap.color}`} />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </GlassCard>

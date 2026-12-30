@@ -13,6 +13,7 @@ import {
   FaArrowRight,
   FaDownload,
 } from "react-icons/fa";
+import { Link } from 'react-router-dom';
 
 const LibraryHome = () => {
   const [activeTab, setActiveTab] = useState('npm');
@@ -34,28 +35,37 @@ const LibraryHome = () => {
   };
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-20 px-6 py-16">
+    <div className="mx-auto w-full max-w-6xl space-y-20 px-6 py-16 text-text-main">
 
       {/* ─── HEADER ─── */}
       <header className="space-y-6 text-center">
-        <div className="mx-auto inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-main/10">
+        <div className="mx-auto inline-flex h-16 w-16 items-center justify-center rounded-2xl border border-brand-main/20 bg-brand-main/10 shadow-[0_10px_30px_-15px_rgba(123,45,62,0.4)]">
           <FaBox className="text-brand-main" size={32} />
         </div>
 
         <div className="space-y-3">
-          <h1 className="text-5xl font-bold tracking-tight text-text-main sm:text-6xl">
-            Avexly<span className="text-brand-main">.UI</span>
+          <h1 className="text-5xl font-black tracking-tighter text-text-main sm:text-6xl">
+            Avexly
+            <span className="bg-gradient-to-r from-brand-main via-brand-hover to-accent-mauve bg-clip-text text-transparent">
+              .UI
+            </span>
           </h1>
-          <p className="mx-auto max-w-md text-sm text-text-muted">
-            React components, fully typed and optimized for production
+          <p className="mx-auto max-w-md text-sm leading-relaxed text-text-muted">
+            React components, fully typed and optimized for production.
           </p>
         </div>
 
         {/* Badges */}
-        <div className="flex justify-center gap-4 text-xs text-text-subtle">
-          <span className="flex items-center gap-1"><FaMicrochip size={12} /> React 18+</span>
-          <span className="flex items-center gap-1"><FaBolt size={12} /> 12.4kb</span>
-          <span className="flex items-center gap-1"><FaBox size={12} /> v1.0.5</span>
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-border-main bg-bg-surface px-3 py-1 text-[11px] font-semibold text-text-muted">
+            <FaMicrochip size={11} className="text-brand-main" /> React 18+
+          </span>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-border-main bg-bg-surface px-3 py-1 text-[11px] font-semibold text-text-muted">
+            <FaBolt size={11} className="text-brand-main" /> 12.4kb
+          </span>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-border-main bg-bg-surface px-3 py-1 text-[11px] font-semibold text-text-muted">
+            <FaBox size={11} className="text-brand-main" /> v1.1.1
+          </span>
         </div>
       </header>
 
@@ -63,13 +73,13 @@ const LibraryHome = () => {
       <div className="grid gap-6 lg:grid-cols-2">
 
         {/* Installation */}
-        <div className="overflow-hidden rounded-2xl border border-border-main bg-bg-surface">
+        <div className="overflow-hidden rounded-2xl border border-border-main bg-bg-surface shadow-[0_20px_50px_-30px_rgba(123,45,62,0.25)]">
           <div className="flex border-b border-border-main">
-            {['npm', 'yarn', 'pnpm'].map(tab => (
+            {['npm', 'yarn', 'pnpm'].map((tab) => (
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
-                className={`flex-1 px-4 py-3 font-mono text-xs transition-colors ${
+                className={`flex-1 px-4 py-3 text-xs font-bold uppercase tracking-wider transition-colors ${
                   activeTab === tab
                     ? 'border-b-2 border-brand-main bg-brand-main/5 text-brand-main'
                     : 'text-text-subtle hover:text-text-muted'
@@ -81,47 +91,53 @@ const LibraryHome = () => {
           </div>
 
           <div className="p-6">
-            <div className="flex items-center justify-between rounded-xl border border-border-main bg-bg-elevated p-4 font-mono text-sm">
-              <code className="text-text-main">
-                <span className="text-brand-main">$</span> {getInstallCommand()}
+            <div className="flex items-center justify-between gap-3 rounded-xl border border-border-main bg-bg-elevated p-4">
+              <code className="overflow-x-auto text-sm text-text-main">
+                <span className="mr-1 font-bold text-brand-main">$</span>
+                {getInstallCommand()}
               </code>
               <button
                 onClick={() => copy(getInstallCommand())}
-                className="rounded-lg p-2 transition-colors hover:bg-bg-surface"
+                className="shrink-0 rounded-lg p-2 text-text-muted transition-colors hover:bg-bg-surface hover:text-brand-main"
+                aria-label="Copy install command"
               >
                 {copiedText === getInstallCommand() ? (
                   <FaCheck size={16} className="text-brand-success" />
                 ) : (
-                  <FaCopy size={16} className="text-text-muted" />
+                  <FaCopy size={16} />
                 )}
               </button>
             </div>
 
-            <div className="mt-4 font-mono text-xs text-text-subtle">
-              requires: framer-motion ^12.0.0
-            </div>
+            <p className="mt-4 text-xs text-text-muted">
+              Requires <span className="font-semibold text-text-main">framer-motion</span> ^12.0.0
+            </p>
           </div>
         </div>
 
         {/* Metrics */}
-        <div className="rounded-2xl border border-border-main bg-bg-surface p-6">
+        <div className="rounded-2xl border border-border-main bg-bg-surface p-6 shadow-[0_20px_50px_-30px_rgba(123,45,62,0.25)]">
           <div className="mb-6 flex items-center gap-3">
-            <FaChartLine className="text-brand-main" size={20} />
-            <h3 className="text-sm font-medium text-text-main">System Metrics</h3>
+            <div className="rounded-lg bg-brand-main/10 p-2 text-brand-main">
+              <FaChartLine size={16} />
+            </div>
+            <h3 className="text-sm font-bold uppercase tracking-wider text-text-main">
+              System Metrics
+            </h3>
           </div>
 
-          <div className="space-y-4">
-            <div className="flex items-center justify-between border-b border-border-main py-2">
+          <div className="space-y-1">
+            <div className="flex items-center justify-between rounded-lg px-2 py-2.5 transition-colors hover:bg-bg-elevated">
               <span className="text-sm text-text-muted">Components</span>
-              <span className="font-mono text-sm font-medium text-brand-main">24+</span>
+              <span className="text-sm font-black text-brand-main">24+</span>
             </div>
-            <div className="flex items-center justify-between border-b border-border-main py-2">
+            <div className="flex items-center justify-between rounded-lg px-2 py-2.5 transition-colors hover:bg-bg-elevated">
               <span className="text-sm text-text-muted">Coverage</span>
-              <span className="font-mono text-sm font-medium text-brand-success">100%</span>
+              <span className="text-sm font-black text-brand-success">100%</span>
             </div>
-            <div className="flex items-center justify-between border-b border-border-main py-2">
+            <div className="flex items-center justify-between rounded-lg px-2 py-2.5 transition-colors hover:bg-bg-elevated">
               <span className="text-sm text-text-muted">Bundle size</span>
-              <span className="font-mono text-sm font-medium text-accent-mauve">12.4kb</span>
+              <span className="text-sm font-black text-accent-mauve">12.4kb</span>
             </div>
           </div>
         </div>
@@ -130,13 +146,20 @@ const LibraryHome = () => {
       {/* ─── CONFIGURATION ─── */}
       <div className="space-y-4">
         <div className="flex items-center gap-2">
-          <FaCode size={18} className="text-brand-main" />
-          <h3 className="text-lg font-semibold text-text-main">Configuration</h3>
+          <div className="rounded-lg bg-brand-main/10 p-2 text-brand-main">
+            <FaCode size={14} />
+          </div>
+          <h3 className="text-lg font-bold text-text-main">Configuration</h3>
         </div>
 
         <div className="overflow-hidden rounded-2xl border border-border-main bg-[#1A1012]">
-          <div className="border-b border-white/10 px-6 py-3 font-mono text-xs text-accent-rose/70">
-            src/main.jsx
+          <div className="flex items-center justify-between border-b border-white/10 px-6 py-3">
+            <span className="text-xs font-semibold text-accent-rose/80">src/main.jsx</span>
+            <div className="flex gap-1.5">
+              <span className="h-2 w-2 rounded-full bg-accent-rose/70" />
+              <span className="h-2 w-2 rounded-full bg-accent-cream/70" />
+              <span className="h-2 w-2 rounded-full bg-accent-sage/70" />
+            </div>
           </div>
           <pre className="overflow-x-auto p-6 font-mono text-sm text-white/90">
             <span className="text-accent-mauve">import</span>{' '}
@@ -163,39 +186,63 @@ const LibraryHome = () => {
 
       {/* ─── FEATURES ─── */}
       <div className="grid gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border border-border-main bg-bg-surface p-6 transition-all hover:border-brand-main/30">
-          <FaBolt className="mb-4 text-brand-main" size={24} />
-          <h4 className="mb-2 font-medium text-text-main">Performance</h4>
-          <p className="text-sm text-text-muted">Optimized bundle with native lazy loading</p>
+        <div className="group rounded-2xl border border-border-main bg-bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand-main/30 hover:shadow-[0_20px_40px_-25px_rgba(123,45,62,0.3)]">
+          <div className="mb-4 inline-flex rounded-xl bg-brand-main/10 p-3 text-brand-main transition-transform duration-300 group-hover:scale-110">
+            <FaBolt size={20} />
+          </div>
+          <h4 className="mb-2 font-bold text-text-main">Performance</h4>
+          <p className="text-sm leading-relaxed text-text-muted">
+            Optimized bundle with native lazy loading.
+          </p>
         </div>
 
-        <div className="rounded-2xl border border-border-main bg-bg-surface p-6 transition-all hover:border-brand-main/30">
-          <FaShieldAlt className="mb-4 text-brand-main" size={24} />
-          <h4 className="mb-2 font-medium text-text-main">Type Safe</h4>
-          <p className="text-sm text-text-muted">Strict TypeScript from the core</p>
+        <div className="group rounded-2xl border border-border-main bg-bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand-main/30 hover:shadow-[0_20px_40px_-25px_rgba(123,45,62,0.3)]">
+          <div className="mb-4 inline-flex rounded-xl bg-brand-main/10 p-3 text-brand-main transition-transform duration-300 group-hover:scale-110">
+            <FaShieldAlt size={20} />
+          </div>
+          <h4 className="mb-2 font-bold text-text-main">Type Safe</h4>
+          <p className="text-sm leading-relaxed text-text-muted">
+            Strict TypeScript from the core.
+          </p>
         </div>
 
-        <div className="rounded-2xl border border-border-main bg-bg-surface p-6 transition-all hover:border-brand-main/30">
-          <FaLayerGroup className="mb-4 text-brand-main" size={24} />
-          <h4 className="mb-2 font-medium text-text-main">Modular</h4>
-          <p className="text-sm text-text-muted">Modular and reusable components</p>
+        <div className="group rounded-2xl border border-border-main bg-bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand-main/30 hover:shadow-[0_20px_40px_-25px_rgba(123,45,62,0.3)]">
+          <div className="mb-4 inline-flex rounded-xl bg-brand-main/10 p-3 text-brand-main transition-transform duration-300 group-hover:scale-110">
+            <FaLayerGroup size={20} />
+          </div>
+          <h4 className="mb-2 font-bold text-text-main">Modular</h4>
+          <p className="text-sm leading-relaxed text-text-muted">
+            Modular and reusable components.
+          </p>
         </div>
       </div>
 
-      {/* ─── CTA ─── */}
-      <div className="pt-8 text-center">
-        <div className="flex items-center justify-center gap-4">
-          <button className="inline-flex items-center gap-2 rounded-xl bg-brand-main px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-brand-hover">
-            <FaDownload size={16} />
-            Install now
-          </button>
-          <button className="inline-flex items-center gap-2 rounded-xl border border-border-main bg-bg-elevated px-6 py-3 text-sm font-medium text-text-main transition-colors hover:border-border-hover hover:bg-bg-surface">
-            <FaGithub size={16} />
-            GitHub
-            <FaArrowRight size={14} />
-          </button>
-        </div>
-      </div>
+<div className="pt-4 text-center">
+  <div className="flex flex-wrap items-center justify-center gap-4">
+
+    {/* Install now → va a la documentación de botones */}
+    <Link
+      to="/library/buttons"
+      className="group inline-flex items-center gap-2 rounded-xl bg-brand-main px-6 py-3 text-sm font-bold text-white shadow-[0_10px_30px_-12px_rgba(123,45,62,0.5)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-hover hover:shadow-[0_20px_40px_-12px_rgba(155,68,88,0.55)] active:scale-95"
+    >
+      <FaDownload size={16} className="transition-transform group-hover:translate-y-0.5" />
+      Install now
+    </Link>
+
+    {/* GitHub → va al repo (externo) */}
+    <a
+      href="https://github.com/alexander-code-developer/Avexly.org/tree/main/client/src/library"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group inline-flex items-center gap-2 rounded-xl border border-border-main bg-bg-elevated px-6 py-3 text-sm font-bold text-text-main transition-all duration-300 hover:-translate-y-0.5 hover:border-border-hover hover:bg-bg-surface"
+    >
+      <FaGithub size={16} />
+      GitHub
+      <FaArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
+    </a>
+
+  </div>
+</div>
 
     </div>
   );

@@ -9,6 +9,8 @@ import {
   FaShieldAlt,
   FaArrowRight,
   FaCheck,
+  FaGlobe,
+  FaServer,
 } from "react-icons/fa";
 import data from '../data/howWorking.json';
 import GlassCard from '../components/ui/GlassCard';
@@ -28,7 +30,13 @@ const HowWorking = () => {
     return () => clearInterval(interval);
   }, [workflow.length, isHovering]);
 
-  const stepIcons = [FaComments, FaFileContract, FaDraftingCompass, FaCode, FaRocket];
+  const stepIcons = [
+    FaComments,
+    FaFileContract,
+    FaDraftingCompass,
+    FaCode,
+    FaGlobe,
+  ];
 
   return (
     <section className="relative min-h-screen overflow-hidden bg-bg-base px-4 pt-20 lg:pt-24">
@@ -63,6 +71,18 @@ const HowWorking = () => {
           <p className="mx-auto max-w-2xl text-sm text-text-muted md:text-base">
             {intro.description}
           </p>
+
+          {/* Chips de especialidad del proceso */}
+          <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
+            {['Software', 'Infrastructure', 'Domains & DNS', 'Networks', 'Support'].map((tag) => (
+              <span
+                key={tag}
+                className="rounded-full border border-border-main bg-bg-elevated px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-text-muted"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
         </div>
 
         {/* ─── WORKFLOW ─── */}
@@ -198,6 +218,19 @@ const HowWorking = () => {
                   </div>
                 </div>
               ))}
+            </div>
+
+            {/* Extra: infraestructura garantizada */}
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3 border-t border-border-main pt-6 text-[10px] font-mono uppercase tracking-widest text-text-subtle">
+              <span className="inline-flex items-center gap-1.5">
+                <FaServer className="h-3 w-3 text-brand-main" /> Cloud / VPS / On-premise
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <FaGlobe className="h-3 w-3 text-brand-main" /> Domains & DNS
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <FaShieldAlt className="h-3 w-3 text-brand-main" /> NDA & Contracts
+              </span>
             </div>
           </GlassCard>
         </div>

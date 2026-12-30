@@ -1,14 +1,14 @@
 {
   "about": {
     "header": {
-      "subtitle": "Profile",
-      "title_main": "Software",
-      "title_highlight": "Engineering"
+      "subtitle": "Systems Engineer",
+      "title_main": "End-to-End",
+      "title_highlight": "Problem Solver."
     },
     "bio": {
-      "title": "About Me",
-      "description_1": "I am a developer focused on the <strong class='text-blue-400 font-semibold'>MERN Stack</strong>, passionate about creating software architecture that is as clean as it is functional.",
-      "description_2": "My approach goes beyond just 'writing code'; it's about solving complex problems through scalable solutions, always prioritizing 'user experience and performance'.",
+      "title": "Full-Stack & Infrastructure",
+      "description_1": "I am a <strong class='text-brand-main font-semibold'>Computer Systems Engineer</strong> who builds and deploys complete solutions. I don't just write code; I configure domains, deploy to production servers, design networks, and ensure everything works in the real world.",
+      "description_2": "From web apps, SaaS, and mobile apps to cloud infrastructure, routers, and hardware integration (NFC, IoT). If it's a technical problem, my job is to solve it from top to bottom.",
       "stats": [
         { "value": "20+", "label": "Projects" },
         { "value": "1K+", "label": "Coffees" },
@@ -17,13 +17,18 @@
       ]
     },
     "skills": {
-      "title": "Technologies",
-      "methodologies_label": "Methodologies",
-      "methodologies": ["CI/CD & Automation", "Clean Code / SOLID", "Agile Mindset"]
+      "title": "Tech Stack",
+      "methodologies_label": "Methodologies & Deployment",
+      "methodologies": [
+        "CI/CD & Automation", 
+        "Clean Code / SOLID", 
+        "Production Deployments (DNS, VPS, Railway)", 
+        "Network Configuration & IoT"
+      ]
     },
     "cta": {
-      "title": "Have a project in mind?",
-      "subtitle": "I'm ready to help you scale your next big idea.",
+      "title": "Have a complex problem?",
+      "subtitle": "I'm ready to architect, code, and deploy your next big solution.",
       "button": "LET'S TALK",
       "community": "Committed to open source and the tech community."
     }

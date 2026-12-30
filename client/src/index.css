@@ -96,6 +96,15 @@ body {
 .animate-blink { animation: blink 1s step-end infinite; }
 .animate-slideDown { animation: slideDown 0.3s ease-out; }
 
+/* Cursor de escritura (splash) */
+@keyframes cursorBlink {
+  50% { border-color: transparent; }
+}
+
+.splash-cursor {
+  animation: cursorBlink 0.8s step-end infinite;
+}
+
 @keyframes scan {
   0%   { transform: translateY(-100%); opacity: 0; }
   50%  { opacity: 1; }
