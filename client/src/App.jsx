@@ -7,6 +7,7 @@ import Projects from './pages/Projects';
 import About from './pages/About';
 import Contact from './pages/Contact';
 import HowWorking from './pages/HowWorking';
+import Maintenance from './pages/Maintenance';
 // import Certifications from './extra/portfolio/Certifications'; // descomenta si reactivas la ruta
 import SplashScreen from './components/SplashScreen';
 
@@ -46,7 +47,7 @@ function App() {
           </Route>
 
           {/* Library: layout propio (sin Footer ni Sidebar) */}
-          <Route path="/library" element={<LibraryLayout />}>
+          <Route path="/library" element={<Maintenance />}>
             <Route index element={<LibraryHome />} />
             <Route path="tokens" element={<DesignTokens />} />
             <Route path="typography" element={<TypographyDocs />} />
