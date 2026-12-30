@@ -1,28 +1,27 @@
 import { Outlet } from 'react-router-dom';
 import LibrarySidebar from './LibrarySidebar';
-import Navbar from "../../../components/Navbar"
-import LibraryFooter from './LibraryFooter';
+import Navbar from "../../../components/Navbar";
+import Footer from "../../../components/Footer";
 
 const LibraryLayout = () => {
   return (
-    <div className="h-screen w-full bg-[#020617] flex overflow-hidden fixed inset-0">
-        <Navbar />
-      
+    <div className="fixed inset-0 flex h-screen w-full overflow-hidden bg-bg-base">
+      <Navbar />
+
       {/* Sidebar Desktop y Drawer Móvil */}
       <LibrarySidebar />
 
       {/* Área de contenido principal */}
-      <main className="pt-30 flex-1 min-w-0 h-full overflow-y-auto custom-scrollbar relative">
-        {/* Gradiente decorativo de fondo */}
-        <div className="absolute top-0 right-0 w-full h-full bg-[radial-gradient(circle_at_top_right,#1e293b_0%,transparent_25%)] pointer-events-none" />
-        
-        <div className="max-w-5xl mx-auto p-6 md:p-8 lg:p-12 w-full relative z-0">
-          <Outlet />
-        </div>
+      <main className="relative h-full min-w-0 flex-1 overflow-y-auto pt-28">
+        {/* Gradiente decorativo pastel (solo tokens) */}
+        <div className="pointer-events-none absolute right-0 top-0 h-full w-full bg-gradient-to-bl from-accent-rose/25 via-transparent to-transparent" />
 
-        <LibraryFooter/>
+      <div className="relative z-0 w-full p-4 md:p-6 lg:p-8">
+  <Outlet />
+</div>
+
+        <Footer />
       </main>
-
     </div>
   );
 };

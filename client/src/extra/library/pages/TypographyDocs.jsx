@@ -2,24 +2,28 @@ const TypographyDocs = () => {
   const samples = [
     { label: 'Display Large', class: 'text-7xl font-black uppercase tracking-tighter', desc: 'Hero sections and big titles' },
     { label: 'Heading 01', class: 'text-4xl font-bold tracking-tight', desc: 'Main section titles' },
-    { label: 'Body Regular', class: 'text-base text-slate-400 font-light leading-relaxed', desc: 'General reading and paragraphs' },
-    { label: 'Mono Technical', class: 'font-mono text-xs text-blue-500 tracking-[0.3em] uppercase', desc: 'System labels and status' },
+    { label: 'Body Regular', class: 'text-base font-light leading-relaxed text-text-muted', desc: 'General reading and paragraphs' },
+    { label: 'Mono Technical', class: 'font-mono text-xs uppercase tracking-[0.3em] text-brand-main', desc: 'System labels and status' },
   ];
 
   return (
-    <div className="space-y-12 animate-in fade-in duration-700">
+    <div className="animate-in space-y-12 duration-700 fade-in">
       <header>
-        <h1 className="text-4xl font-black text-white uppercase tracking-tighter mb-2">Typography</h1>
-        <p className="text-slate-400">The rhythmic and structural rules for text in AVE.UI.</p>
+        <h1 className="mb-2 text-4xl font-black uppercase tracking-tighter text-text-main">
+          Typography
+        </h1>
+        <p className="text-text-muted">
+          The rhythmic and structural rules for text in AVE.UI.
+        </p>
       </header>
 
       <div className="space-y-10">
         {samples.map((s) => (
-          <div key={s.label} className="border-b border-white/5 pb-8 group">
-            <p className="text-[10px] font-mono text-slate-600 mb-4 group-hover:text-blue-500 transition-colors">
+          <div key={s.label} className="group border-b border-border-main pb-8">
+            <p className="mb-4 font-mono text-[10px] text-text-subtle transition-colors group-hover:text-brand-main">
               {s.label} — {s.desc}
             </p>
-            <p className={`${s.class} text-white`}>
+            <p className={`${s.class} text-text-main`}>
               The quick brown fox jumps over the lazy dog.
             </p>
           </div>

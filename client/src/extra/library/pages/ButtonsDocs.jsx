@@ -6,9 +6,11 @@ import CodeBlock from "./components/buttons/CodeBlock";
 import TerminalConsole from "./components/buttons/TerminalConsole";
 
 const ButtonsDocs = () => {
-  const [logs, setLogs] = useState(["[SYSTEM]: Instanciación exitosa. Entorno listo para simulación cinemática."]);
+  const [logs, setLogs] = useState([
+    "[SYSTEM]: Instanciación exitosa. Entorno listo para simulación cinemática.",
+  ]);
 
-  // --- Playground States ---
+  /* ─── Playground States ─── */
   const [playVariant, setPlayVariant] = useState("scan");
   const [playSize, setPlaySize] = useState("lg");
   const [playFullWidth, setPlayFullWidth] = useState(false);
@@ -46,50 +48,58 @@ const ButtonsDocs = () => {
   };
 
   return (
-    <div className="w-full bg-[#020408] text-slate-200 antialiased min-h-screen px-4 md:px-12 py-12 space-y-20">
-      
-      {/* HEADER */}
-      <header className="space-y-4 max-w-5xl border-b border-white/5 pb-10">
+    <div className="min-h-screen w-full space-y-20 bg-bg-base px-4 py-12 text-text-main antialiased md:px-12">
+
+      {/* ─── HEADER ─── */}
+      <header className="w-full space-y-4 border-b border-border-main pb-10">
         <div className="flex items-center gap-2">
-          <div className="p-2 bg-blue-500/10 rounded-xl border border-blue-500/20 shadow-[0_0_15px_rgba(59,130,246,0.1)]">
-            <FaMousePointer className="w-3.5 h-3.5 text-blue-400" />
+          <div className="rounded-xl border border-brand-main/20 bg-brand-main/10 p-2 shadow-[0_10px_30px_-15px_rgba(123,45,62,0.3)]">
+            <FaMousePointer className="h-3.5 w-3.5 text-brand-main" />
           </div>
-          <span className="text-blue-400 font-mono text-[10px] uppercase tracking-[0.4em] font-semibold">
+          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.4em] text-brand-main">
             Componente Atómico
           </span>
         </div>
-        <h1 className="text-4xl md:text-6xl font-black text-white tracking-tight">
-          AvButton <span className="text-slate-700 font-mono text-xl md:text-2xl font-light">v3.0</span>
+        <h1 className="text-4xl font-black tracking-tight text-text-main md:text-6xl">
+          AvButton{" "}
+          <span className="font-mono text-xl font-light text-text-subtle md:text-2xl">v3.0</span>
         </h1>
-        <p className="text-slate-400 text-sm md:text-base leading-relaxed max-w-4xl">
-          Botón cinético de alta fidelidad diseñado para interfaces inmersivas. Cuenta con microinteracciones exclusivas 
-          por variante, flujos asíncronos nativos con estados de carga controlados, persistencia inteligente en modo carrito 
-          (<code className="bg-[#0b0f19] px-1.5 py-0.5 rounded border border-white/5 text-blue-400 text-xs font-mono">autoCart</code>), 
-          y dispersión de ondas mecánicas en el punto exacto del clic.
+        <p className="max-w-4xl text-sm leading-relaxed text-text-muted md:text-base">
+          Botón cinético de alta fidelidad diseñado para interfaces inmersivas. Cuenta con microinteracciones exclusivas
+          por variante, flujos asíncronos nativos con estados de carga controlados, persistencia inteligente en modo carrito
+          (
+          <code className="rounded border border-border-main bg-bg-elevated px-1.5 py-0.5 font-mono text-xs text-brand-main">
+            autoCart
+          </code>
+          ), y dispersión de ondas mecánicas en el punto exacto del clic.
         </p>
       </header>
 
-      {/* INTERACTIVE LABORATORY */}
-      <section className="space-y-6">
+      {/* ─── LABORATORIO INTERACTIVO ─── */}
+      <section className="w-full space-y-6">
         <div className="flex items-center gap-3">
-          <FaSlidersH className="text-blue-500 w-4 h-4" />
-          <h2 className="text-xs font-bold text-white uppercase tracking-[0.2em]">Laboratorio Interactivo</h2>
+          <FaSlidersH className="h-4 w-4 text-brand-main" />
+          <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-text-main">
+            Laboratorio Interactivo
+          </h2>
         </div>
 
-        <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
+        <div className="grid w-full grid-cols-1 gap-8 xl:grid-cols-3">
           {/* Controls Panel */}
-          <div className="bg-[#070a13] border border-white/5 rounded-2xl p-6 space-y-5 shadow-xl h-fit">
-            <h3 className="text-[10px] font-bold text-slate-500 uppercase tracking-widest border-b border-white/5 pb-3">
+          <div className="h-fit space-y-5 rounded-2xl border border-border-main bg-bg-surface p-6 shadow-xl">
+            <h3 className="border-b border-border-main pb-3 text-[10px] font-bold uppercase tracking-widest text-text-muted">
               Configuración de Propiedades
             </h3>
-            
-            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-1 gap-4">
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-1">
               <div>
-                <label className="block text-[10px] font-mono text-slate-500 uppercase mb-1.5">variant</label>
+                <label className="mb-1.5 block font-mono text-[10px] uppercase text-text-subtle">
+                  variant
+                </label>
                 <select
                   value={playVariant}
                   onChange={(e) => setPlayVariant(e.target.value)}
-                  className="w-full bg-[#03050a] border border-white/10 rounded-xl p-2.5 text-xs text-slate-300 font-mono focus:border-blue-500 outline-none transition-colors"
+                  className="w-full rounded-xl border border-border-main bg-bg-elevated p-2.5 font-mono text-xs text-text-main outline-none transition-colors focus:border-brand-main/50"
                 >
                   {["base", "dark", "ghost", "outline", "glass", "scan", "terminal", "pulse", "glossy", "danger"].map((v) => (
                     <option key={v} value={v}>{v}</option>
@@ -98,78 +108,94 @@ const ButtonsDocs = () => {
               </div>
 
               <div>
-                <label className="block text-[10px] font-mono text-slate-500 uppercase mb-1.5">size</label>
+                <label className="mb-1.5 block font-mono text-[10px] uppercase text-text-subtle">
+                  size
+                </label>
                 <select
                   value={playSize}
                   onChange={(e) => setPlaySize(e.target.value)}
-                  className="w-full bg-[#03050a] border border-white/10 rounded-xl p-2.5 text-xs text-slate-300 font-mono focus:border-blue-500 outline-none transition-colors"
+                  className="w-full rounded-xl border border-border-main bg-bg-elevated p-2.5 font-mono text-xs text-text-main outline-none transition-colors focus:border-brand-main/50"
                 >
-                  {["sm", "md", "lg", "xl"].map((s) => <option key={s} value={s}>{s}</option>)}
+                  {["sm", "md", "lg", "xl"].map((s) => (
+                    <option key={s} value={s}>{s}</option>
+                  ))}
                 </select>
               </div>
 
               <div>
-                <label className="block text-[10px] font-mono text-slate-500 uppercase mb-1.5">Inyección de Icono</label>
+                <label className="mb-1.5 block font-mono text-[10px] uppercase text-text-subtle">
+                  Inyección de Icono
+                </label>
                 <select
                   value={playIcon}
                   onChange={(e) => setPlayIcon(e.target.value)}
-                  className="w-full bg-[#03050a] border border-white/10 rounded-xl p-2.5 text-xs text-slate-300 font-mono focus:border-blue-500 outline-none transition-colors"
+                  className="w-full rounded-xl border border-border-main bg-bg-elevated p-2.5 font-mono text-xs text-text-main outline-none transition-colors focus:border-brand-main/50"
                 >
-                  {Object.keys(iconMap).map((i) => <option key={i} value={i}>{i}</option>)}
+                  {Object.keys(iconMap).map((i) => (
+                    <option key={i} value={i}>{i}</option>
+                  ))}
                 </select>
               </div>
 
               <div>
-                <label className="block text-[10px] font-mono text-slate-500 uppercase mb-1.5">customColor (Hex / RGBA)</label>
+                <label className="mb-1.5 block font-mono text-[10px] uppercase text-text-subtle">
+                  customColor (Hex / RGBA)
+                </label>
                 <input
                   type="text"
                   value={playCustomColor}
                   onChange={(e) => setPlayCustomColor(e.target.value)}
                   placeholder="#ff0055"
-                  className="w-full bg-[#03050a] border border-white/10 rounded-xl p-2.5 text-xs text-slate-300 font-mono focus:border-blue-500 outline-none transition-colors"
+                  className="w-full rounded-xl border border-border-main bg-bg-elevated p-2.5 font-mono text-xs text-text-main outline-none transition-colors placeholder:text-text-subtle focus:border-brand-main/50"
                 />
               </div>
 
               <div className="sm:col-span-2 xl:col-span-1">
-                <label className="block text-[10px] font-mono text-slate-500 uppercase mb-1.5">gradient (Clases Tailwind)</label>
+                <label className="mb-1.5 block font-mono text-[10px] uppercase text-text-subtle">
+                  gradient (Clases Tailwind)
+                </label>
                 <input
                   type="text"
                   value={playGradient}
                   onChange={(e) => setPlayGradient(e.target.value)}
-                  placeholder="from-purple-500 to-pink-500"
-                  className="w-full bg-[#03050a] border border-white/10 rounded-xl p-2.5 text-xs text-slate-300 font-mono focus:border-blue-500 outline-none transition-colors"
+                  placeholder="from-brand-main to-accent-mauve"
+                  className="w-full rounded-xl border border-border-main bg-bg-elevated p-2.5 font-mono text-xs text-text-main outline-none transition-colors placeholder:text-text-subtle focus:border-brand-main/50"
                 />
               </div>
             </div>
 
-            <div className="pt-4 border-t border-white/5 space-y-3">
+            <div className="space-y-3 border-t border-border-main pt-4">
               {[
                 { label: "isAnimated (Hover FX)", state: playIsAnimated, setter: setPlayIsAnimated },
                 { label: "ripple (Ondas Mecánicas)", state: playRipple, setter: setPlayRipple },
-                { label: "fullWidth", state: playFullWidth, setter: setPlayFullWidth }
+                { label: "fullWidth", state: playFullWidth, setter: setPlayFullWidth },
               ].map((item, idx) => (
-                <label key={idx} className="flex items-center gap-3 cursor-pointer select-none group">
-                  <input 
-                    type="checkbox" 
-                    checked={item.state} 
-                    onChange={(e) => item.setter(e.target.checked)} 
-                    className="rounded border-white/10 bg-[#03050a] text-blue-600 w-4 h-4 focus:ring-0 focus:ring-offset-0 transition-colors" 
+                <label key={idx} className="group flex cursor-pointer select-none items-center gap-3">
+                  <input
+                    type="checkbox"
+                    checked={item.state}
+                    onChange={(e) => item.setter(e.target.checked)}
+                    className="h-4 w-4 rounded border-border-main bg-bg-elevated text-brand-main transition-colors focus:ring-0 focus:ring-offset-0"
                   />
-                  <span className="text-xs font-mono text-slate-400 group-hover:text-slate-200 transition-colors">{item.label}</span>
+                  <span className="font-mono text-xs text-text-muted transition-colors group-hover:text-text-main">
+                    {item.label}
+                  </span>
                 </label>
               ))}
             </div>
           </div>
 
-          {/* Canvas Preview & Code Block Output */}
-          <div className="xl:col-span-2 flex flex-col gap-6">
-            <div className="relative bg-[#03050a] border border-white/5 rounded-2xl p-12 flex items-center justify-center min-h-[320px] shadow-inner overflow-hidden group">
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(59,130,246,0.04),_transparent_65%)]" />
-              <div className="absolute top-3 left-4 flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
-                <span className="font-mono text-[9px] uppercase tracking-widest text-slate-500">Entorno de Renderizado</span>
+          {/* Canvas Preview & Code Block */}
+          <div className="flex flex-col gap-6 xl:col-span-2">
+            <div className="group relative flex min-h-[320px] w-full items-center justify-center overflow-hidden rounded-2xl border border-border-main bg-bg-surface p-12 shadow-inner">
+              <div className="absolute inset-0 bg-gradient-to-br from-accent-rose/10 via-transparent to-accent-mauve/10" />
+              <div className="absolute left-4 top-3 flex items-center gap-1">
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand-main" />
+                <span className="font-mono text-[9px] uppercase tracking-widest text-text-subtle">
+                  Entorno de Renderizado
+                </span>
               </div>
-              
+
               <div className={playFullWidth ? "w-full" : "w-auto"}>
                 <AvButton
                   variant={playVariant}
@@ -193,21 +219,25 @@ const ButtonsDocs = () => {
         </div>
       </section>
 
-      {/* FLUXES & CONSOLE MONITOR */}
-      <section className="grid grid-cols-1 xl:grid-cols-3 gap-8">
-        <div className="xl:col-span-2 space-y-4">
-          <h2 className="text-xs font-bold text-slate-500 uppercase tracking-widest">Casos de Uso Avanzados</h2>
-          <div className="bg-[#03050a] border border-white/5 rounded-2xl p-8 grid grid-cols-1 md:grid-cols-3 gap-8 items-center min-h-[240px] shadow-xl relative">
-            
+      {/* ─── FLUJOS Y CONSOLA ─── */}
+      <section className="grid w-full grid-cols-1 gap-8 xl:grid-cols-3">
+        <div className="space-y-4 xl:col-span-2">
+          <h2 className="text-xs font-bold uppercase tracking-widest text-text-muted">
+            Casos de Uso Avanzados
+          </h2>
+          <div className="relative grid min-h-[240px] grid-cols-1 items-center gap-8 rounded-2xl border border-border-main bg-bg-surface p-8 shadow-xl md:grid-cols-3">
+
             {/* Async Workflow */}
             <div className="flex flex-col items-center gap-3 text-center">
-              <span className="text-[10px] font-mono text-slate-500 uppercase tracking-wider">Operación Asíncrona</span>
+              <span className="font-mono text-[10px] uppercase tracking-wider text-text-subtle">
+                Operación Asíncrona
+              </span>
               <AvButton
                 variant="scan"
                 loadingText="DECRYPTING..."
                 onClickAsync={async () => {
                   addLog("[ASYNC]: Conectando con los nodos periféricos...");
-                  await new Promise(r => setTimeout(r, 2000));
+                  await new Promise((r) => setTimeout(r, 2000));
                   addLog("[ASYNC]: Sincronización exitosa. Flujo completado.");
                 }}
               >
@@ -215,11 +245,13 @@ const ButtonsDocs = () => {
               </AvButton>
             </div>
 
-            <div className="hidden md:block h-20 w-px bg-white/5 justify-self-center" />
+            <div className="hidden h-20 w-px justify-self-center bg-border-main md:block" />
 
             {/* Smart Cart Workflow */}
             <div className="flex flex-col items-center gap-3 text-center">
-              <span className="text-[10px] font-mono text-slate-500 uppercase tracking-wider">Smart Cart (Inmune)</span>
+              <span className="font-mono text-[10px] uppercase tracking-wider text-text-subtle">
+                Smart Cart (Inmune)
+              </span>
               <AvButton
                 variant="glass"
                 isCart
@@ -230,11 +262,13 @@ const ButtonsDocs = () => {
               />
             </div>
 
-            <div className="hidden md:block h-20 w-px bg-white/5 justify-self-center" />
+            <div className="hidden h-20 w-px justify-self-center bg-border-main md:block" />
 
             {/* Manual Flux Workflow */}
             <div className="flex flex-col items-center gap-3 text-center">
-              <span className="text-[10px] font-mono text-slate-500 uppercase tracking-wider">Ciclo de Estado Manual</span>
+              <span className="font-mono text-[10px] uppercase tracking-wider text-text-subtle">
+                Ciclo de Estado Manual
+              </span>
               <AvButton
                 variant="terminal"
                 isCart
@@ -253,17 +287,19 @@ const ButtonsDocs = () => {
         </div>
 
         <div className="space-y-4">
-          <h2 className="text-xs font-bold text-slate-500 uppercase tracking-widest">Salida de Sistema</h2>
+          <h2 className="text-xs font-bold uppercase tracking-widest text-text-muted">
+            Salida de Sistema
+          </h2>
           <TerminalConsole logs={logs} />
         </div>
       </section>
 
-      {/* MATRIX CATALOG */}
-      <section className="space-y-6">
-        <h3 className="text-xs font-bold text-slate-500 uppercase tracking-[0.2em] text-center">
+      {/* ─── CATÁLOGO MATRIX ─── */}
+      <section className="w-full space-y-6">
+        <h3 className="text-center text-xs font-bold uppercase tracking-[0.2em] text-text-muted">
           Catálogo General de Manifestaciones Visuales
         </h3>
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
+        <div className="grid w-full grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5">
           {[
             { v: "base", name: "Minimal White", desc: "clean & scale" },
             { v: "dark", name: "Deep Space", desc: "glow + shadow" },
@@ -276,8 +312,11 @@ const ButtonsDocs = () => {
             { v: "glossy", name: "Chrome", desc: "reflection slide" },
             { v: "danger", name: "Hazard", desc: "shake" },
           ].map((item) => (
-            <div key={item.v} className="bg-[#070a13] border border-white/5 p-6 rounded-2xl flex flex-col items-center gap-5 hover:border-blue-500/30 hover:shadow-[0_0_20px_rgba(59,130,246,0.05)] transition-all duration-300 group">
-              <div className="transform group-hover:scale-105 transition-transform duration-300">
+            <div
+              key={item.v}
+              className="group flex flex-col items-center gap-5 rounded-2xl border border-border-main bg-bg-surface p-6 transition-all duration-300 hover:border-brand-main/40 hover:shadow-[0_20px_40px_-25px_rgba(123,45,62,0.3)]"
+            >
+              <div className="transform transition-transform duration-300 group-hover:scale-105">
                 <AvButton
                   variant={item.v}
                   size="sm"
@@ -286,32 +325,34 @@ const ButtonsDocs = () => {
                   Test
                 </AvButton>
               </div>
-              <div className="text-center font-mono space-y-0.5">
-                <p className="text-[11px] text-slate-200 font-bold tracking-tight">{item.v}</p>
-                <p className="text-[9px] text-slate-500 uppercase tracking-wider">{item.desc}</p>
+              <div className="space-y-0.5 text-center font-mono">
+                <p className="text-[11px] font-bold tracking-tight text-text-main">{item.v}</p>
+                <p className="text-[9px] uppercase tracking-wider text-text-subtle">{item.desc}</p>
               </div>
             </div>
           ))}
         </div>
       </section>
 
-      {/* API REFERENCE TABLE */}
-      <section className="space-y-6 pt-6 border-t border-white/5">
+      {/* ─── API REFERENCE TABLE ─── */}
+      <section className="w-full space-y-6 border-t border-border-main pt-6">
         <div className="flex items-center gap-2">
-          <FaBolt className="w-3.5 h-3.5 text-blue-500" />
-          <h3 className="text-xs font-bold text-white uppercase tracking-widest">Especificaciones de la API</h3>
+          <FaBolt className="h-3.5 w-3.5 text-brand-main" />
+          <h3 className="text-xs font-bold uppercase tracking-widest text-text-main">
+            Especificaciones de la API
+          </h3>
         </div>
-        <div className="overflow-x-auto rounded-2xl border border-white/5 bg-[#03050a] shadow-xl">
-          <table className="w-full text-left text-xs font-mono">
+        <div className="w-full overflow-x-auto rounded-2xl border border-border-main bg-bg-surface shadow-xl">
+          <table className="w-full text-left font-mono text-xs">
             <thead>
-              <tr className="border-b border-white/5 text-slate-500 uppercase tracking-wider bg-[#070a13] text-[10px]">
+              <tr className="border-b border-border-main bg-bg-elevated text-[10px] uppercase tracking-wider text-text-muted">
                 <th className="px-6 py-4 font-bold">Propiedad</th>
                 <th className="px-6 py-4 font-bold">Tipo</th>
                 <th className="px-6 py-4 font-bold">Por Defecto</th>
                 <th className="px-6 py-4 font-bold">Descripción</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/5 text-slate-400">
+            <tbody className="divide-y divide-border-main text-text-muted">
               {[
                 { p: "variant", t: "string (10 variantes)", d: '"base"', de: "Aplica las configuraciones geométricas y microinteracciones de estilo." },
                 { p: "size", t: '"sm" | "md" | "lg" | "xl"', d: '"md"', de: "Escala los valores estructurales de padding, altura intrínseca y fuentes." },
@@ -319,13 +360,13 @@ const ButtonsDocs = () => {
                 { p: "isCart / autoCart", t: "boolean", d: "false", de: "Activa la mutación semántica a módulo de compra. autoCart emula la confirmación exitosa automáticamente." },
                 { p: "ripple", t: "boolean", d: "true", de: "Activa las ondas expansivas dinámicas calculando las coordenadas locales del cursor." },
                 { p: "gradient", t: "string (Utility classes)", d: "null", de: "Inyecta un degradado personalizado en el background (Ej: bg-gradient-to-r...)." },
-                { p: "customColor / fontSize", t: "string", d: "null", de: "Sobrescribe directamente las propiedades de color perimetral y dimensiones tipográficas." }
+                { p: "customColor / fontSize", t: "string", d: "null", de: "Sobrescribe directamente las propiedades de color perimetral y dimensiones tipográficas." },
               ].map((row, idx) => (
-                <tr key={idx} className="hover:bg-white/[0.01] transition-colors">
-                  <td className="px-6 py-4 text-blue-400 font-bold">{row.p}</td>
-                  <td className="px-6 py-4 text-indigo-300 text-[11px]">{row.t}</td>
-                  <td className="px-6 py-4 text-slate-500">{row.d}</td>
-                  <td className="px-6 py-4 text-slate-300 font-sans text-[13px] leading-relaxed">{row.de}</td>
+                <tr key={idx} className="transition-colors hover:bg-bg-elevated/50">
+                  <td className="px-6 py-4 font-bold text-brand-main">{row.p}</td>
+                  <td className="px-6 py-4 text-[11px] text-brand-hover">{row.t}</td>
+                  <td className="px-6 py-4 text-text-subtle">{row.d}</td>
+                  <td className="px-6 py-4 font-sans text-[13px] leading-relaxed text-text-muted">{row.de}</td>
                 </tr>
               ))}
             </tbody>

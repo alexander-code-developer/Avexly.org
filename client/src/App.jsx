@@ -44,14 +44,16 @@ function App() {
             <Route path="about" element={<About />} />
             <Route path="contact" element={<Contact />} />
             <Route path="howWorking" element={<HowWorking />} />
+            <Route path="*" element={<Maintenance/>} />
           </Route>
 
           {/* Library: layout propio (sin Footer ni Sidebar) */}
-          <Route path="/library" element={<Maintenance />}>
+          <Route path="/library" element={<LibraryLayout />}>
             <Route index element={<LibraryHome />} />
             <Route path="tokens" element={<DesignTokens />} />
             <Route path="typography" element={<TypographyDocs />} />
             <Route path="buttons" element={<ButtonsDocs />} />
+            <Route path="*" element={<Maintenance/>} />
           </Route>
         </Routes>
       </Router>
