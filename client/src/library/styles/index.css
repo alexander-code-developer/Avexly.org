@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  /* ─── FONDOS ─── */
+  --color-bg-base: #FDF8F6;
+  --color-bg-surface: #FFFFFF;
+  --color-bg-elevated: #F7EFEC;
+
+  /* ─── TEXTOS ─── */
+  --color-text-main: #2B1B1E;
+  --color-text-muted: #7A6A6D;
+  --color-text-subtle: #B8A8AB;
+
+  /* ─── BORDES ─── */
+  --color-border-main: #F0E4E1;
+  --color-border-hover: #D9B8BC;
+
+  /* ─── MARCA Y ACENTOS ─── */
+  --color-brand-main: #7B2D3E;
+  --color-brand-hover: #9B4458;
+  --color-brand-success: #8FA68E;
+  --color-brand-error: #C77B6B;
+
+  --color-accent-rose: #E8C4C9;
+  --color-accent-sage: #C9D6C4;
+  --color-accent-cream: #F3E6D8;
+  --color-accent-mauve: #D4B8C0;
+
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --color-primary: #7B2D3E;
+  --color-secondary: #B08A8F;
+  --color-dark: #2B1B1E;
+  --color-darker: #1A1012;
+}
+
+/* ─── Keyframes de la librería (AvButton, etc.) ─── */
+@keyframes ripple {
+  0% { transform: scale(0); opacity: 0.6; }
+  100% { transform: scale(20); opacity: 0; }
+}
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+@keyframes glitch {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 1px); }
+  40% { transform: translate(2px, -1px); }
+  60% { transform: translate(-1px, 2px); }
+  80% { transform: translate(1px, -2px); }
+  100% { transform: translate(0); }
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  50% { transform: translateX(3px); }
+  75% { transform: translateX(-2px); }
+}
+
+@layer utilities {
+  .animate-ripple { animation: ripple 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards; }
+  .animate-shimmer { animation: shimmer 1.5s infinite; }
+  .group:hover .animate-glitch { animation: glitch 0.3s ease-in-out; }
+  .group:hover .animate-shake { animation: shake 0.4s ease-in-out; }
+}
+
+/* Texto con gradiente (helper de la lib) */
+@layer components {
+  .gradient-text {
+    @apply bg-gradient-to-r from-brand-main to-accent-mauve bg-clip-text text-transparent;
+  }
+}

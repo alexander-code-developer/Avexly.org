@@ -1,10 +1,11 @@
 {
   "name": "@alexander_avexly/ui",
   "version": "1.0.5",
-  "description": "Librería de componentes atómicos con efectos de escaneo y estética dark-futurista.",
+  "description": "Librería de componentes de React con estética minimalista.",
   "type": "module",
   "main": "./dist/index.mjs",
   "module": "./dist/index.mjs",
+  "sideEffects": false,
   "exports": {
     ".": {
       "import": "./dist/index.mjs"
@@ -16,7 +17,7 @@
     "README.md"
   ],
   "scripts": {
-   "build": "npx vite build -c ../../vite.library.config.js"
+    "build": "vite build -c vite.library.config.js"
   },
   "peerDependencies": {
     "react": "^18.0.0 || ^19.0.0",

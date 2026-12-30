@@ -8,17 +8,17 @@ import About from './pages/About';
 import Contact from './pages/Contact';
 import HowWorking from './pages/HowWorking';
 import Maintenance from './pages/Maintenance';
-// import Certifications from './extra/portfolio/Certifications'; // descomenta si reactivas la ruta
 import SplashScreen from './components/SplashScreen';
 
 // Library
-import { LibraryLayout } from './extra/library/layout';
+import { LibraryLayout } from './library/layout';
 import {
   LibraryHome,
   DesignTokens,
   ButtonsDocs,
   TypographyDocs,
-} from './extra/library/pages';
+  ButtonDocs,
+} from './library/pages';
 
 // Principales
 import Home from './pages/Home';
@@ -34,26 +34,45 @@ function App() {
     <ModalProvider>
       <Router>
         <Routes>
-          {/* Ruta comodín para 404 */}
+          {/* 404 global (fuera del Layout) */}
           <Route path="*" element={<NotFound />} />
 
-          {/* Todas las rutas principales dentro del Layout (Navbar + Footer + Sidebar) */}
+          {/* Rutas principales dentro del Layout (Navbar + Footer + Sidebar) */}
           <Route path="/" element={<Layout />}>
             <Route index element={<Home />} />
             <Route path="projects" element={<Projects />} />
             <Route path="about" element={<About />} />
             <Route path="contact" element={<Contact />} />
             <Route path="howWorking" element={<HowWorking />} />
-            <Route path="*" element={<Maintenance/>} />
           </Route>
 
-          {/* Library: layout propio (sin Footer ni Sidebar) */}
+          {/* Library: layout propio */}
           <Route path="/library" element={<LibraryLayout />}>
             <Route index element={<LibraryHome />} />
             <Route path="tokens" element={<DesignTokens />} />
             <Route path="typography" element={<TypographyDocs />} />
+
+            {/* Buttons: índice + página dinámica por slug */}
             <Route path="buttons" element={<ButtonsDocs />} />
-            <Route path="*" element={<Maintenance/>} />
+            <Route path="buttons/:slug" element={<ButtonDocs />} />
+
+            {/* Categorías pendientes → Maintenance */}
+            <Route path="inputs" element={<Maintenance />} />
+            <Route path="forms" element={<Maintenance />} />
+            <Route path="badges" element={<Maintenance />} />
+            <Route path="cards" element={<Maintenance />} />
+            <Route path="layout" element={<Maintenance />} />
+            <Route path="navigation" element={<Maintenance />} />
+            <Route path="overlays" element={<Maintenance />} />
+            <Route path="data-display" element={<Maintenance />} />
+            <Route path="media" element={<Maintenance />} />
+            <Route path="feedback" element={<Maintenance />} />
+            <Route path="effects" element={<Maintenance />} />
+            <Route path="hooks" element={<Maintenance />} />
+            <Route path="utils" element={<Maintenance />} />
+
+            {/* Fallback dentro de /library */}
+            <Route path="*" element={<Maintenance />} />
           </Route>
         </Routes>
       </Router>
