@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
 import {
   FaCode,
@@ -41,6 +41,7 @@ import {
 import { GiPoolTriangle } from "react-icons/gi";
 import GlassCard from "../components/ui/GlassCard";
 import data from "../data/about.json";
+import { useLocation } from "react-router-dom";
 
 const profileImageMain =
   "https://res.cloudinary.com/ddjn9k1ox/image/upload/f_auto/q_auto/IMAGEN1_qwjw6l.jpg";
@@ -50,9 +51,8 @@ const ctaImage =
   "https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop";
 
 const About = () => {
+  const location = useLocation();
   const { about } = data;
-
-  /* ─── STATS ─── */
   const statsData = [
     {
       icon: FaCode,
@@ -84,7 +84,6 @@ const About = () => {
     },
   ];
 
-  /* ─── HOBBIES ─── */
   const hobbies = [
     { icon: FaCode, name: "Coding", color: "text-brand-main" },
     { icon: FaGuitar, name: "Playing Guitar", color: "text-brand-hover" },
@@ -94,8 +93,6 @@ const About = () => {
     { icon: FaFutbol, name: "Soccer", color: "text-brand-main" },
     { icon: GiPoolTriangle, name: "Billar", color: "text-brand-hover" },
   ];
-
-  /* ─── CAPACIDADES END-TO-END (NUEVO) ─── */
   const capabilities = [
     {
       title: "Software Engineering",
@@ -137,8 +134,6 @@ const About = () => {
       border: "border-brand-success/20",
     },
   ];
-
-  /* ─── TECNOLOGÍAS (colores → tokens vino/pastel) ─── */
   const technologies = [
     { icon: SiReact, name: "React", color: "text-brand-main" },
     { icon: SiNextdotjs, name: "Next.js", color: "text-text-main" },
@@ -156,6 +151,10 @@ const About = () => {
     { icon: SiVite, name: "Vite", color: "text-accent-mauve" },
     { icon: SiFigma, name: "Figma", color: "text-brand-hover" },
   ];
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [location.pathname, location.search]);
 
   return (
     <section className="relative min-h-screen overflow-hidden bg-bg-base px-4 pt-12 text-text-main selection:bg-brand-main/20 lg:py-24">
@@ -182,11 +181,8 @@ const About = () => {
           </h1>
         </div>
 
-        {/* ─── GRID PRINCIPAL ─── */}
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* ═══ FILA 1: ABOUT ME ═══ */}
           <GlassCard className="group relative overflow-hidden rounded-[3rem] border border-border-main bg-bg-surface/70 p-8 backdrop-blur-xl transition-all duration-500 hover:-translate-y-2 hover:bg-bg-surface/90 md:p-12 lg:col-span-12">
-            {/* Encabezado tipo terminal */}
             <div className="mb-8 flex items-center gap-4 border-b border-border-main pb-6">
               <div className="rounded-2xl bg-bg-elevated p-3.5 text-text-main shadow-sm transition-all duration-500 group-hover:scale-110 group-hover:bg-brand-main group-hover:text-white">
                 <FaTerminal size={22} />
@@ -199,7 +195,6 @@ const About = () => {
             </div>
 
             <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-              {/* Columna izquierda: texto, hobbies, stats */}
               <div className="flex h-full flex-col justify-between lg:col-span-7">
                 <div>
                   <div className="space-y-4 text-base font-normal leading-relaxed text-text-muted md:text-lg">
@@ -212,8 +207,6 @@ const About = () => {
                       {about.bio.description_2}
                     </p>
                   </div>
-
-                  {/* Hobbies */}
                   <div className="mt-8 border-t border-border-main pt-6">
                     <h4 className="mb-4 flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-brand-main/80">
                       <FaHeart className="text-brand-main" size={12} />
@@ -237,7 +230,6 @@ const About = () => {
                   </div>
                 </div>
 
-                {/* Stats */}
                 <div className="mt-8 grid grid-cols-2 gap-4 border-t border-border-main pt-6 md:grid-cols-4">
                   {statsData.map((s, i) => {
                     const StatIcon = s.icon;
@@ -263,9 +255,7 @@ const About = () => {
                 </div>
               </div>
 
-              {/* Columna derecha: imágenes superpuestas */}
               <div className="relative flex h-[350px] items-center justify-center lg:col-span-5 md:h-[450px]">
-                {/* Imagen principal */}
                 <div className="absolute right-0 top-0 z-10 h-[75%] w-[85%] overflow-hidden rounded-[2rem] border-4 border-bg-surface shadow-2xl transition-transform duration-500 group-hover:-rotate-1 group-hover:scale-[1.02]">
                   <img
                     src={profileImageMain}
@@ -274,7 +264,6 @@ const About = () => {
                   />
                 </div>
 
-                {/* Imagen secundaria */}
                 <div className="absolute bottom-0 left-0 z-20 h-[55%] w-[70%] overflow-hidden rounded-[2rem] border-4 border-bg-surface shadow-2xl transition-transform duration-500 group-hover:rotate-2 group-hover:scale-[1.05]">
                   <img
                     src={profileImageSecondary}
@@ -283,20 +272,16 @@ const About = () => {
                   />
                 </div>
 
-                {/* Badge flotante */}
                 <div className="absolute -bottom-4 right-4 z-30 flex items-center gap-2 rounded-full border border-border-main bg-bg-surface/95 px-4 py-2 shadow-xl backdrop-blur-md transition-all duration-500 group-hover:-translate-y-1 md:right-8">
                   <span className="h-2 w-2 animate-pulse rounded-full bg-brand-success" />
                   <span className="text-[10px] font-black uppercase tracking-wider text-text-main">
                     End-to-End Solver
                   </span>
                 </div>
-
-                {/* Círculo decorativo */}
                 <div className="absolute left-1/2 top-1/2 -z-0 h-48 w-48 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent-rose/40 blur-2xl" />
               </div>
             </div>
 
-            {/* ─── NUEVO: CAPACIDADES END-TO-END ─── */}
             <div className="mt-10 border-t border-border-main pt-8">
               <h4 className="mb-6 flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-brand-main/80">
                 <FaGlobe className="text-brand-main" size={12} />
@@ -324,7 +309,9 @@ const About = () => {
                             key={i}
                             className="flex items-start gap-2 text-xs leading-relaxed text-text-muted"
                           >
-                            <FaCheckCircle className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${cap.color}`} />
+                            <FaCheckCircle
+                              className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${cap.color}`}
+                            />
                             <span>{item}</span>
                           </li>
                         ))}
@@ -335,10 +322,7 @@ const About = () => {
               </div>
             </div>
           </GlassCard>
-
-          {/* ═══ FILA 2 y 3: COLUMNA IZQUIERDA (CTA + Comunidad) ═══ */}
           <div className="flex flex-col gap-8 lg:col-span-5 lg:row-span-2">
-            {/* CTA Card */}
             <div className="group relative flex flex-col items-center justify-center gap-6 overflow-hidden rounded-[3rem] border border-border-main p-8 shadow-2xl transition-all duration-500 hover:-translate-y-2 md:p-10">
               <div className="absolute inset-0 z-0">
                 <img
@@ -370,7 +354,6 @@ const About = () => {
               </Link>
             </div>
 
-            {/* Tarjeta de Comunidad */}
             <div className="group flex flex-1 flex-col items-center justify-center gap-5 rounded-[3rem] border border-border-main bg-bg-surface/70 p-8 text-center shadow-2xl backdrop-blur-xl transition-all duration-500 hover:-translate-y-2 hover:bg-bg-surface/90">
               <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-accent-rose/40 to-brand-main/20 text-text-main shadow-md transition-all duration-500 group-hover:rotate-12 group-hover:scale-110">
                 <FaHeart size={28} className="animate-pulse text-brand-main" />
@@ -389,8 +372,6 @@ const About = () => {
               </div>
             </div>
           </div>
-
-          {/* ═══ COLUMNA DERECHA: TECNOLOGÍAS ═══ */}
           <GlassCard className="flex flex-col rounded-[3rem] border border-border-main bg-bg-surface/70 p-8 backdrop-blur-xl transition-all duration-500 hover:-translate-y-2 hover:bg-bg-surface/90 md:p-10 lg:col-span-7 lg:row-span-2">
             <div className="mb-8 flex flex-col justify-between gap-4 border-b border-border-main pb-6 md:flex-row md:items-center">
               <h3 className="flex items-center gap-3 text-2xl font-bold text-text-main">

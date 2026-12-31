@@ -1,19 +1,23 @@
-import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { LuArrowLeft, LuSearch } from "react-icons/lu";
 import { FaHome } from "react-icons/fa";
 
 const NotFound = () => {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const [errorCode, setErrorCode] = useState('404');
+  const [errorCode, setErrorCode] = useState("404");
+  const location = useLocation();
 
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [location.pathname, location.search]);
   useEffect(() => {
     const interval = setInterval(() => {
       setErrorCode((prev) => {
-        if (prev === '404') return '4⨀4';
-        if (prev === '4⨀4') return '4Ø4';
-        if (prev === '4Ø4') return '404';
-        return '404';
+        if (prev === "404") return "4⨀4";
+        if (prev === "4⨀4") return "4Ø4";
+        if (prev === "4Ø4") return "404";
+        return "404";
       });
     }, 800);
     return () => clearInterval(interval);
@@ -23,17 +27,13 @@ const NotFound = () => {
     const handleMouseMove = (e) => {
       setMousePosition({ x: e.clientX, y: e.clientY });
     };
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
+    window.addEventListener("mousemove", handleMouseMove);
+    return () => window.removeEventListener("mousemove", handleMouseMove);
   }, []);
 
   return (
     <div className="relative overflow-hidden bg-bg-base p-10 selection:bg-brand-main/20">
-
-      {/* Grid decorativa pastel */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#F0E4E1_1px,transparent_1px),linear-gradient(to_bottom,#F0E4E1_1px,transparent_1px)] bg-[size:3rem_3rem] opacity-50 [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] md:bg-[size:4rem_4rem]" />
-
-      {/* Orbes animados que siguen el mouse */}
       <div
         className="absolute h-[500px] w-[500px] rounded-full bg-brand-main/15 blur-[120px] transition-all duration-1000 ease-out"
         style={{
@@ -49,7 +49,6 @@ const NotFound = () => {
         }}
       />
 
-      {/* Partículas flotantes */}
       <div className="pointer-events-none absolute inset-0">
         {[...Array(20)].map((_, i) => (
           <div
@@ -67,8 +66,6 @@ const NotFound = () => {
 
       <div className="relative z-10 flex min-h-screen items-center justify-center px-4">
         <div className="mx-auto max-w-4xl text-center">
-
-          {/* 404 animado */}
           <div className="relative mb-8 md:mb-12">
             <div className="select-none text-[120px] font-black leading-none tracking-tighter sm:text-[180px] md:text-[280px] lg:text-[350px]">
               <span className="animate-pulse bg-gradient-to-r from-brand-main via-brand-hover to-accent-mauve bg-clip-text text-transparent">
@@ -76,7 +73,6 @@ const NotFound = () => {
               </span>
             </div>
 
-            {/* Capas de glitch */}
             <div className="pointer-events-none absolute inset-0 opacity-20">
               <div className="animate-glitch-1 text-[120px] font-black leading-none tracking-tighter text-brand-main sm:text-[180px] md:text-[280px] lg:text-[350px]">
                 404
@@ -87,7 +83,6 @@ const NotFound = () => {
             </div>
           </div>
 
-          {/* Badge de estado */}
           <div className="mb-6 flex items-center justify-center gap-2 md:mb-8">
             <div className="rounded-full border border-brand-error/30 bg-brand-error/5 px-3 py-1">
               <span className="mr-2 inline-block h-2 w-2 animate-pulse rounded-full bg-brand-error" />
@@ -96,37 +91,42 @@ const NotFound = () => {
               </span>
             </div>
           </div>
-
-          {/* Mensaje principal */}
           <h1 className="mb-4 text-3xl font-black tracking-tighter text-text-main sm:text-5xl md:mb-6 md:text-7xl">
             Lost in the
             <span className="bg-gradient-to-r from-brand-main to-accent-mauve bg-clip-text text-transparent">
-              {' '}Void
+              {" "}
+              Void
             </span>
           </h1>
 
           <p className="mx-auto mb-6 max-w-xl text-sm font-light text-text-muted md:mb-8 md:text-base lg:text-lg">
-            The page you're looking for has been deleted, moved, or never existed.
-            But don't worry, we can guide you back to known space.
+            The page you're looking for has been deleted, moved, or never
+            existed. But don't worry, we can guide you back to known space.
           </p>
 
-          {/* Sugerencias */}
           <div className="mx-auto mb-8 grid max-w-md grid-cols-1 gap-3 sm:grid-cols-2 md:mb-12">
             <div className="rounded-lg border border-border-main bg-bg-surface px-4 py-2">
-              <span className="font-mono text-xs text-brand-main">/projects</span>
-              <p className="mt-1 text-[10px] text-text-subtle">Explore our work</p>
+              <span className="font-mono text-xs text-brand-main">
+                /projects
+              </span>
+              <p className="mt-1 text-[10px] text-text-subtle">
+                Explore our work
+              </p>
             </div>
             <div className="rounded-lg border border-border-main bg-bg-surface px-4 py-2">
               <span className="font-mono text-xs text-brand-main">/about</span>
-              <p className="mt-1 text-[10px] text-text-subtle">Learn about us</p>
+              <p className="mt-1 text-[10px] text-text-subtle">
+                Learn about us
+              </p>
             </div>
             <div className="rounded-lg border border-border-main bg-bg-surface px-4 py-2">
-              <span className="font-mono text-xs text-brand-main">/contact</span>
+              <span className="font-mono text-xs text-brand-main">
+                /contact
+              </span>
               <p className="mt-1 text-[10px] text-text-subtle">Get in touch</p>
             </div>
           </div>
 
-          {/* Botones de acción */}
           <div className="flex flex-col items-center justify-center gap-4 sm:flex-row md:gap-6">
             <Link
               to="/"
@@ -144,8 +144,6 @@ const NotFound = () => {
               Go Back
             </button>
           </div>
-
-          {/* Hint de búsqueda */}
           <div className="mt-8 border-t border-border-main pt-6 md:mt-12 md:pt-8">
             <div className="flex items-center justify-center gap-2 text-text-subtle">
               <LuSearch className="h-4 w-4" />

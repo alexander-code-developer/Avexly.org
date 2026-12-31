@@ -12,6 +12,7 @@ import {
   FaGithub,
   FaArrowRight,
   FaDownload,
+  FaArchive,
 } from "react-icons/fa";
 import { Link } from 'react-router-dom';
 
@@ -61,10 +62,13 @@ const LibraryHome = () => {
             <FaMicrochip size={11} className="text-brand-main" /> React 18+
           </span>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-border-main bg-bg-surface px-3 py-1 text-[11px] font-semibold text-text-muted">
-            <FaBolt size={11} className="text-brand-main" /> 12.4kb
+            <FaBolt size={11} className="text-brand-main" /> 80kB
           </span>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-border-main bg-bg-surface px-3 py-1 text-[11px] font-semibold text-text-muted">
             <FaBox size={11} className="text-brand-main" /> v1.1.1
+          </span>
+           <span className="inline-flex items-center gap-1.5 rounded-full border border-border-main bg-bg-surface px-3 py-1 text-[11px] font-semibold text-text-muted">
+            <FaArchive size={11} className="text-brand-main" /> 4 archives
           </span>
         </div>
       </header>

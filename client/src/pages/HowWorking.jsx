@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState, useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 import {
   FaComments,
   FaFileContract,
@@ -12,15 +12,20 @@ import {
   FaGlobe,
   FaServer,
 } from "react-icons/fa";
-import data from '../data/howWorking.json';
-import GlassCard from '../components/ui/GlassCard';
-import GlassCardInteractive from '../components/ui/GlassCardInteractive';
-import StepPreviewVisual from '../components/ui/StepPreviewVisual';
+import data from "../data/howWorking.json";
+import GlassCard from "../components/ui/GlassCard";
+import GlassCardInteractive from "../components/ui/GlassCardInteractive";
+import StepPreviewVisual from "../components/ui/StepPreviewVisual";
 
 const HowWorking = () => {
   const { header, intro, workflow, requirements, cta } = data;
   const [activeStep, setActiveStep] = useState(0);
   const [isHovering, setIsHovering] = useState(false);
+  const location = useLocation();
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [location.pathname, location.search]);
 
   useEffect(() => {
     if (isHovering) return;
@@ -46,14 +51,12 @@ const HowWorking = () => {
         className="absolute inset-0 opacity-40"
         style={{
           backgroundImage:
-            'radial-gradient(circle at 20% 30%, #F0E4E1 1px, transparent 1px), radial-gradient(circle at 80% 70%, #F0E4E1 1px, transparent 1px)',
-          backgroundSize: '40px 40px',
+            "radial-gradient(circle at 20% 30%, #F0E4E1 1px, transparent 1px), radial-gradient(circle at 80% 70%, #F0E4E1 1px, transparent 1px)",
+          backgroundSize: "40px 40px",
         }}
       />
 
       <div className="relative z-10 mx-auto max-w-7xl">
-
-        {/* ─── HEADER ─── */}
         <div className="mx-auto mb-12 max-w-4xl space-y-4 text-center md:mb-16">
           <h2 className="flex items-center justify-center gap-4 text-[9px] font-black uppercase tracking-[0.4em] text-brand-main/80 md:text-[10px]">
             <span className="h-[1px] w-8 bg-brand-main/30" />
@@ -62,7 +65,7 @@ const HowWorking = () => {
           </h2>
 
           <h1 className="text-4xl font-black tracking-tighter text-text-main md:text-7xl">
-            {header.title_main}{' '}
+            {header.title_main}{" "}
             <span className="bg-gradient-to-r from-brand-main via-brand-hover to-accent-mauve bg-clip-text text-transparent">
               {header.title_highlight}
             </span>
@@ -72,9 +75,14 @@ const HowWorking = () => {
             {intro.description}
           </p>
 
-          {/* Chips de especialidad del proceso */}
           <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
-            {['Software', 'Infrastructure', 'Domains & DNS', 'Networks', 'Support'].map((tag) => (
+            {[
+              "Software",
+              "Infrastructure",
+              "Domains & DNS",
+              "Networks",
+              "Support",
+            ].map((tag) => (
               <span
                 key={tag}
                 className="rounded-full border border-border-main bg-bg-elevated px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-text-muted"
@@ -85,10 +93,7 @@ const HowWorking = () => {
           </div>
         </div>
 
-        {/* ─── WORKFLOW ─── */}
         <div className="space-y-12">
-
-          {/* Dots */}
           <div className="flex items-center justify-center gap-3">
             {workflow.map((_, index) => (
               <button
@@ -98,15 +103,14 @@ const HowWorking = () => {
                 onMouseLeave={() => setIsHovering(false)}
                 className={`relative transition-all duration-700 ${
                   index === activeStep
-                    ? 'h-1.5 w-12 rounded-full bg-gradient-to-r from-brand-main to-accent-mauve shadow-[0_0_20px_-5px_rgba(123,45,62,0.4)]'
-                    : 'h-2 w-2 rounded-full bg-border-hover hover:h-1.5 hover:w-6 hover:bg-brand-main/40'
+                    ? "h-1.5 w-12 rounded-full bg-gradient-to-r from-brand-main to-accent-mauve shadow-[0_0_20px_-5px_rgba(123,45,62,0.4)]"
+                    : "h-2 w-2 rounded-full bg-border-hover hover:h-1.5 hover:w-6 hover:bg-brand-main/40"
                 }`}
                 aria-label={`Go to step ${index + 1}`}
               />
             ))}
           </div>
 
-          {/* Step Cards */}
           <div className="grid grid-cols-1 gap-3 md:grid-cols-3 lg:grid-cols-5">
             {workflow.map((item, index) => {
               const Icon = stepIcons[index] || FaCode;
@@ -128,14 +132,14 @@ const HowWorking = () => {
                   <div className="flex flex-col items-center text-center">
                     <div
                       className={`relative mb-4 transition-all duration-700 ${
-                        isActive ? 'scale-110' : 'group-hover:scale-105'
+                        isActive ? "scale-110" : "group-hover:scale-105"
                       }`}
                     >
                       <div
                         className={`rounded-2xl p-3.5 transition-all duration-700 ${
                           isActive
-                            ? 'bg-gradient-to-br from-brand-main to-brand-hover text-white shadow-[0_0_30px_-10px_rgba(123,45,62,0.5)]'
-                            : 'bg-bg-elevated text-brand-main group-hover:bg-brand-main/10 group-hover:text-brand-hover'
+                            ? "bg-gradient-to-br from-brand-main to-brand-hover text-white shadow-[0_0_30px_-10px_rgba(123,45,62,0.5)]"
+                            : "bg-bg-elevated text-brand-main group-hover:bg-brand-main/10 group-hover:text-brand-hover"
                         }`}
                       >
                         <Icon size={22} />
@@ -147,7 +151,9 @@ const HowWorking = () => {
 
                     <span
                       className={`mb-1 font-mono text-[10px] font-bold tracking-widest transition-colors duration-700 ${
-                        isActive ? 'text-brand-main' : 'text-text-subtle group-hover:text-text-muted'
+                        isActive
+                          ? "text-brand-main"
+                          : "text-text-subtle group-hover:text-text-muted"
                       }`}
                     >
                       STEP {item.step}
@@ -155,7 +161,9 @@ const HowWorking = () => {
 
                     <h4
                       className={`mb-1.5 text-sm font-bold transition-colors duration-700 ${
-                        isActive ? 'text-text-main' : 'text-text-muted group-hover:text-text-main'
+                        isActive
+                          ? "text-text-main"
+                          : "text-text-muted group-hover:text-text-main"
                       }`}
                     >
                       {item.title}
@@ -168,12 +176,12 @@ const HowWorking = () => {
                     <div
                       className={`mt-3 flex items-center gap-1.5 font-mono text-[9px] tracking-wider transition-all duration-700 ${
                         isActive
-                          ? 'text-brand-main opacity-100'
-                          : 'text-text-subtle opacity-0 group-hover:opacity-100'
+                          ? "text-brand-main opacity-100"
+                          : "text-text-subtle opacity-0 group-hover:opacity-100"
                       }`}
                     >
                       <span className="h-1 w-1 rounded-full bg-brand-main" />
-                      {isActive ? 'CURRENT' : 'SELECT'}
+                      {isActive ? "CURRENT" : "SELECT"}
                     </div>
                   </div>
                 </GlassCardInteractive>
@@ -181,13 +189,13 @@ const HowWorking = () => {
             })}
           </div>
 
-          {/* Preview */}
           <div className="mt-8">
-            <StepPreviewVisual activeStepIndex={activeStep} workflowData={workflow} />
+            <StepPreviewVisual
+              activeStepIndex={activeStep}
+              workflowData={workflow}
+            />
           </div>
         </div>
-
-        {/* ─── REQUIREMENTS ─── */}
         <div className="mt-20">
           <GlassCard className="border-brand-main/15 p-8 md:p-12">
             <div className="mb-10 flex items-center gap-4">
@@ -214,28 +222,29 @@ const HowWorking = () => {
                     <div className="mt-0.5 rounded-lg bg-brand-main/10 p-1.5 text-brand-main transition-transform duration-500 group-hover:scale-110">
                       <FaCheck size={12} />
                     </div>
-                    <p className="text-sm leading-relaxed text-text-muted">{req}</p>
+                    <p className="text-sm leading-relaxed text-text-muted">
+                      {req}
+                    </p>
                   </div>
                 </div>
               ))}
             </div>
-
-            {/* Extra: infraestructura garantizada */}
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3 border-t border-border-main pt-6 text-[10px] font-mono uppercase tracking-widest text-text-subtle">
               <span className="inline-flex items-center gap-1.5">
-                <FaServer className="h-3 w-3 text-brand-main" /> Cloud / VPS / On-premise
+                <FaServer className="h-3 w-3 text-brand-main" /> Cloud / VPS /
+                On-premise
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <FaGlobe className="h-3 w-3 text-brand-main" /> Domains & DNS
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <FaShieldAlt className="h-3 w-3 text-brand-main" /> NDA & Contracts
+                <FaShieldAlt className="h-3 w-3 text-brand-main" /> NDA &
+                Contracts
               </span>
             </div>
           </GlassCard>
         </div>
 
-        {/* ─── CTA ─── */}
         <div className="mt-20">
           <div className="relative overflow-hidden rounded-[2.5rem] border border-brand-main/20 bg-gradient-to-r from-brand-main/10 via-bg-surface to-accent-mauve/10 p-10 md:p-14">
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(123,45,62,0.05)_0%,_transparent_70%)]" />
@@ -247,7 +256,9 @@ const HowWorking = () => {
                 <h4 className="text-3xl font-black tracking-tight text-text-main md:text-4xl">
                   {cta.title}
                 </h4>
-                <p className="max-w-lg text-base text-text-muted">{cta.subtitle}</p>
+                <p className="max-w-lg text-base text-text-muted">
+                  {cta.subtitle}
+                </p>
               </div>
 
               <Link

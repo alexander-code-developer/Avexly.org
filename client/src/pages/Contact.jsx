@@ -1,15 +1,26 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useLocation } from "react-router-dom";
 import {
-  FaEnvelope, FaMapMarkerAlt, FaPhoneAlt,
-  FaCheckCircle, FaGithub, FaLinkedin, FaWhatsapp, FaPaperPlane,
-  FaCode, FaServer, FaNetworkWired, FaClock,
+  FaEnvelope,
+  FaMapMarkerAlt,
+  FaPhoneAlt,
+  FaCheckCircle,
+  FaGithub,
+  FaLinkedin,
+  FaWhatsapp,
+  FaPaperPlane,
+  FaCode,
+  FaServer,
+  FaNetworkWired,
+  FaClock,
 } from "react-icons/fa";
 import { IoSendSharp } from "react-icons/io5";
 import { useContact } from "../hooks/useContact";
 import data from "../data/contact.json";
 
 const Contact = () => {
+  const location = useLocation();
   const { contact, socials, brand } = data;
   const API_URL = import.meta.env.VITE_API_URL;
   console.log("API URL PRODUCCIÓN:", API_URL);
@@ -74,21 +85,20 @@ const Contact = () => {
     { icon: FaNetworkWired, label: "Networks & Hardware" },
   ];
 
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [location.pathname, location.search]);
+
   return (
     <section className="relative flex min-h-screen items-center justify-center overflow-hidden bg-bg-base px-4 pt-20 lg:pt-12">
-      {/* Subtle grid background */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#F0E4E1_1px,transparent_1px),linear-gradient(to_bottom,#F0E4E1_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-40 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_40%,#000_55%,transparent_100%)]"
       />
-
-      {/* Pastel glows */}
       <div className="pointer-events-none absolute -left-4 top-0 h-72 w-72 rounded-full bg-accent-rose/30 blur-[120px]" />
       <div className="pointer-events-none absolute -right-4 bottom-0 h-96 w-96 rounded-full bg-accent-mauve/25 blur-[120px]" />
 
       <div className="relative z-10 w-full max-w-6xl antialiased">
-
-        {/* ─── HEADER ─── */}
         <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="space-y-3">
             <h2 className="text-[10px] font-bold uppercase tracking-[0.5em] text-brand-main/80">
@@ -103,13 +113,12 @@ const Contact = () => {
           </div>
 
           <p className="max-w-[280px] text-sm font-medium leading-relaxed text-text-muted md:text-right">
-            Software, infrastructure, domains and networks for projects that need real problem-solving.
+            Software, infrastructure, domains and networks for projects that
+            need real problem-solving.
           </p>
         </div>
 
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-
-          {/* ─── INFO CARDS ─── */}
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3 lg:col-span-12">
             {infoCards.map((item, i) => (
               <a
@@ -140,15 +149,14 @@ const Contact = () => {
               </a>
             ))}
           </div>
-
-          {/* ─── FORM ─── */}
           <div className="relative overflow-hidden rounded-3xl border border-border-main bg-bg-surface p-6 transition-all duration-500 md:p-8 lg:col-span-8">
             <div className="mb-6 border-b border-border-main pb-4">
               <h3 className="text-lg font-bold text-text-main">
                 Send me a message
               </h3>
               <p className="mt-1 text-sm text-text-muted">
-                Tell me about your idea, domain, infrastructure or problem to solve.
+                Tell me about your idea, domain, infrastructure or problem to
+                solve.
               </p>
             </div>
 
@@ -216,11 +224,16 @@ const Contact = () => {
                   </>
                 ) : isSuccess ? (
                   <>
-                    <FaCheckCircle size={16} className="animate-bounce" /> Sent Successfully
+                    <FaCheckCircle size={16} className="animate-bounce" /> Sent
+                    Successfully
                   </>
                 ) : (
                   <>
-                    <IoSendSharp size={14} className="transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" /> Send Message
+                    <IoSendSharp
+                      size={14}
+                      className="transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"
+                    />{" "}
+                    Send Message
                   </>
                 )}
               </button>
@@ -233,19 +246,28 @@ const Contact = () => {
             </form>
           </div>
 
-          {/* ─── SIDEBAR ─── */}
           <div className="flex flex-col gap-4 lg:col-span-4">
-
-            {/* Connect */}
             <div className="flex flex-col items-center justify-center rounded-3xl border border-border-main bg-bg-surface p-6 text-center transition-all hover:border-brand-main/30">
               <h3 className="mb-6 text-[10px] font-bold uppercase tracking-[0.3em] text-text-subtle">
                 Connect
               </h3>
               <div className="flex flex-wrap justify-center gap-3">
                 {[
-                  { icon: <FaGithub />, link: socials.github, color: "hover:bg-text-main hover:text-white" },
-                  { icon: <FaLinkedin />, link: socials.linkedin, color: "hover:bg-brand-main hover:text-white" },
-                  { icon: <FaWhatsapp />, link: socials.whatsapp, color: "hover:bg-brand-success hover:text-white" },
+                  {
+                    icon: <FaGithub />,
+                    link: socials.github,
+                    color: "hover:bg-text-main hover:text-white",
+                  },
+                  {
+                    icon: <FaLinkedin />,
+                    link: socials.linkedin,
+                    color: "hover:bg-brand-main hover:text-white",
+                  },
+                  {
+                    icon: <FaWhatsapp />,
+                    link: socials.whatsapp,
+                    color: "hover:bg-brand-success hover:text-white",
+                  },
                 ].map((soc, i) => (
                   <a
                     key={i}
@@ -259,8 +281,6 @@ const Contact = () => {
                 ))}
               </div>
             </div>
-
-            {/* Capabilities */}
             <div className="rounded-3xl border border-border-main bg-bg-surface p-6">
               <p className="mb-4 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.3em] text-text-subtle">
                 <span className="h-1 w-1 rounded-full bg-brand-main" />
@@ -270,7 +290,10 @@ const Contact = () => {
                 {capabilities.map((cap, i) => {
                   const Icon = cap.icon;
                   return (
-                    <li key={i} className="flex items-center gap-3 text-xs font-medium text-text-muted">
+                    <li
+                      key={i}
+                      className="flex items-center gap-3 text-xs font-medium text-text-muted"
+                    >
                       <span className="rounded-lg bg-brand-main/10 p-1.5 text-brand-main">
                         <Icon className="h-3 w-3" />
                       </span>
@@ -280,8 +303,6 @@ const Contact = () => {
                 })}
               </ul>
             </div>
-
-            {/* Fast Response */}
             <div className="group relative overflow-hidden rounded-3xl border border-brand-main/20 bg-gradient-to-br from-brand-main/5 to-transparent p-6 text-center">
               <div className="absolute -right-10 -top-10 h-24 w-24 rounded-full bg-accent-rose/30 blur-2xl" />
               <div className="relative">
@@ -297,7 +318,6 @@ const Contact = () => {
         </div>
       </div>
 
-      {/* ─── MODAL ─── */}
       <AnimatePresence>
         {showModal && (
           <div className="fixed inset-0 z-[100] flex items-center justify-center px-4">
@@ -348,10 +368,14 @@ const Contact = () => {
                 MESSAGE ON ITS WAY!
               </h3>
               <p className="text-xs font-bold uppercase tracking-widest text-text-muted">
-                Thank you, <span className="text-brand-main">{formData.name || "friend"}</span>
+                Thank you,{" "}
+                <span className="text-brand-main">
+                  {formData.name || "friend"}
+                </span>
               </p>
               <p className="mt-4 text-sm italic leading-relaxed text-text-muted">
-                "Your message has been sent successfully. <br /> We'll be in touch soon."
+                "Your message has been sent successfully. <br /> We'll be in
+                touch soon."
               </p>
 
               <button

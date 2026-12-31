@@ -1,27 +1,27 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import React, { useState } from 'react';
-import Layout from './layouts/Layout';
-import { ModalProvider } from './context/ModalContext';
-import NotFound from './pages/NotFound';
-import Projects from './pages/Projects';
-import About from './pages/About';
-import Contact from './pages/Contact';
-import HowWorking from './pages/HowWorking';
-import Maintenance from './pages/Maintenance';
-import SplashScreen from './components/SplashScreen';
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import React, { useState } from "react";
+import Layout from "./layouts/Layout";
+import { ModalProvider } from "./context/ModalContext";
+import NotFound from "./pages/NotFound";
+import Projects from "./pages/Projects";
+import About from "./pages/About";
+import Contact from "./pages/Contact";
+import HowWorking from "./pages/HowWorking";
+import Maintenance from "./pages/Maintenance";
+import SplashScreen from "./components/SplashScreen";
 
 // Library
-import { LibraryLayout } from './library/layout';
+import { LibraryLayout } from "./library/layout";
 import {
   LibraryHome,
   DesignTokens,
   ButtonsDocs,
   TypographyDocs,
   ButtonDocs,
-} from './library/pages';
+} from "./library/pages";
 
-// Principales
-import Home from './pages/Home';
+// Principal
+import Home from "./pages/Home";
 
 function App() {
   const [loading, setLoading] = useState(true);
@@ -34,10 +34,8 @@ function App() {
     <ModalProvider>
       <Router>
         <Routes>
-          {/* 404 global (fuera del Layout) */}
           <Route path="*" element={<NotFound />} />
 
-          {/* Rutas principales dentro del Layout (Navbar + Footer + Sidebar) */}
           <Route path="/" element={<Layout />}>
             <Route index element={<Home />} />
             <Route path="projects" element={<Projects />} />
@@ -46,17 +44,14 @@ function App() {
             <Route path="howWorking" element={<HowWorking />} />
           </Route>
 
-          {/* Library: layout propio */}
           <Route path="/library" element={<LibraryLayout />}>
             <Route index element={<LibraryHome />} />
             <Route path="tokens" element={<DesignTokens />} />
             <Route path="typography" element={<TypographyDocs />} />
 
-            {/* Buttons: índice + página dinámica por slug */}
             <Route path="buttons" element={<ButtonsDocs />} />
             <Route path="buttons/:slug" element={<ButtonDocs />} />
 
-            {/* Categorías pendientes → Maintenance */}
             <Route path="inputs" element={<Maintenance />} />
             <Route path="forms" element={<Maintenance />} />
             <Route path="badges" element={<Maintenance />} />
@@ -71,7 +66,7 @@ function App() {
             <Route path="hooks" element={<Maintenance />} />
             <Route path="utils" element={<Maintenance />} />
 
-            {/* Fallback dentro de /library */}
+            {/* Fallback  of /library */}
             <Route path="*" element={<Maintenance />} />
           </Route>
         </Routes>

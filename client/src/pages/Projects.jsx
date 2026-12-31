@@ -5,12 +5,18 @@ import ProjectsHeader from "./components/projects/ProjectsHeader";
 import ProjectFilters from "./components/projects/ProjectFilters";
 import ProjectsGrid from "./components/projects/ProjectsGrid";
 import EmptyState from "./components/projects/EmptyState";
+import { useLocation } from "react-router-dom";
 
 const Projects = () => {
   const [activeFilter, setActiveFilter] = useState('All');
   const [selectedProject, setSelectedProject] = useState(null);
   const [isMobile, setIsMobile] = useState(false);
   const [activeCardId, setActiveCardId] = useState(null);
+  const location = useLocation();
+
+  useEffect(() => {
+    window.scrollTo({top:0, behavior:"smooth"});
+  }, [location.pathname, location.search]);
 
   useEffect(() => {
     const checkMobile = () => setIsMobile(window.innerWidth < 1024);
