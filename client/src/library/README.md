@@ -5,23 +5,23 @@
 
 [![npm version](https://img.shields.io/npm/v/@alexander_avexly/ui?color=7B2D3E)](https://www.npmjs.com/package/@alexander_avexly/ui)
 [![npm downloads](https://img.shields.io/npm/dm/@alexander_avexly/ui?color=9B4458)](https://www.npmjs.com/package/@alexander_avexly/ui)
-[![license](https://img.shields.io/npm/l/@alexander_avexly/ui?color=8FA68E)](../../../LICENSE)
+[![license](https://img.shields.io/npm/l/@alexander_avexly/ui?color=8FA68E)](https://github.com/alexander-code-developer/Avexly.org/blob/main/LICENSE)
 
 ---
 
-## ✨ Philosophy
+## Philosophy
 
 Avexly UI is not just a component library — it's the **design system behind the Avexly ecosystem**:
 
-- 🍷 **Wine & pastel palette** (`#7B2D3E` primary, warm creams, sage accents)
-- 📐 **Minimalist & accessible** by default
-- ⚡ **Small, typed, and production-ready**
-- 🧩 **Composable** — every component is a wrapper of a solid base
-- 🛠️ **End-to-end mindset** — built by a Systems Engineer who cares about software, infrastructure, domains, and delivery
+-  **Wine & pastel palette** (`#7B2D3E` primary, warm creams, sage accents)
+-  **Minimalist & accessible** by default
+-  **Small, typed, and production-ready**
+-  **Composable** — every component is a wrapper of a solid base
+-  **End-to-end mindset** — built by a Systems Engineer who cares about software, infrastructure, domains, and delivery
 
 ---
 
-## 📦 Installation
+## Installation
 
 ```bash
 npm install @alexander_avexly/ui
@@ -41,7 +41,7 @@ npm install react react-dom framer-motion react-icons
 
 ---
 
-## 🎨 Tailwind CSS setup
+## Tailwind CSS setup
 
 Avexly UI is styled with **Tailwind CSS v4**. In your app's main CSS file:
 
@@ -89,7 +89,7 @@ The package ships with the wine/pastel tokens. If you want to reuse them in your
 
 ---
 
-## 🧩 Components
+##  Components
 
 ### `AvButton`
 
@@ -160,7 +160,7 @@ import { CopyButton } from '@alexander_avexly/ui';
 
 ---
 
-## 🏗️ Project Structure
+##  Project Structure
 
 ```text
 src/library/
@@ -187,15 +187,14 @@ src/library/
 ├── layout/                 # Docs layout (sidebar, footer, etc.)
 ├── styles/
 │   └── index.css           # Wine/pastel tokens + keyframes
-├── tokens/
 ├── index.js                # npm entry point
 ├── package.json
-└── vite.library.config.js
+└── ../../vite.library.config.js
 ```
 
 ---
 
-## 🛠️ Local Development
+##  Local Development
 
 ```bash
 # 1. Install dependencies (from client/)
@@ -213,7 +212,7 @@ The docs are served at `/library` inside your portfolio app.
 
 ---
 
-## 🚀 Publishing
+##  Publishing
 
 ```bash
 cd src/library
@@ -232,7 +231,7 @@ npm publish --access public
 
 ---
 
-## 🎨 Design Tokens
+##  Design Tokens
 
 | Token | Value | Usage |
 |---|---|---|
@@ -257,13 +256,13 @@ npm publish --access public
 
 ## 📄 License
 
-MIT © [Jesus Alexander Martinez Rivera](https://avexly.org)
+MIT © [Jesus Alexander Martinez Rivera](https://github.com/alexander-code-developer/Avexly.org/blob/main/LICENSE)
 
 ---
 
-## 🔗 Links
+## 🔗 Creator links
 
 - **NPM:** https://www.npmjs.com/package/@alexander_avexly/ui
-- **GitHub:** https://github.com/alexander-code-developer/Avexly.org
+- **GitHub:** https://github.com/alexander-code-developer
 - **Portfolio:** https://avexly.org
 - **LinkedIn:** https://linkedin.com/in/jesus-alexander-martinez-rivera-avexly

@@ -11,66 +11,66 @@ import {
 } from 'react-icons/fa6';
 
 /* ────────────────────────────────────────────────────────────
-   DATOS
+   DATA
    ──────────────────────────────────────────────────────────── */
 const services = [
   {
     icon: FaCode,
-    title: 'Desarrollo Web Corporativo',
-    description: 'Sitios de alto rendimiento, optimizados para SEO y conversión. Diseño a la medida de tu marca.',
-    features: ['React / Next.js', 'Diseño UX/UI', 'Performance 100/100', 'SEO Técnico'],
+    title: 'Corporate Web Development',
+    description: 'High-performance websites, optimized for SEO and conversion. Design tailored to your brand.',
+    features: ['React / Next.js', 'UX/UI Design', 'Performance 100/100', 'Technical SEO'],
     accent: 'main',
   },
   {
     icon: FaServer,
-    title: 'Plataformas SaaS',
-    description: 'Sistemas completos de gestión, suscripciones, dashboards y paneles administrativos multi-tenant.',
-    features: ['Multi-tenant', 'Stripe Integration', 'Panel de Admin', 'API REST'],
+    title: 'SaaS Platforms',
+    description: 'Complete management systems, subscriptions, dashboards, and multi-tenant admin panels.',
+    features: ['Multi-tenant', 'Stripe Integration', 'Admin Panel', 'REST API'],
     accent: 'success',
   },
   {
     icon: FaWifi,
-    title: 'Integración NFC & IoT',
-    description: 'Conectamos el mundo físico con el digital: chips NFC, tarjetas inteligentes, sensores y hardware.',
-    features: ['Chips NFC', 'Gateways IoT', 'Analítica', 'Control de Acceso'],
+    title: 'NFC & IoT Integration',
+    description: 'I connect the physical world with the digital: NFC chips, smart cards, sensors, and hardware.',
+    features: ['NFC Chips', 'IoT Gateways', 'Analytics', 'Access Control'],
     accent: 'mauve',
   },
   {
     icon: FaMobile,
-    title: 'Aplicaciones Móviles',
-    description: 'Apps nativas y multiplataforma para iOS y Android que extienden tu negocio a cada bolsillo.',
+    title: 'Mobile Applications',
+    description: 'Native and cross-platform apps for iOS and Android that extend your business into every pocket.',
     features: ['React Native', 'Flutter', 'Push Notifications', 'Stores'],
     accent: 'main',
   },
   {
     icon: FaLaptop,
-    title: 'Diseño UI/UX',
-    description: 'Interfaces intuitivas y atractivas que enamoran a tus usuarios y aumentan la retención.',
-    features: ['Wireframes', 'Prototipos', 'Design System', 'User Testing'],
+    title: 'UI/UX Design',
+    description: 'Intuitive and attractive interfaces that delight your users and increase retention.',
+    features: ['Wireframes', 'Prototypes', 'Design System', 'User Testing'],
     accent: 'success',
   },
   {
     icon: FaCloud,
     title: 'DevOps & Cloud',
-    description: 'Infraestructura escalable, despliegues automatizados y monitoreo 24/7 en la nube.',
-    features: ['AWS / GCP', 'CI/CD', 'Docker', 'Monitoreo'],
+    description: 'Scalable infrastructure, automated deployments, and 24/7 monitoring in the cloud.',
+    features: ['AWS / GCP', 'CI/CD', 'Docker', 'Monitoring'],
     accent: 'mauve',
   },
 ];
 
 const process = [
-  { step: '01', title: 'Descubrimiento', desc: 'Entendemos tu negocio, objetivos y usuarios.', icon: FaMagnifyingGlass },
-  { step: '02', title: 'Estrategia', desc: 'Diseñamos la arquitectura y el roadmap técnico.', icon: FaLightbulb },
-  { step: '03', title: 'Diseño', desc: 'Prototipamos la experiencia y la interfaz visual.', icon: FaPalette },
-  { step: '04', title: 'Desarrollo', desc: 'Construimos con código limpio y escalable.', icon: FaTerminal },
-  { step: '05', title: 'Lanzamiento', desc: 'Desplegamos, monitoreamos y optimizamos.', icon: FaRocket },
+  { step: '01', title: 'Discovery', desc: 'I understand your business, goals, and users.', icon: FaMagnifyingGlass },
+  { step: '02', title: 'Strategy', desc: 'I design the architecture and technical roadmap.', icon: FaLightbulb },
+  { step: '03', title: 'Design', desc: 'I prototype the experience and visual interface.', icon: FaPalette },
+  { step: '04', title: 'Development', desc: 'I build with clean, scalable code.', icon: FaTerminal },
+  { step: '05', title: 'Launch', desc: 'I deploy, monitor, and optimize.', icon: FaRocket },
 ];
 
 const stats = [
-  { value: '50+', label: 'Proyectos entregados', icon: FaChartLine },
-  { value: '99.5%', label: 'Uptime garantizado', icon: FaShieldHalved },
-  { value: '<24h', label: 'Tiempo de respuesta', icon: FaClock },
-  { value: '6+', label: 'Años de experiencia', icon: FaStar },
+  { value: '50+', label: 'Projects delivered', icon: FaChartLine },
+  { value: '99.5%', label: 'Guaranteed uptime', icon: FaShieldHalved },
+  { value: '<24h', label: 'Response time', icon: FaClock },
+  { value: '6+', label: 'Years of experience', icon: FaStar },
 ];
 
 const techStack = [
@@ -85,35 +85,28 @@ const techStack = [
 ];
 
 const testimonials = [
-  { quote: 'Avexly transformó completamente nuestra operación. El sistema NFC que implementaron aumentó nuestras ventas un 40%.', author: 'María González', role: 'Directora, Panadería La Tradición', rating: 5 },
-  { quote: 'La plataforma SaaS que desarrollaron es robusta, elegante y fácil de usar. El equipo siempre está disponible.', author: 'Carlos Ruiz', role: 'Fundador, Museo Digital MX', rating: 5 },
-  { quote: 'Pasamos de hojas de Excel a un sistema completo en 6 semanas. Profesionales de principio a fin.', author: 'Ana Martínez', role: 'Gerente, Concesionario AutoMax', rating: 5 },
+  { quote: 'Avexly completely transformed our operation. The NFC system they implemented increased our sales by 40%.', author: 'María González', role: 'Director, Panadería La Tradición', rating: 5 },
+  { quote: 'The SaaS platform they developed is robust, elegant, and easy to use. The team is always available.', author: 'Carlos Ruiz', role: 'Founder, Museo Digital MX', rating: 5 },
+  { quote: 'We went from Excel spreadsheets to a complete system in 6 weeks. Professionals from start to finish.', author: 'Ana Martínez', role: 'Manager, Concesionario AutoMax', rating: 5 },
 ];
 
 const faqs = [
-  { q: '¿Cuánto tiempo toma desarrollar un proyecto?', a: 'Depende de la complejidad. Una landing page puede tomar 2 semanas; una plataforma SaaS completa entre 6 y 12 semanas. Siempre entregamos un cronograma claro antes de comenzar.' },
-  { q: '¿Cómo funcionan los chips NFC?', a: 'Los chips NFC son etiquetas físicas que se comunican con el teléfono por contacto. Los programamos para que al escanearlos abran una URL, formulario o acción específica. Ideales para menús, fichas de producto y tarjetas de presentación.' },
-  { q: '¿Qué pasa si el proyecto necesita cambios después de la entrega?', a: 'Todos nuestros planes incluyen un periodo de soporte post-lanzamiento. Después de ese periodo, cualquier cambio o nuevo módulo se cotiza por separado.' },
-  { q: '¿Puedo pagar en mensualidades?', a: 'Sí. Ofrecemos planes flexibles: pago único con descuento, 50/50, o instalación + mensualidades. Lo definimos juntos según tu flujo de caja.' },
-  { q: '¿Trabajan con clientes fuera de México?', a: 'Sí, trabajamos de forma remota con clientes de toda Latinoamérica y Estados Unidos. Todo el proceso puede llevarse a cabo sin reuniones presenciales.' },
+  { q: 'How long does it take to develop a project?', a: 'It depends on the complexity. A landing page can take 2 weeks; a complete SaaS platform between 6 and 12 weeks. I always deliver a clear timeline before starting.' },
+  { q: 'How do NFC chips work?', a: 'NFC chips are physical tags that communicate with the phone by contact. I program them so that when scanned, they open a URL, form, or specific action. Ideal for menus, product cards, and business cards.' },
+  { q: 'What happens if the project needs changes after delivery?', a: 'All my plans include a post-launch support period. After that period, any change or new module is quoted separately.' },
+  { q: 'Can I pay in monthly installments?', a: 'Yes. I offer flexible plans: one-time payment with discount, 50/50, or setup + monthly installments. We define it together based on your cash flow.' },
+  { q: 'Do you work with clients outside of Mexico?', a: 'Yes, I work remotely with clients throughout Latin America and the United States. The entire process can be carried out without in-person meetings.' },
 ];
 
 const values = [
-  { icon: FaGem, title: 'Calidad Premium', desc: 'No entregamos nada que no nos enorgullezca.' },
-  { icon: FaHandshake, title: 'Transparencia', desc: 'Comunicación clara en cada etapa del proyecto.' },
-  { icon: FaTrophy, title: 'Resultados', desc: 'Nos medimos por el impacto en tu negocio.' },
-  { icon: FaHeart, title: 'Pasión', desc: 'Amamos lo que hacemos y se nota en cada línea.' },
-];
-
-const team = [
-  { name: 'Alexander Martínez', role: 'Fundador & Lead Developer', initials: 'AM' },
-  { name: 'María López', role: 'UI/UX Designer', initials: 'ML' },
-  { name: 'Carlos Ruiz', role: 'Backend Engineer', initials: 'CR' },
-  { name: 'Ana García', role: 'Project Manager', initials: 'AG' },
+  { icon: FaGem, title: 'Premium Quality', desc: 'I don\'t deliver anything I\'m not proud of.' },
+  { icon: FaHandshake, title: 'Transparency', desc: 'Clear communication at every stage of the project.' },
+  { icon: FaTrophy, title: 'Results', desc: 'I measure myself by the impact on your business.' },
+  { icon: FaHeart, title: 'Passion', desc: 'I love what I do and it shows in every line.' },
 ];
 
 /* ────────────────────────────────────────────────────────────
-   MAPA DE ACENTOS (clases reales — Tailwind no acepta dinámicas)
+   ACCENT MAP (real classes — Tailwind doesn't accept dynamic ones)
    ──────────────────────────────────────────────────────────── */
 const accentMap = {
   main: {
@@ -149,7 +142,7 @@ const fadeUp = {
 };
 
 /* ────────────────────────────────────────────────────────────
-   SUB-COMPONENTES
+   SUB-COMPONENTS
    ──────────────────────────────────────────────────────────── */
 const GlowOrb = ({ className = '' }) => (
   <div
@@ -278,7 +271,7 @@ const FaqItem = ({ faq, index, isOpen, onToggle }) => (
 );
 
 /* ────────────────────────────────────────────────────────────
-   PÁGINA PRINCIPAL
+   MAIN PAGE
    ──────────────────────────────────────────────────────────── */
 const Home = () => {
   const [openFaq, setOpenFaq] = useState(null);
@@ -305,7 +298,7 @@ const Home = () => {
     <div className="overflow-x-hidden bg-bg-base text-text-main selection:bg-brand-main/20 -mt-15">
       {/* ═══════════ HERO ═══════════ */}
       <section className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 pb-16 pt-24">
-        {/* Grid decorativa MUY sutil (blanco/rosado, no azul) */}
+        {/* Very subtle decorative grid (white/pink, not blue) */}
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-[linear-gradient(to_right,#F0E4E1_1px,transparent_1px),linear-gradient(to_bottom,#F0E4E1_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-40 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_40%,#000_55%,transparent_100%)]"
@@ -315,17 +308,17 @@ const Home = () => {
 
         <div className="relative z-10 mx-auto max-w-6xl text-center">
           <motion.div
-  initial={{ opacity: 0, y: 16 }}
-  animate={{ opacity: 1, y: 0 }}
-  transition={{ duration: 0.5 }}
-  className="mb-8 flex items-center justify-center gap-4 text-[10px] font-black uppercase tracking-[0.4em] text-brand-main/80 md:text-[11px]"
->
-  <span className="h-[1px] w-8 bg-brand-main/30" aria-hidden="true" />
-  <span className="flex items-center gap-2">
-    Disponibles para nuevos proyectos
-  </span>
-  <span className="h-[1px] w-8 bg-brand-main/30" aria-hidden="true" />
-</motion.div> 
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="mb-8 flex items-center justify-center gap-4 text-[10px] font-black uppercase tracking-[0.4em] text-brand-main/80 md:text-[11px]"
+          >
+            <span className="h-[1px] w-8 bg-brand-main/30" aria-hidden="true" />
+            <span className="flex items-center gap-2">
+              Available for new projects
+            </span>
+            <span className="h-[1px] w-8 bg-brand-main/30" aria-hidden="true" />
+          </motion.div>
 
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
@@ -333,10 +326,10 @@ const Home = () => {
             transition={{ duration: 0.7, delay: 0.1 }}
             className="mb-8 text-4xl font-black leading-[0.95] tracking-tighter sm:text-6xl md:text-7xl lg:text-8xl"
           >
-            Convertimos ideas en
+            I turn ideas into
             <br />
             <span className="bg-gradient-to-r from-brand-main via-brand-hover to-accent-mauve bg-clip-text text-transparent">
-              software que escala.
+              software that scales.
             </span>
           </motion.h1>
 
@@ -346,9 +339,9 @@ const Home = () => {
             transition={{ duration: 0.7, delay: 0.2 }}
             className="mx-auto mb-12 max-w-2xl text-base leading-relaxed text-text-muted md:text-lg"
           >
-            Somos una agencia especializada en plataformas SaaS, integración de
-            hardware NFC y aplicaciones web de alto rendimiento para empresas que
-            quieren crecer.
+            I'm Jesus Alexander, a Systems Engineer specialized in SaaS
+            platforms, NFC hardware integration, and high-performance web
+            applications for companies that want to grow.
           </motion.p>
 
           <motion.div
@@ -361,40 +354,38 @@ const Home = () => {
               to="/contact"
               className="group inline-flex items-center gap-3 rounded-xl bg-brand-main px-8 py-4 text-sm font-bold uppercase tracking-wider text-white shadow-[0_10px_30px_-12px_rgba(123,45,62,0.5)] transition-all duration-300 hover:-translate-y-1 hover:bg-brand-hover hover:shadow-[0_20px_40px_-12px_rgba(155,68,88,0.55)] active:scale-95"
             >
-              Iniciar Proyecto
+              Start a Project
               <FaArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
             </Link>
             <Link
               to="/projects"
               className="inline-flex items-center rounded-xl border border-border-main bg-bg-surface px-8 py-4 text-sm font-bold uppercase tracking-wider text-text-main transition-all duration-300 hover:border-border-hover hover:bg-bg-elevated"
             >
-              Ver Portafolio
+              View Portfolio
             </Link>
           </motion.div>
-
-
         </div>
       </section>
 
-      {/* ═══════════ MARQUEE TECH ═══════════ */}
+      {/* ═══════════ TECH MARQUEE ═══════════ */}
       <section className="border-y border-border-main bg-bg-surface/60 py-8">
         <div className="mx-auto mb-6 max-w-7xl px-4">
           <p className="text-center text-[10px] font-bold uppercase tracking-[0.3em] text-text-subtle">
-            Construimos con las mejores tecnologías
+            I build with the best technologies
           </p>
         </div>
         <Marquee items={techStack} />
       </section>
 
-      {/* ═══════════ SERVICIOS ═══════════ */}
+      {/* ═══════════ SERVICES ═══════════ */}
       <section className="relative px-4 py-24">
         <GlowOrb className="left-0 top-1/4 h-96 w-96 bg-accent-rose/20" />
         <div className="relative mx-auto max-w-7xl">
           <SectionHeading
-            eyebrow="Nuestros Servicios"
-            title="Soluciones"
-            highlight="completas"
-            description="Desde la conceptualización hasta el lanzamiento. Cubrimos todo el ciclo de vida de tu producto digital."
+            eyebrow="What I Do"
+            title="Complete"
+            highlight="solutions"
+            description="From concept to launch. I cover the entire lifecycle of your digital product."
           />
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {services.map((service, i) => (
@@ -404,15 +395,15 @@ const Home = () => {
         </div>
       </section>
 
-      {/* ═══════════ PROCESO ═══════════ */}
+      {/* ═══════════ PROCESS ═══════════ */}
       <section className="relative overflow-hidden border-y border-border-main bg-bg-surface/60 px-4 py-24">
         <GlowOrb className="right-0 top-0 h-96 w-96 bg-accent-sage/20" />
         <div className="relative z-10 mx-auto max-w-7xl">
           <SectionHeading
-            eyebrow="Cómo trabajamos"
-            title="Un proceso"
-            highlight="transparente"
-            description="Cinco pasos claros para llevar tu proyecto del concepto al mercado sin sorpresas."
+            eyebrow="How I work"
+            title="A transparent"
+            highlight="process"
+            description="Five clear steps to take your project from concept to market without surprises."
           />
           <div className="grid gap-4 md:grid-cols-5">
             {process.map((p, i) => {
@@ -450,10 +441,10 @@ const Home = () => {
         </div>
       </section>
 
-      {/* ═══════════ VALORES ═══════════ */}
+      {/* ═══════════ VALUES ═══════════ */}
       <section className="px-4 py-24">
         <div className="mx-auto max-w-7xl">
-          <SectionHeading eyebrow="Nuestros Valores" title="Lo que nos" highlight="define" />
+          <SectionHeading eyebrow="My Values" title="What" highlight="defines me" />
           <div className="grid gap-6 md:grid-cols-4">
             {values.map((v, i) => {
               const Icon = v.icon;
@@ -479,7 +470,7 @@ const Home = () => {
         </div>
       </section>
 
-      {/* ═══════════ ESTADÍSTICAS ═══════════ */}
+      {/* ═══════════ STATS ═══════════ */}
       <section className="border-y border-border-main bg-bg-surface/60 px-4 py-24">
         <div className="mx-auto max-w-7xl">
           <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
@@ -511,13 +502,13 @@ const Home = () => {
         </div>
       </section>
 
-      {/* ═══════════ TESTIMONIOS ═══════════ */}
+      {/* ═══════════ TESTIMONIALS ═══════════ */}
       <section className="px-4 py-24">
         <div className="mx-auto max-w-7xl">
           <SectionHeading
-            eyebrow="Testimonios"
-            title="Lo que dicen"
-            highlight="nuestros clientes"
+            eyebrow="Testimonials"
+            title="What my"
+            highlight="clients say"
           />
           <div className="grid gap-6 md:grid-cols-3">
             {testimonials.map((t, i) => (
@@ -530,7 +521,7 @@ const Home = () => {
                 viewport={{ once: true }}
                 className="rounded-3xl border border-border-main bg-bg-surface p-8 transition-all duration-300 hover:-translate-y-1 hover:border-border-hover hover:shadow-[0_20px_45px_-25px_rgba(123,45,62,0.3)]"
               >
-                <div className="mb-4 flex gap-1" aria-label={`${t.rating} de 5 estrellas`}>
+                <div className="mb-4 flex gap-1" aria-label={`${t.rating} out of 5 stars`}>
                   {Array.from({ length: t.rating }).map((_, j) => (
                     <FaStar key={j} className="h-4 w-4 text-brand-main" aria-hidden="true" />
                   ))}
@@ -553,43 +544,13 @@ const Home = () => {
         </div>
       </section>
 
-      {/* ═══════════ EQUIPO ═══════════ */}
-      <section className="border-y border-border-main bg-bg-surface/60 px-4 py-24">
-        <div className="mx-auto max-w-7xl">
-          <SectionHeading
-            eyebrow="Nuestro Equipo"
-            title="Personas"
-            highlight="detrás del código"
-          />
-          <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
-            {team.map((member, i) => (
-              <motion.div
-                key={member.name}
-                variants={fadeUp}
-                initial="hidden"
-                whileInView="show"
-                custom={i}
-                viewport={{ once: true }}
-                className="rounded-2xl border border-border-main bg-bg-surface p-6 text-center transition-all duration-300 hover:border-border-hover"
-              >
-                <div className="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-brand-main to-accent-mauve text-2xl font-black text-white">
-                  {member.initials}
-                </div>
-                <h3 className="mb-1 font-bold text-text-main">{member.name}</h3>
-                <p className="text-xs text-text-muted">{member.role}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ═══════════ FAQ ═══════════ */}
       <section className="px-4 py-24">
         <div className="mx-auto max-w-3xl">
           <SectionHeading
-            eyebrow="Preguntas Frecuentes"
-            title="¿Tienes"
-            highlight="dudas?"
+            eyebrow="Frequently Asked Questions"
+            title="Got"
+            highlight="questions?"
           />
           <div className="space-y-3">
             {faqItems.map((faq) => (
@@ -605,7 +566,7 @@ const Home = () => {
         </div>
       </section>
 
-      {/* ═══════════ CTA FINAL ═══════════ */}
+      {/* ═══════════ FINAL CTA ═══════════ */}
       <section className="relative overflow-hidden px-4 py-24">
         <div
           aria-hidden="true"
@@ -627,25 +588,25 @@ const Home = () => {
               <FaRocket className="h-8 w-8 text-brand-main" aria-hidden="true" />
             </div>
             <h2 className="mb-4 text-3xl font-black tracking-tighter text-text-main md:text-5xl">
-              ¿Listo para <span className="text-brand-main">despegar</span>?
+              Ready to <span className="text-brand-main">take off</span>?
             </h2>
             <p className="mx-auto mb-10 max-w-xl leading-relaxed text-text-muted">
-              Agenda una llamada de 30 minutos sin compromiso. Analizamos tu
-              proyecto y te decimos exactamente cómo podemos ayudarte.
+              Schedule a 30-minute call with no commitment. I'll analyze your
+              project and tell you exactly how I can help you.
             </p>
             <div className="flex flex-col justify-center gap-4 sm:flex-row">
               <Link
                 to="/contact"
                 className="group inline-flex items-center justify-center gap-3 rounded-xl bg-brand-main px-10 py-4 text-sm font-bold uppercase tracking-wider text-white shadow-[0_10px_30px_-12px_rgba(123,45,62,0.5)] transition-all hover:-translate-y-1 hover:bg-brand-hover hover:shadow-[0_20px_40px_-12px_rgba(155,68,88,0.55)] active:scale-95"
               >
-                Agendar Llamada
+                Schedule a Call
                 <FaArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
               </Link>
               <Link
                 to="/how-working"
                 className="inline-flex items-center justify-center rounded-xl border border-border-main bg-bg-surface px-10 py-4 text-sm font-bold uppercase tracking-wider text-text-main transition-all hover:border-border-hover hover:bg-bg-elevated"
               >
-                Ver cómo trabajamos
+                See how I work
               </Link>
             </div>
           </motion.div>
@@ -657,7 +618,7 @@ const Home = () => {
         {showTopBtn && (
           <motion.button
             type="button"
-            aria-label="Volver arriba"
+            aria-label="Back to top"
             onClick={scrollToTop}
             initial={{ opacity: 0, scale: 0.5 }}
             animate={{ opacity: 1, scale: 1 }}

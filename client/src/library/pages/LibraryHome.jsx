@@ -222,7 +222,8 @@ const LibraryHome = () => {
 
     {/* Install now → va a la documentación de botones */}
     <Link
-      to="/library/buttons"
+      to="https://www.npmjs.com/package/@alexander_avexly/ui/v/1.1.1?activeTab=readme"
+      target='_blank'
       className="group inline-flex items-center gap-2 rounded-xl bg-brand-main px-6 py-3 text-sm font-bold text-white shadow-[0_10px_30px_-12px_rgba(123,45,62,0.5)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-hover hover:shadow-[0_20px_40px_-12px_rgba(155,68,88,0.55)] active:scale-95"
     >
       <FaDownload size={16} className="transition-transform group-hover:translate-y-0.5" />

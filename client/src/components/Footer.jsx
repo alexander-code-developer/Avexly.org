@@ -14,23 +14,23 @@ import { SiGmail } from 'react-icons/si';
 import avexly from '../data/avexly.json';
 
 const legalLinks = [
-  { label: 'Aviso Legal', to: '/legal/aviso-legal' },
-  { label: 'Privacidad', to: '/legal/privacidad' },
-  { label: 'Términos y Condiciones', to: '/legal/terminos' },
+  { label: 'Legal Notice', to: '/legal/aviso-legal' },
+  { label: 'Privacy', to: '/legal/privacidad' },
+  { label: 'Terms and Conditions', to: '/legal/terminos' },
   { label: 'Cookies', to: '/legal/cookies' },
 ];
 
 const legalDocs = [
-  { label: 'NDA / Confidencialidad', to: '/legal/nda' },
-  { label: 'Contrato de Servicios', to: '/legal/contrato-servicios' },
+  { label: 'NDA / Confidentiality', to: '/legal/nda' },
+  { label: 'Service Agreement', to: '/legal/contrato-servicios' },
 ];
 
 const navLinks = [
-  { label: 'Inicio', to: '/' },
-  { label: 'Proyectos', to: '/projects' },
-  { label: 'Sobre mí', to: '/about' },
-  { label: 'Cómo trabajo', to: '/howWorking' },
-  { label: 'Contacto', to: '/contact' },
+  { label: 'Home', to: '/' },
+  { label: 'Projects', to: '/projects' },
+  { label: 'About me', to: '/about' },
+  { label: 'How I work', to: '/howWorking' },
+  { label: 'Contact', to: '/contact' },
   { label: 'Library', to: '/library' },
 ];
 
@@ -49,14 +49,14 @@ const Footer = () => {
     <footer className="relative mt-20 w-full bg-brand-main text-white border-t border-white/15">
       <div className="w-full px-6 md:px-10 lg:px-14">
 
-        {/* ─── BLOQUE SUPERIOR: CTA COMPACTO ─── */}
+        {/* ─── TOP BLOCK: COMPACT CTA ─── */}
         <div className="flex flex-col gap-5 border-b border-white/15 py-10 md:flex-row md:items-center md:justify-between">
           <div>
             <p className="mb-1.5 font-mono text-[11px] uppercase tracking-[0.28em] text-accent-rose">
               Engineering the next era
             </p>
             <h2 className="text-2xl font-bold tracking-tight text-white md:text-3xl lg:text-4xl">
-              ¿Listo para construir algo que escale?
+              Ready to build something that scales?
             </h2>
           </div>
 
@@ -64,27 +64,26 @@ const Footer = () => {
             to="/contact"
             className="group inline-flex w-fit shrink-0 items-center gap-2.5 rounded-full bg-white px-6 py-3 text-sm font-bold text-brand-main transition-transform duration-300 hover:-translate-y-0.5"
           >
-            <span>Iniciar un proyecto</span>
+            <span>Start a project</span>
             <FaArrowUpRightFromSquare className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
         </div>
 
-        {/* ─── CONTENIDO PRINCIPAL: 5 COLUMNAS EQUILIBRADAS ─── */}
+        {/* ─── MAIN CONTENT: 5 BALANCED COLUMNS ─── */}
         <div className="grid grid-cols-1 gap-8 py-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-6">
 
-          {/* COLUMNA 1: Marca + Descripción + Redes (4/12) */}
+          {/* COLUMN 1: Brand + Description + Socials (4/12) */}
           <div className="sm:col-span-2 lg:col-span-4 lg:pr-6">
             <Link to="/" className="mb-3 inline-flex items-center gap-2.5">
               <span className="h-2.5 w-2.5 rounded-full bg-accent-rose" />
               <span className="text-2xl font-black uppercase italic tracking-tighter text-white">
                 {avexly.brand.name}
-                <span className="text-accent-rose">.org</span>
               </span>
             </Link>
 
             <p className="mb-5 max-w-sm text-sm leading-relaxed text-white/80">
-              Estudiamos, diseñamos y construimos productos digitales que escalan.
-              Software a medida, SaaS, NFC y experiencias web de alto rendimiento.
+              We study, design, and build digital products that scale.
+              Custom software, SaaS, NFC, and high-performance web experiences.
             </p>
 
             <div className="flex flex-wrap gap-2.5">
@@ -106,10 +105,10 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* COLUMNA 2: Navegación (2/12) */}
+          {/* COLUMN 2: Navigation (2/12) */}
           <div className="lg:col-span-2">
             <h3 className="mb-4 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-accent-rose">
-              Navegación
+              Navigation
             </h3>
             <ul className="space-y-2.5">
               {navLinks.map((link) => (
@@ -125,7 +124,7 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* COLUMNA 3: Legal (2/12) */}
+          {/* COLUMN 3: Legal (2/12) */}
           <div className="lg:col-span-2">
             <h3 className="mb-4 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-accent-rose">
               Legal
@@ -144,10 +143,10 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* COLUMNA 4: Documentos (2/12) */}
+          {/* COLUMN 4: Documents (2/12) */}
           <div className="lg:col-span-2">
             <h3 className="mb-4 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-accent-rose">
-              Documentos
+              Documents
             </h3>
             <ul className="space-y-2.5">
               {legalDocs.map((doc) => (
@@ -164,10 +163,10 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* COLUMNA 5: Contacto (2/12) */}
+          {/* COLUMN 5: Contact (2/12) */}
           <div className="lg:col-span-2">
             <h3 className="mb-4 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-accent-rose">
-              Contacto
+              Contact
             </h3>
             <ul className="space-y-3">
               <li>
@@ -190,12 +189,12 @@ const Footer = () => {
 
         </div>
 
-        {/* ─── BARRA INFERIOR ─── */}
+        {/* ─── BOTTOM BAR ─── */}
         <div className="flex flex-col items-center justify-between gap-3 border-t border-white/15 py-5 sm:flex-row">
           <p className="font-mono text-xs text-white/75">
             © {currentYear}{' '}
             <span className="font-bold text-white">{avexly.brand.legalName}</span>.
-            Todos los derechos reservados.
+            All rights reserved.
           </p>
         </div>
 

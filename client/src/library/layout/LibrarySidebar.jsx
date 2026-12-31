@@ -12,29 +12,29 @@ const LibrarySidebar = () => {
 
   const sections = [
     {
-      title: "Getting Started",
+      title: "Overview",
       items: [
         { name: 'Dashboard', path: '/library', icon: LuLayoutDashboard },
         { name: 'Design Tokens', path: '/library/tokens', icon: LuPalette },
       ],
     },
     {
-      title: "Foundations",
+      title: "Style Guide",
       items: [
         { name: 'Typography', path: '/library/typography', icon: LuType },
         { name: 'Colors', path: '/library/colors', icon: LuBox },
       ],
     },
     {
-      title: "Atomic Components",
+      title: "Core Components",
       items: [
-        { name: 'Buttons', path: '/library/buttons', icon: LuMousePointer2, status: 'New' },
+        { name: 'Buttons', path: '/library/buttons', icon: LuMousePointer2 },
         { name: 'Inputs', path: '/library/inputs', icon: FaCode },
         { name: 'Badges', path: '/library/badges', icon: LuZap },
       ],
     },
     {
-      title: "Complex Structures",
+      title: "Patterns & Templates",
       items: [
         { name: 'Cards', path: '/library/cards', icon: LuLayers },
         { name: 'Modals', path: '/library/modals', icon: LuComponent },
@@ -80,11 +80,6 @@ const LibrarySidebar = () => {
                     <item.icon className="h-4 w-4 flex-none" />
                     <span className="truncate text-sm font-medium">{item.name}</span>
                   </div>
-                  {item.status && (
-                    <span className="flex-none rounded-full bg-accent-rose/30 px-2 py-0.5 text-[9px] font-bold uppercase text-white">
-                      {item.status}
-                    </span>
-                  )}
                 </NavLink>
               ))}
             </div>
@@ -105,7 +100,7 @@ const LibrarySidebar = () => {
 
   return (
     <>
-      {/* BOTÓN GATILLO (Móvil) */}
+      {/* MOBILE TRIGGER BUTTON */}
       <button
         onClick={() => setIsOpen(!isOpen)}
         className="btn-toggle-library fixed bottom-6 right-6 z-[100] flex h-14 w-14 items-center justify-center rounded-full border border-white/30 bg-brand-main text-white shadow-2xl transition-all active:scale-90 lg:hidden"
@@ -113,7 +108,7 @@ const LibrarySidebar = () => {
         {isOpen ? <LuX size={26} /> : <LuMenu size={26} />}
       </button>
 
-      {/* DRAWER MÓVIL */}
+      {/* MOBILE DRAWER */}
       <div className={`fixed inset-0 z-[90] transition-all duration-300 lg:hidden ${isOpen ? 'visible' : 'invisible'}`}>
         <div
           className={`absolute inset-0 bg-text-main/50 backdrop-blur-sm transition-opacity duration-300 ${isOpen ? 'opacity-100' : 'opacity-0'}`}
@@ -130,7 +125,7 @@ const LibrarySidebar = () => {
         </div>
       </div>
 
-      {/* SIDEBAR (Desktop) */}
+      {/* DESKTOP SIDEBAR */}
       <aside className="relative z-10 hidden h-full w-72 flex-none bg-brand-main lg:block">
         <NavContent />
       </aside>

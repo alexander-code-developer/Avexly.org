@@ -1,6 +1,6 @@
 {
   "name": "@alexander_avexly/ui",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Librería de componentes de React con estética minimalista.",
   "type": "module",
   "main": "./dist/index.mjs",

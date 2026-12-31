@@ -5,10 +5,10 @@ import { Menu, X, Code2, ArrowUpRight, ChevronRight } from 'lucide-react';
 
 const navLinks = [
   { path: '/', label: 'Home' },
-  { path: '/projects', label: 'Projects' },
-  { path: '/about', label: 'About' },
-  { path: '/howWorking', label: 'How Working' },
-  { path: '/library', label: 'Library' },
+  { path: '/projects', label: 'My Projects' },
+  { path: '/about', label: 'About Me' },
+  { path: '/howWorking', label: 'How I Work' },
+  { path: '/library', label: 'My library' },
 ];
 
 const Navbar = () => {

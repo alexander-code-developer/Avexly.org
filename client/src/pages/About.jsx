@@ -43,9 +43,9 @@ import GlassCard from "../components/ui/GlassCard";
 import data from "../data/about.json";
 
 const profileImageMain =
-  "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop";
+  "https://res.cloudinary.com/ddjn9k1ox/image/upload/f_auto/q_auto/IMAGEN1_qwjw6l.jpg";
 const profileImageSecondary =
-  "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=600&auto=format&fit=crop";
+  "https://res.cloudinary.com/ddjn9k1ox/image/upload/f_auto/q_auto/IMAGEN2_bxpwtd.jpg";
 const ctaImage =
   "https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop";
 
