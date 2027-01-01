@@ -21,10 +21,10 @@ import NdaContent from "../legal/NdaContent";
 import ServiceAgreementContent from "../legal/ServiceAgreementContent";
 
 const legalLinks = [
-  { key: "legal", label: "Legal Notice", to: "/legal/aviso-legal" },
-  { key: "privacy", label: "Privacy", to: "/legal/privacidad" },
-  { key: "terms", label: "Terms and Conditions", to: "/legal/terminos" },
-  { key: "cookies", label: "Cookies", to: "/legal/cookies" },
+  { key: "legal", label: "Legal Notice" },
+  { key: "privacy", label: "Privacy" },
+  { key: "terms", label: "Terms and Conditions" },
+  { key: "cookies", label: "Cookies" },
 ];
 
 const legalDocs = [
@@ -53,10 +53,8 @@ const Footer = () => {
   const [activeLegal, setActiveLegal] = useState(null);
   const currentYear = new Date().getFullYear();
 
-  // Función para cerrar el modal
   const closeModal = () => setActiveLegal(null);
 
-  // Función que devuelve el componente según el key, pasándole onClose
   const renderLegalContent = () => {
     switch (activeLegal) {
       case "legal":

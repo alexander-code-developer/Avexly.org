@@ -1,4 +1,8 @@
 const TypographyDocs = () => {
+    const location = useLocation();
+  useEffect(() => {
+    window.scrollTo({top:0, behavior:"smooth"});
+  },[location.pathname, location.search]);
   const samples = [
     { label: 'Display Large', class: 'text-7xl font-black uppercase tracking-tighter', desc: 'Hero sections and big titles' },
     { label: 'Heading 01', class: 'text-4xl font-bold tracking-tight', desc: 'Main section titles' },

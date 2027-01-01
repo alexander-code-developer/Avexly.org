@@ -1,10 +1,11 @@
 import { useState, useMemo, useEffect } from 'react';
-import { useParams, Link, Navigate } from 'react-router-dom';
+import { useParams, Link, Navigate, useLocation } from 'react-router-dom';
 import { FaArrowLeft, FaBolt, FaCopy, FaCheck } from 'react-icons/fa6';
 import { FaSlidersH } from 'react-icons/fa';
 import Modal from '../../components/overlays/Modal';
 import { modalsData } from './modalsData';
 import CodeBlock from '../../components/data-display/CodeBlock';
+
 
 const componentMap = {
   Modal,
@@ -56,6 +57,11 @@ const ModalDocs = () => {
 
   const Icon = data.icon;
 
+
+  const location = useLocation();
+  useEffect(() => {
+    window.scrollTo({top:0, behavior:"smooth"});
+  },[location.pathname, location.search]);
   return (
     <div className="mx-auto w-full max-w-6xl space-y-16 text-text-main antialiased">
       {/* Volver al catálogo */}

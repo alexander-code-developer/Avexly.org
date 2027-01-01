@@ -9,6 +9,8 @@ import CodeBlock from "../../components/data-display/CodeBlock";
 import TerminalConsole from "../../components/data-display/TerminalConsole";
 import { buttonsData } from "./buttonsData";
 
+import { useLocation } from 'react-router-dom';
+
 const iconMap = { None: null, FiCpu, FiShoppingBag, FiTrash2, FiActivity };
 
 const componentMap = {
@@ -22,6 +24,10 @@ const ButtonDocs = () => {
 
   if (!data) return <Navigate to="/library/buttons" replace />;
 
+   const location = useLocation();
+  useEffect(() => {
+    window.scrollTo({top:0, behavior:"smooth"});
+  },[location.pathname, location.search]);
   const Component = componentMap[data.component] || AvButton;
 
   /* ─── Estado del playground dinámico ─── */

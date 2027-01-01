@@ -1,13 +1,18 @@
 import { Link } from 'react-router-dom';
 import { FaLayerGroup, FaArrowRight } from 'react-icons/fa6';
 import { modalsData } from './modalsData';
+import { useLocation } from 'react-router-dom';
+import { useEffect, useState } from 'react';
 
 const OverlaysDocs = () => {
   const overlays = Object.entries(modalsData).map(([slug, data]) => ({
     slug,
     ...data,
   }));
-
+    const location = useLocation();
+  useEffect(() => {
+    window.scrollTo({top:0, behavior:"smooth"});
+  },[location.pathname, location.search]);
   return (
     <div className="mx-auto w-full max-w-6xl space-y-16 text-text-main antialiased">
       <header className="space-y-4 border-b border-border-main pb-10">

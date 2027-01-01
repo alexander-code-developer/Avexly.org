@@ -2,12 +2,18 @@ import { Link } from 'react-router-dom';
 import { FaMousePointer, FaArrowRight } from 'react-icons/fa';
 import { buttonsData } from './buttonsData';
 
+import { useLocation } from 'react-router-dom';
+import { useEffect, useState } from 'react';
 const ButtonsDocs = () => {
   const buttons = Object.entries(buttonsData).map(([slug, data]) => ({
     slug,
     ...data,
   }));
 
+    const location = useLocation();
+  useEffect(() => {
+    window.scrollTo({top:0, behavior:"smooth"});
+  },[location.pathname, location.search]);
   return (
     <div className="mx-auto w-full max-w-6xl space-y-16 text-text-main antialiased">
       <header className="space-y-4 border-b border-border-main pb-10">

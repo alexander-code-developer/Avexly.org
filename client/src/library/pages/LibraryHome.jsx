@@ -3,7 +3,7 @@ import {
   FaCopy,
   FaCheck,
   FaBolt,
-  FaShieldAlt,
+  FaShieldHalved,
   FaMicrochip,
   FaBox,
   FaCode,
@@ -12,14 +12,35 @@ import {
   FaGithub,
   FaArrowRight,
   FaDownload,
-  FaArchive,
-} from "react-icons/fa";
+  FaBoxArchive,
+  FaWindowMaximize,
+  FaTriangleExclamation,
+  FaTerminal,
+} from "react-icons/fa6";
 import { Link } from 'react-router-dom';
+
+const peerDeps = [
+  { name: 'react', range: '^18.0.0 || ^19.0.0', required: true },
+  { name: 'react-dom', range: '^18.0.0 || ^19.0.0', required: true },
+  { name: 'framer-motion', range: '^12.0.0', required: true },
+  { name: 'react-icons', range: '^5.0.0', required: true },
+  { name: 'tailwindcss', range: '^3.0.0 || ^4.0.0', required: false },
+];
+
+const availableComponents = [
+  { name: 'AvButton', category: 'Buttons' },
+  { name: 'CopyButton', category: 'Buttons' },
+  { name: 'Modal', category: 'Overlays' },
+];
 
 const LibraryHome = () => {
   const [activeTab, setActiveTab] = useState('npm');
   const [copiedText, setCopiedText] = useState("");
 
+    const location = useLocation();
+  useEffect(() => {
+    window.scrollTo({top:0, behavior:"smooth"});
+  },[location.pathname, location.search]);
   const copy = (text) => {
     navigator.clipboard.writeText(text);
     setCopiedText(text);
@@ -28,9 +49,9 @@ const LibraryHome = () => {
 
   const getInstallCommand = () => {
     const commands = {
-      npm: 'npm install @alexander_avexly/ui',
-      yarn: 'yarn add @alexander_avexly/ui',
-      pnpm: 'pnpm add @alexander_avexly/ui',
+      npm: 'npm install @alexander_avexly/ui framer-motion react-icons',
+      yarn: 'yarn add @alexander_avexly/ui framer-motion react-icons',
+      pnpm: 'pnpm add @alexander_avexly/ui framer-motion react-icons',
     };
     return commands[activeTab];
   };
@@ -62,16 +83,86 @@ const LibraryHome = () => {
             <FaMicrochip size={11} className="text-brand-main" /> React 18+
           </span>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-border-main bg-bg-surface px-3 py-1 text-[11px] font-semibold text-text-muted">
-            <FaBolt size={11} className="text-brand-main" /> 80kB
+            <FaBolt size={11} className="text-brand-main" /> ~16kb JS
           </span>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-border-main bg-bg-surface px-3 py-1 text-[11px] font-semibold text-text-muted">
-            <FaBox size={11} className="text-brand-main" /> v1.1.1
+            <FaBox size={11} className="text-brand-main" /> v1.1.4
           </span>
-           <span className="inline-flex items-center gap-1.5 rounded-full border border-border-main bg-bg-surface px-3 py-1 text-[11px] font-semibold text-text-muted">
-            <FaArchive size={11} className="text-brand-main" /> 4 archives
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-border-main bg-bg-surface px-3 py-1 text-[11px] font-semibold text-text-muted">
+            <FaBoxArchive size={11} className="text-brand-main" /> 5 archives
+          </span>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-border-main bg-bg-surface px-3 py-1 text-[11px] font-semibold text-text-muted">
+            <FaShieldHalved size={11} className="text-brand-main" /> MIT
           </span>
         </div>
       </header>
+
+      {/* ─── QUICK START (NEW) ─── */}
+      <section className="space-y-6">
+        <div className="flex items-center gap-2">
+          <div className="rounded-lg bg-brand-main/10 p-2 text-brand-main">
+            <FaTerminal size={14} />
+          </div>
+          <h3 className="text-lg font-bold text-text-main">Quick Start</h3>
+        </div>
+
+        {/* JSX note */}
+        <div className="flex items-start gap-3 rounded-2xl border border-brand-main/20 bg-brand-main/5 p-4">
+          <div className="mt-0.5 rounded-lg bg-brand-main/15 p-1.5 text-brand-main">
+            <FaTriangleExclamation className="h-3.5 w-3.5" />
+          </div>
+          <p className="text-xs leading-relaxed text-text-muted">
+            <strong className="text-brand-main">JSX only.</strong> This library is
+            built for React with JavaScript (JSX). If you use TypeScript, enable{' '}
+            <code className="rounded bg-bg-elevated px-1.5 py-0.5 font-mono text-[10px] text-brand-main">
+              allowJs
+            </code>{' '}
+            in your <code className="rounded bg-bg-elevated px-1.5 py-0.5 font-mono text-[10px] text-brand-main">tsconfig.json</code>{' '}
+            or use a <code className="rounded bg-bg-elevated px-1.5 py-0.5 font-mono text-[10px] text-brand-main">.jsx</code> project.
+          </p>
+        </div>
+
+        <div className="grid gap-4 md:grid-cols-3">
+          {/* Step 1 */}
+          <div className="rounded-2xl border border-border-main bg-bg-surface p-5">
+            <span className="mb-2 block font-mono text-[10px] font-bold uppercase tracking-widest text-brand-main">
+              Step 1 · Create app
+            </span>
+            <code className="block break-all rounded-xl bg-bg-elevated p-3 font-mono text-xs text-text-main">
+              npm create vite@latest my-app -- --template react
+            </code>
+            <p className="mt-2 text-xs text-text-muted">
+              Use the <strong>react</strong> template (not <strong>react-ts</strong>).
+            </p>
+          </div>
+
+          {/* Step 2 */}
+          <div className="rounded-2xl border border-border-main bg-bg-surface p-5">
+            <span className="mb-2 block font-mono text-[10px] font-bold uppercase tracking-widest text-brand-main">
+              Step 2 · Install
+            </span>
+            <code className="block break-all rounded-xl bg-bg-elevated p-3 font-mono text-xs text-text-main">
+              npm install @alexander_avexly/ui framer-motion react-icons
+            </code>
+            <p className="mt-2 text-xs text-text-muted">
+              Peer dependencies are installed in the same command.
+            </p>
+          </div>
+
+          {/* Step 3 */}
+          <div className="rounded-2xl border border-border-main bg-bg-surface p-5">
+            <span className="mb-2 block font-mono text-[10px] font-bold uppercase tracking-widest text-brand-main">
+              Step 3 · Import CSS
+            </span>
+            <code className="block break-all rounded-xl bg-bg-elevated p-3 font-mono text-xs text-text-main">
+              import '@alexander_avexly/ui/style.css';
+            </code>
+            <p className="mt-2 text-xs text-text-muted">
+              Add this line at the top of <strong>src/main.jsx</strong>.
+            </p>
+          </div>
+        </div>
+      </section>
 
       {/* ─── MAIN GRID ─── */}
       <div className="grid gap-6 lg:grid-cols-2">
@@ -113,9 +204,28 @@ const LibraryHome = () => {
               </button>
             </div>
 
-            <p className="mt-4 text-xs text-text-muted">
-              Requires <span className="font-semibold text-text-main">framer-motion</span> ^12.0.0
-            </p>
+            <div className="mt-4">
+              <p className="mb-2 text-xs font-bold uppercase tracking-wider text-text-subtle">
+                Peer dependencies
+              </p>
+              <ul className="space-y-1">
+                {peerDeps.map((dep) => (
+                  <li key={dep.name} className="flex items-center justify-between font-mono text-xs">
+                    <span className="text-text-main">
+                      {dep.name}
+                      {!dep.required && (
+                        <span className="ml-1 text-text-subtle">(optional)</span>
+                      )}
+                    </span>
+                    <span className="text-text-muted">{dep.range}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-3 text-[11px] leading-relaxed text-text-muted">
+                <strong className="text-text-main">Tailwind CSS is not required</strong> —
+                styles are pre-compiled in <code className="font-mono text-brand-main">style.css</code>.
+              </p>
+            </div>
           </div>
         </div>
 
@@ -133,17 +243,43 @@ const LibraryHome = () => {
           <div className="space-y-1">
             <div className="flex items-center justify-between rounded-lg px-2 py-2.5 transition-colors hover:bg-bg-elevated">
               <span className="text-sm text-text-muted">Components</span>
-              <span className="text-sm font-black text-brand-main">24+</span>
+              <span className="text-sm font-black text-brand-main">{availableComponents.length}</span>
             </div>
             <div className="flex items-center justify-between rounded-lg px-2 py-2.5 transition-colors hover:bg-bg-elevated">
-              <span className="text-sm text-text-muted">Coverage</span>
-              <span className="text-sm font-black text-brand-success">100%</span>
+              <span className="text-sm text-text-muted">License</span>
+              <span className="text-sm font-black text-brand-success">MIT</span>
             </div>
             <div className="flex items-center justify-between rounded-lg px-2 py-2.5 transition-colors hover:bg-bg-elevated">
-              <span className="text-sm text-text-muted">Bundle size</span>
-              <span className="text-sm font-black text-accent-mauve">12.4kb</span>
+              <span className="text-sm text-text-muted">Package size</span>
+              <span className="text-sm font-black text-accent-mauve">18.4kb</span>
+            </div>
+            <div className="flex items-center justify-between rounded-lg px-2 py-2.5 transition-colors hover:bg-bg-elevated">
+              <span className="text-sm text-text-muted">Unpacked</span>
+              <span className="text-sm font-black text-text-main">86kb</span>
             </div>
           </div>
+        </div>
+      </div>
+
+      {/* ─── AVAILABLE COMPONENTS ─── */}
+      <div className="space-y-4">
+        <div className="flex items-center gap-2">
+          <div className="rounded-lg bg-brand-main/10 p-2 text-brand-main">
+            <FaWindowMaximize size={14} />
+          </div>
+          <h3 className="text-lg font-bold text-text-main">Available Components</h3>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-3">
+          {availableComponents.map((comp) => (
+            <div
+              key={comp.name}
+              className="rounded-2xl border border-border-main bg-bg-surface p-5 transition-all duration-300 hover:-translate-y-1 hover:border-brand-main/30"
+            >
+              <p className="font-mono text-sm font-bold text-brand-main">{comp.name}</p>
+              <p className="mt-1 text-xs text-text-muted">{comp.category}</p>
+            </div>
+          ))}
         </div>
       </div>
 
@@ -202,7 +338,7 @@ const LibraryHome = () => {
 
         <div className="group rounded-2xl border border-border-main bg-bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand-main/30 hover:shadow-[0_20px_40px_-25px_rgba(123,45,62,0.3)]">
           <div className="mb-4 inline-flex rounded-xl bg-brand-main/10 p-3 text-brand-main transition-transform duration-300 group-hover:scale-110">
-            <FaShieldAlt size={20} />
+            <FaShieldHalved size={20} />
           </div>
           <h4 className="mb-2 font-bold text-text-main">Type Safe</h4>
           <p className="text-sm leading-relaxed text-text-muted">
@@ -221,33 +357,30 @@ const LibraryHome = () => {
         </div>
       </div>
 
-<div className="pt-4 text-center">
-  <div className="flex flex-wrap items-center justify-center gap-4">
+      {/* ─── CTA ─── */}
+      <div className="pt-4 text-center">
+        <div className="flex flex-wrap items-center justify-center gap-4">
+          <Link
+            to="https://www.npmjs.com/package/@alexander_avexly/ui"
+            target="_blank"
+            className="group inline-flex items-center gap-2 rounded-xl bg-brand-main px-6 py-3 text-sm font-bold text-white shadow-[0_10px_30px_-12px_rgba(123,45,62,0.5)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-hover hover:shadow-[0_20px_40px_-12px_rgba(155,68,88,0.55)] active:scale-95"
+          >
+            <FaDownload size={16} className="transition-transform group-hover:translate-y-0.5" />
+            Install now
+          </Link>
 
-    {/* Install now → va a la documentación de botones */}
-    <Link
-      to="https://www.npmjs.com/package/@alexander_avexly/ui/v/1.1.1?activeTab=readme"
-      target='_blank'
-      className="group inline-flex items-center gap-2 rounded-xl bg-brand-main px-6 py-3 text-sm font-bold text-white shadow-[0_10px_30px_-12px_rgba(123,45,62,0.5)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-hover hover:shadow-[0_20px_40px_-12px_rgba(155,68,88,0.55)] active:scale-95"
-    >
-      <FaDownload size={16} className="transition-transform group-hover:translate-y-0.5" />
-      Install now
-    </Link>
-
-    {/* GitHub → va al repo (externo) */}
-    <a
-      href="https://github.com/alexander-code-developer/Avexly.org/tree/main/client/src/library"
-      target="_blank"
-      rel="noopener noreferrer"
-      className="group inline-flex items-center gap-2 rounded-xl border border-border-main bg-bg-elevated px-6 py-3 text-sm font-bold text-text-main transition-all duration-300 hover:-translate-y-0.5 hover:border-border-hover hover:bg-bg-surface"
-    >
-      <FaGithub size={16} />
-      GitHub
-      <FaArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
-    </a>
-
-  </div>
-</div>
+          <a
+            href="https://github.com/alexander-code-developer/Avexly.org/tree/main/client/src/library"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-2 rounded-xl border border-border-main bg-bg-elevated px-6 py-3 text-sm font-bold text-text-main transition-all duration-300 hover:-translate-y-0.5 hover:border-border-hover hover:bg-bg-surface"
+          >
+            <FaGithub size={16} />
+            GitHub
+            <FaArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
+          </a>
+        </div>
+      </div>
 
     </div>
   );

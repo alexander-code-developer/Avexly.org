@@ -9,7 +9,6 @@ const socialLinks = [
   { href: avexly.socials.github, icon: FaGithub, color: 'text-text-main', glow: 'shadow-[0_0_20px_rgba(0,0,0,0.08)]', label: 'GitHub' },
   { href: avexly.socials.linkedin, icon: FaLinkedin, color: 'text-[#5A7DB8]', glow: 'shadow-[0_0_20px_rgba(90,125,184,0.2)]', label: 'LinkedIn' },
   { href: `mailto:${avexly.contact.email}`, icon: SiGmail, color: 'text-[#C77B6B]', glow: 'shadow-[0_0_20px_rgba(199,123,107,0.2)]', label: 'Email' },
-  { href: avexly.socials.whatsapp, icon: FaWhatsapp, color: 'text-[#6FA38A]', glow: 'shadow-[0_0_20px_rgba(111,163,138,0.2)]', label: 'WhatsApp' },
   { href: avexly.socials.youtube, icon: FaYoutube, color: 'text-[#C77B6B]', glow: 'shadow-[0_0_20px_rgba(199,123,107,0.2)]', label: 'Youtube' },
 ];
 
