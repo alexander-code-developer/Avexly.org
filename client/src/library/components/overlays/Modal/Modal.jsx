@@ -1,14 +1,14 @@
-import { useEffect, useRef } from 'react';
-import { createPortal } from 'react-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import { LuX } from 'react-icons/lu';
+import { useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
+import { motion, AnimatePresence } from "framer-motion";
+import { LuX } from "react-icons/lu";
 
 const Modal = ({
   isOpen,
   onClose,
   title,
   subtitle,
-  size = 'md',
+  size = "md",
   children,
   footer,
 }) => {
@@ -17,16 +17,16 @@ const Modal = ({
   useEffect(() => {
     if (!isOpen) return;
     const onKeyDown = (e) => {
-      if (e.key === 'Escape') onClose?.();
+      if (e.key === "Escape") onClose?.();
     };
-    document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
   }, [isOpen, onClose]);
 
   useEffect(() => {
     if (!isOpen) return;
     const original = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = original;
     };
@@ -39,10 +39,10 @@ const Modal = ({
   }, [isOpen]);
 
   const sizeClasses = {
-    sm: 'max-w-md',
-    md: 'max-w-xl',
-    lg: 'max-w-3xl',
-    xl: 'max-w-5xl',
+    sm: "max-w-md",
+    md: "max-w-xl",
+    lg: "max-w-3xl",
+    xl: "max-w-5xl",
   };
 
   const modalContent = (
@@ -56,9 +56,8 @@ const Modal = ({
           transition={{ duration: 0.2 }}
           role="dialog"
           aria-modal="true"
-          aria-labelledby={title ? 'modal-title' : undefined}
+          aria-labelledby={title ? "modal-title" : undefined}
         >
-          {/* Backdrop */}
           <motion.div
             className="absolute inset-0 bg-text-main/60 backdrop-blur-sm"
             onClick={onClose}
@@ -67,18 +66,15 @@ const Modal = ({
             exit={{ opacity: 0 }}
             aria-hidden="true"
           />
-
-          {/* Panel */}
           <motion.div
             ref={panelRef}
             tabIndex={-1}
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.96 }}
-            transition={{ duration: 0.2, ease: 'easeOut' }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
             className={`relative z-10 flex max-h-[90vh] w-full flex-col overflow-hidden rounded-2xl border border-border-main bg-bg-surface shadow-[0_30px_80px_-30px_rgba(123,45,62,0.45)] outline-none ${sizeClasses[size]}`}
           >
-            {/* Header */}
             {(title || subtitle) && (
               <div className="flex items-start justify-between gap-4 border-b border-border-main px-6 py-5 md:px-8">
                 <div className="min-w-0">
@@ -106,13 +102,9 @@ const Modal = ({
                 </button>
               </div>
             )}
-
-            {/* Body */}
             <div className="flex-1 overflow-y-auto px-6 py-6 md:px-8">
               {children}
             </div>
-
-            {/* Footer */}
             {footer && (
               <div className="flex flex-col-reverse gap-3 border-t border-border-main bg-bg-base/60 px-6 py-4 sm:flex-row sm:justify-end md:px-8">
                 {footer}
@@ -124,7 +116,7 @@ const Modal = ({
     </AnimatePresence>
   );
 
-  if (typeof document === 'undefined') return null;
+  if (typeof document === "undefined") return null;
   return createPortal(modalContent, document.body);
 };
 

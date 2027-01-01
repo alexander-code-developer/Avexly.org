@@ -1,0 +1,264 @@
+import { useState, useMemo, useEffect } from 'react';
+import { useParams, Link, Navigate } from 'react-router-dom';
+import { FaArrowLeft, FaBolt, FaCopy, FaCheck } from 'react-icons/fa6';
+import { FaSlidersH } from 'react-icons/fa';
+import Modal from '../../components/overlays/Modal';
+import { modalsData } from './modalsData';
+import CodeBlock from '../../components/data-display/CodeBlock';
+
+const componentMap = {
+  Modal,
+};
+
+const ModalDocs = () => {
+  const { slug } = useParams();
+  const data = modalsData[slug];
+
+  if (!data) return <Navigate to="/library/modals" replace />;
+
+  const Component = componentMap[data.component] || Modal;
+
+  const [playProps, setPlayProps] = useState(data.defaultProps || {});
+  const [isOpen, setIsOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    setPlayProps(data.defaultProps || {});
+  }, [slug, data.defaultProps]);
+
+  const updateProp = (key, value) => {
+    setPlayProps((prev) => ({ ...prev, [key]: value }));
+  };
+
+  const generateDynamicCode = () => {
+    const { title, subtitle, size, children } = playProps;
+    return `<${data.component}
+  isOpen={open}
+  onClose={() => setOpen(false)}
+  title="${title}"
+  subtitle="${subtitle}"
+  size="${size}"
+  footer={
+    <button onClick={() => setOpen(false)}>
+      Close
+    </button>
+  }
+>
+  <p>${children}</p>
+</${data.component}>`;
+  };
+
+  const handleCopy = () => {
+    navigator.clipboard.writeText(generateDynamicCode());
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  const Icon = data.icon;
+
+  return (
+    <div className="mx-auto w-full max-w-6xl space-y-16 text-text-main antialiased">
+      {/* Volver al catálogo */}
+      <Link
+        to="/library/modals"
+        className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-text-muted transition-colors hover:text-brand-main"
+      >
+        <FaArrowLeft className="h-3 w-3" />
+        Back to Overlays
+      </Link>
+
+      {/* Header */}
+      <header className="space-y-4 border-b border-border-main pb-10">
+        <div className="flex items-center gap-2">
+          <div className="rounded-xl border border-brand-main/20 bg-brand-main/10 p-2 shadow-[0_10px_30px_-15px_rgba(123,45,62,0.3)]">
+            <Icon className="h-3.5 w-3.5 text-brand-main" />
+          </div>
+          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.4em] text-brand-main">
+            Overlay Component · {data.name}
+          </span>
+        </div>
+        <div className="flex flex-wrap items-center gap-3">
+          <h1 className="text-4xl font-black tracking-tight text-text-main md:text-6xl">
+            {data.name}{' '}
+            <span className="font-mono text-xl font-light text-text-subtle md:text-2xl">
+              {data.version}
+            </span>
+          </h1>
+        
+        </div>
+        <p className="max-w-4xl text-sm leading-relaxed text-text-muted md:text-base">
+          {data.longDescription}
+        </p>
+      </header>
+
+      {/* Importación */}
+      <section className="space-y-4">
+        <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-text-main">
+          Import
+        </h2>
+        <CodeBlock code={data.componentImport} language="jsx" />
+      </section>
+
+      {/* Playground */}
+      {data.hasPlayground && (
+        <section className="space-y-6">
+          <div className="flex items-center gap-3">
+            <FaSlidersH className="h-4 w-4 text-brand-main" />
+            <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-text-main">
+              Interactive Playground
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 gap-8 xl:grid-cols-3">
+            {/* Controls */}
+            <div className="h-fit space-y-5 rounded-2xl border border-border-main bg-bg-surface p-6 shadow-xl">
+              <h3 className="border-b border-border-main pb-3 text-[10px] font-bold uppercase tracking-widest text-text-muted">
+                Modal Configuration
+              </h3>
+
+              <div className="space-y-4">
+                <div>
+                  <label className="mb-1.5 block font-mono text-[10px] uppercase text-text-subtle">
+                    title
+                  </label>
+                  <input
+                    type="text"
+                    value={playProps.title || ''}
+                    onChange={(e) => updateProp('title', e.target.value)}
+                    className="w-full rounded-xl border border-border-main bg-bg-elevated p-2.5 font-mono text-xs text-text-main outline-none focus:border-brand-main/50"
+                  />
+                </div>
+
+                <div>
+                  <label className="mb-1.5 block font-mono text-[10px] uppercase text-text-subtle">
+                    subtitle
+                  </label>
+                  <input
+                    type="text"
+                    value={playProps.subtitle || ''}
+                    onChange={(e) => updateProp('subtitle', e.target.value)}
+                    className="w-full rounded-xl border border-border-main bg-bg-elevated p-2.5 font-mono text-xs text-text-main outline-none focus:border-brand-main/50"
+                  />
+                </div>
+
+                <div>
+                  <label className="mb-1.5 block font-mono text-[10px] uppercase text-text-subtle">
+                    size
+                  </label>
+                  <select
+                    value={playProps.size || 'md'}
+                    onChange={(e) => updateProp('size', e.target.value)}
+                    className="w-full rounded-xl border border-border-main bg-bg-elevated p-2.5 font-mono text-xs text-text-main outline-none focus:border-brand-main/50"
+                  >
+                    {['sm', 'md', 'lg', 'xl'].map((s) => (
+                      <option key={s} value={s}>{s}</option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="mb-1.5 block font-mono text-[10px] uppercase text-text-subtle">
+                    children
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={playProps.children || ''}
+                    onChange={(e) => updateProp('children', e.target.value)}
+                    className="w-full rounded-xl border border-border-main bg-bg-elevated p-2.5 font-mono text-xs text-text-main outline-none focus:border-brand-main/50"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Preview & Code */}
+            <div className="flex flex-col gap-6 xl:col-span-2">
+              <div className="group relative flex min-h-[320px] w-full flex-col items-center justify-center gap-4 overflow-hidden rounded-2xl border border-border-main bg-bg-surface p-12 shadow-inner">
+                <div className="absolute inset-0 bg-gradient-to-br from-accent-rose/10 via-transparent to-accent-mauve/10" />
+                <div className="absolute left-4 top-3 flex items-center gap-1">
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand-main" />
+                  <span className="font-mono text-[9px] uppercase tracking-widest text-text-subtle">
+                    Render Environment
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setIsOpen(true)}
+                  className="relative z-10 rounded-xl bg-brand-main px-6 py-3 text-sm font-bold uppercase tracking-wider text-white shadow-lg transition-all hover:bg-brand-hover active:scale-95"
+                >
+                  Open Live Modal
+                </button>
+              </div>
+
+              <div className="relative">
+                <button
+                  type="button"
+                  onClick={handleCopy}
+                  className="absolute right-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-lg border border-border-main bg-bg-surface px-2.5 py-1 text-[10px] font-bold text-text-muted hover:text-text-main"
+                >
+                  {copied ? <><FaCheck className="h-3 w-3 text-brand-success" /> Copied</> : <><FaCopy className="h-3 w-3" /> Copy</>}
+                </button>
+                <CodeBlock code={generateDynamicCode()} language="jsx" />
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* API Table */}
+      {data.api?.length > 0 && (
+        <section className="space-y-6 border-t border-border-main pt-6">
+          <div className="flex items-center gap-2">
+            <FaBolt className="h-3.5 w-3.5 text-brand-main" />
+            <h3 className="text-xs font-bold uppercase tracking-widest text-text-main">
+              API Specifications
+            </h3>
+          </div>
+          <div className="w-full overflow-x-auto rounded-2xl border border-border-main bg-bg-surface shadow-xl">
+            <table className="w-full text-left font-mono text-xs">
+              <thead>
+                <tr className="border-b border-border-main bg-bg-elevated text-[10px] uppercase tracking-wider text-text-muted">
+                  <th className="px-6 py-4 font-bold">Prop</th>
+                  <th className="px-6 py-4 font-bold">Type</th>
+                  <th className="px-6 py-4 font-bold">Default</th>
+                  <th className="px-6 py-4 font-bold">Description</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border-main text-text-muted">
+                {data.api.map((row, idx) => (
+                  <tr key={idx} className="transition-colors hover:bg-bg-elevated/50">
+                    <td className="px-6 py-4 font-bold text-brand-main">{row.p}</td>
+                    <td className="px-6 py-4 text-[11px] text-brand-hover">{row.t}</td>
+                    <td className="px-6 py-4 text-text-subtle">{row.d}</td>
+                    <td className="px-6 py-4 font-sans text-[13px] leading-relaxed text-text-muted">{row.de}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
+      {/* Live Modal */}
+      <Component
+        isOpen={isOpen}
+        onClose={() => setIsOpen(false)}
+        title={playProps.title}
+        subtitle={playProps.subtitle}
+        size={playProps.size}
+        footer={
+          <button
+            onClick={() => setIsOpen(false)}
+            className="rounded-xl bg-brand-main px-6 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-hover"
+          >
+            Close
+          </button>
+        }
+      >
+        <p className="text-sm leading-relaxed text-text-muted">{playProps.children}</p>
+      </Component>
+    </div>
+  );
+};
+
+export default ModalDocs;

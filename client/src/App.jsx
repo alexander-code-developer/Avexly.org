@@ -18,6 +18,9 @@ import {
   ButtonsDocs,
   TypographyDocs,
   ButtonDocs,
+  OverlaysDocs,
+  ModalDocs,
+
 } from "./library/pages";
 
 // Principal
@@ -51,6 +54,9 @@ function App() {
 
             <Route path="buttons" element={<ButtonsDocs />} />
             <Route path="buttons/:slug" element={<ButtonDocs />} />
+
+            <Route path="/library/modals" element={<OverlaysDocs />} />
+            <Route path="/library/modals/:slug" element={<ModalDocs />} />
 
             <Route path="inputs" element={<Maintenance />} />
             <Route path="forms" element={<Maintenance />} />
