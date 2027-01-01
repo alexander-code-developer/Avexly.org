@@ -17,7 +17,8 @@ import {
   FaTriangleExclamation,
   FaTerminal,
 } from "react-icons/fa6";
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { useEffect } from 'react';
 
 const peerDeps = [
   { name: 'react', range: '^18.0.0 || ^19.0.0', required: true },

@@ -1,6 +1,6 @@
 // src/library/pages/buttons/ButtonDocs.jsx
 import React, { useState, useMemo, useEffect } from "react";
-import { useParams, Link, Navigate } from "react-router-dom";
+import { useParams, Link, Navigate, useLocation } from "react-router-dom";
 import { FaBolt, FaSlidersH, FaArrowLeft, FaInfoCircle } from "react-icons/fa";
 import { FiCpu, FiTrash2, FiActivity, FiShoppingBag } from "react-icons/fi";
 import AvButton from "../../components/buttons/AvButton";
@@ -8,8 +8,6 @@ import CopyButton from "../../components/buttons/CopyButton";
 import CodeBlock from "../../components/data-display/CodeBlock";
 import TerminalConsole from "../../components/data-display/TerminalConsole";
 import { buttonsData } from "./buttonsData";
-
-import { useLocation } from 'react-router-dom';
 
 const iconMap = { None: null, FiCpu, FiShoppingBag, FiTrash2, FiActivity };
 
@@ -24,23 +22,24 @@ const ButtonDocs = () => {
 
   if (!data) return <Navigate to="/library/buttons" replace />;
 
-   const location = useLocation();
+  const location = useLocation();
   useEffect(() => {
-    window.scrollTo({top:0, behavior:"smooth"});
-  },[location.pathname, location.search]);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [location.pathname, location.search]);
+
   const Component = componentMap[data.component] || AvButton;
 
-  /* ─── Estado del playground dinámico ─── */
+  /* ─── Dynamic playground state ─── */
   const [playProps, setPlayProps] = useState(data.defaultProps || {});
   const [logs, setLogs] = useState([
-    "[SYSTEM]: Instanciación exitosa. Entorno listo para simulación cinemática.",
+    "[SYSTEM]: Instantiation successful. Environment ready for kinetic simulation.",
   ]);
   const [cartSuccess, setCartSuccess] = useState(false);
 
-  /* Reiniciar props cuando cambia el slug */
+  /* Reset props when slug changes */
   useEffect(() => {
     setPlayProps(data.defaultProps || {});
-    setLogs(["[SYSTEM]: Instanciación exitosa. Entorno listo para simulación cinemática."]);
+    setLogs(["[SYSTEM]: Instantiation successful. Environment ready for kinetic simulation."]);
   }, [slug, data.defaultProps]);
 
   const addLog = (msg) => {
@@ -52,44 +51,42 @@ const ButtonDocs = () => {
     setPlayProps((prev) => ({ ...prev, [propName]: value }));
   };
 
-  /* ─── Generador de código dinámico ─── */
-const generateDynamicCode = () => {
-  const defaults = data.defaultProps || {};
-  const lines = [];
+  /* ─── Dynamic code generator ─── */
+  const generateDynamicCode = () => {
+    const lines = [];
 
-  Object.entries(playProps).forEach(([key, value]) => {
-    if (key === "children") return;
+    Object.entries(playProps).forEach(([key, value]) => {
+      if (key === "children") return;
 
-    /* Mostrar siempre la prop, no solo si cambió */
-    if (key === "icon") {
-      if (value && value !== "None") {
-        lines.push(`  icon={${value}}`);
+      if (key === "icon") {
+        if (value && value !== "None") {
+          lines.push(`  icon={${value}}`);
+        }
+        return;
       }
-      return;
-    }
 
-    if (typeof value === "string") {
-      lines.push(`  ${key}="${value}"`);
-    } else {
-      lines.push(`  ${key}={${value}}`);
-    }
-  });
+      if (typeof value === "string") {
+        lines.push(`  ${key}="${value}"`);
+      } else {
+        lines.push(`  ${key}={${value}}`);
+      }
+    });
 
-  const propsString = lines.length > 0 ? `\n${lines.join("\n")}\n` : "";
-  const childrenText = playProps.children || "Button";
+    const propsString = lines.length > 0 ? `\n${lines.join("\n")}\n` : "";
+    const childrenText = playProps.children || "Button";
 
-  return `<${data.component}${propsString}  onClick={() => console.log("Comando ejecutado")}
+    return `<${data.component}${propsString}  onClick={() => console.log("Command executed")}
 >
   ${childrenText}
 </${data.component}>`;
-};
+  };
 
-  /* ─── Renderizar un control según el tipo de prop ─── */
+  /* ─── Render a control based on prop type ─── */
   const renderControl = (prop) => {
     const value = playProps[prop.p];
     const type = prop.t;
 
-    /* Booleano */
+    /* Boolean */
     if (type === "boolean") {
       return (
         <label key={prop.p} className="group flex cursor-pointer select-none items-center gap-3 py-1">
@@ -107,7 +104,7 @@ const generateDynamicCode = () => {
       );
     }
 
-    /* Número */
+    /* Number */
     if (type === "number") {
       return (
         <div key={prop.p}>
@@ -124,7 +121,7 @@ const generateDynamicCode = () => {
       );
     }
 
-    /* Enum (options definidas o tipo con | ) */
+    /* Enum (defined options or | type) */
     const options =
       prop.options ||
       (type && type.includes("|")
@@ -152,42 +149,38 @@ const generateDynamicCode = () => {
       );
     }
 
-    /* String por defecto */
-    /* String por defecto */
-return (
-  <div key={prop.p}>
-    <label className="mb-1.5 flex items-center justify-between font-mono text-[10px] uppercase text-text-subtle">
-      <span>{prop.p}</span>
-      <span className="rounded bg-brand-main/10 px-1.5 py-0.5 text-[8px] font-bold text-brand-main">
-        texto
-      </span>
-    </label>
-    <input
-      type="text"
-      value={value ?? ""}
-      onChange={(e) => updateProp(prop.p, e.target.value)}
-      placeholder={prop.d}
-      className="w-full rounded-xl border border-border-main bg-bg-elevated p-2.5 font-mono text-xs text-text-main outline-none transition-colors placeholder:text-text-subtle focus:border-brand-main/50"
-    />
-  </div>
-);
+    /* Default string */
+    return (
+      <div key={prop.p}>
+        <label className="mb-1.5 flex items-center justify-between font-mono text-[10px] uppercase text-text-subtle">
+          <span>{prop.p}</span>
+          <span className="rounded bg-brand-main/10 px-1.5 py-0.5 text-[8px] font-bold text-brand-main">
+            text
+          </span>
+        </label>
+        <input
+          type="text"
+          value={value ?? ""}
+          onChange={(e) => updateProp(prop.p, e.target.value)}
+          placeholder={prop.d}
+          className="w-full rounded-xl border border-border-main bg-bg-elevated p-2.5 font-mono text-xs text-text-main outline-none transition-colors placeholder:text-text-subtle focus:border-brand-main/50"
+        />
+      </div>
+    );
   };
 
-  /* ─── Props que se pasan al componente real ─── */
+  /* ─── Props passed to the real component ─── */
   const componentProps = useMemo(() => {
     const props = { ...playProps };
 
-    // Convertir icon string a componente real
     if (props.icon !== undefined) {
       props.icon = iconMap[props.icon] || null;
     }
 
-    // Convertir customColor/fontSize vacíos a null
     if (props.customColor === "") props.customColor = null;
     if (props.fontSize === "") props.fontSize = null;
     if (props.gradient === "") props.gradient = null;
 
-    // Mapear children aparte
     return props;
   }, [playProps]);
 
@@ -196,13 +189,13 @@ return (
   return (
     <div className="mx-auto w-full max-w-6xl space-y-16 text-text-main antialiased">
 
-      {/* ─── VOLVER AL ÍNDICE ─── */}
+      {/* ─── BACK TO INDEX ─── */}
       <Link
         to="/library/buttons"
         className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-text-muted transition-colors hover:text-brand-main"
       >
         <FaArrowLeft className="h-3 w-3" />
-        Volver a Buttons
+        Back to Buttons
       </Link>
 
       {/* ─── HEADER ─── */}
@@ -212,7 +205,7 @@ return (
             <Icon className="h-3.5 w-3.5 text-brand-main" />
           </div>
           <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.4em] text-brand-main">
-            Componente Atómico · Buttons
+            Components · Buttons
           </span>
         </div>
         <div className="flex flex-wrap items-center gap-3">
@@ -237,44 +230,44 @@ return (
         </p>
       </header>
 
-      {/* ─── IMPORTACIÓN ─── */}
+      {/* ─── IMPORT ─── */}
       <section className="space-y-4">
         <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-text-main">
-          Importación
+          Import
         </h2>
         <CodeBlock code={data.componentImport} language="jsx" />
       </section>
 
-      {/* ─── PLAYGROUND DINÁMICO ─── */}
+      {/* ─── DYNAMIC PLAYGROUND ─── */}
       {data.hasPlayground && (
         <section className="space-y-6">
           <div className="flex items-center gap-3">
             <FaSlidersH className="h-4 w-4 text-brand-main" />
             <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-text-main">
-              Laboratorio Interactivo
+              Interactive Playground
             </h2>
           </div>
           {data.api.some((p) => p.t === "string") && (
-  <div className="flex items-start gap-3 rounded-2xl border border-brand-main/20 bg-brand-main/5 p-4">
-    <div className="mt-0.5 rounded-lg bg-brand-main/15 p-1.5 text-brand-main">
-      <FaInfoCircle className="h-3.5 w-3.5" />
-    </div>
-    <p className="text-xs leading-relaxed text-text-muted">
-      Las propiedades de tipo <strong className="text-brand-main">texto</strong>{" "}
-      (como <code className="rounded bg-bg-elevated px-1.5 py-0.5 font-mono text-[10px] text-brand-main">text</code>,{" "}
-      <code className="rounded bg-bg-elevated px-1.5 py-0.5 font-mono text-[10px] text-brand-main">label</code>,{" "}
-      <code className="rounded bg-bg-elevated px-1.5 py-0.5 font-mono text-[10px] text-brand-main">copiedLabel</code> o{" "}
-      <code className="rounded bg-bg-elevated px-1.5 py-0.5 font-mono text-[10px] text-brand-main">children</code>)
-      son libres: puedes escribir lo que quieras y el botón lo mostrará o copiará según corresponda.
-    </p>
-  </div>
-)}
+            <div className="flex items-start gap-3 rounded-2xl border border-brand-main/20 bg-brand-main/5 p-4">
+              <div className="mt-0.5 rounded-lg bg-brand-main/15 p-1.5 text-brand-main">
+                <FaInfoCircle className="h-3.5 w-3.5" />
+              </div>
+              <p className="text-xs leading-relaxed text-text-muted">
+                Properties of type <strong className="text-brand-main">text</strong>{" "}
+                (such as <code className="rounded bg-bg-elevated px-1.5 py-0.5 font-mono text-[10px] text-brand-main">text</code>,{" "}
+                <code className="rounded bg-bg-elevated px-1.5 py-0.5 font-mono text-[10px] text-brand-main">label</code>,{" "}
+                <code className="rounded bg-bg-elevated px-1.5 py-0.5 font-mono text-[10px] text-brand-main">copiedLabel</code>, or{" "}
+                <code className="rounded bg-bg-elevated px-1.5 py-0.5 font-mono text-[10px] text-brand-main">children</code>)
+                are free-form: you can type anything and the button will display or copy it accordingly.
+              </p>
+            </div>
+          )}
 
           <div className="grid grid-cols-1 gap-8 xl:grid-cols-3">
             {/* Controls Panel */}
             <div className="h-fit space-y-5 rounded-2xl border border-border-main bg-bg-surface p-6 shadow-xl">
               <h3 className="border-b border-border-main pb-3 text-[10px] font-bold uppercase tracking-widest text-text-muted">
-                Configuración de Propiedades
+                Property Configuration
               </h3>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-1">
@@ -289,7 +282,7 @@ return (
                 <div className="absolute left-4 top-3 flex items-center gap-1">
                   <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand-main" />
                   <span className="font-mono text-[9px] uppercase tracking-widest text-text-subtle">
-                    Entorno de Renderizado
+                    Render Environment
                   </span>
                 </div>
 
@@ -297,7 +290,7 @@ return (
                   <Component
                     {...componentProps}
                     onClick={() =>
-                      addLog(`Instancia Playground ejecutada con variante: [${playProps.variant}]`)
+                      addLog(`Playground instance executed with variant: [${playProps.variant}]`)
                     }
                   >
                     {playProps.children}
@@ -311,27 +304,27 @@ return (
         </section>
       )}
 
-      {/* ─── FLUJOS Y CONSOLA (solo AvButton / hasFlows) ─── */}
+      {/* ─── FLOWS AND CONSOLE (only AvButton / hasFlows) ─── */}
       {data.hasPlayground && data.hasFlows && (
         <section className="grid grid-cols-1 gap-8 xl:grid-cols-3">
           <div className="space-y-4 xl:col-span-2">
             <h2 className="text-xs font-bold uppercase tracking-widest text-text-muted">
-              Casos de Uso Avanzados
+              Advanced Use Cases
             </h2>
             <div className="relative grid min-h-[240px] grid-cols-1 items-center gap-8 rounded-2xl border border-border-main bg-bg-surface p-8 shadow-xl md:grid-cols-3">
 
               {/* Async Workflow */}
               <div className="flex flex-col items-center gap-3 text-center">
                 <span className="font-mono text-[10px] uppercase tracking-wider text-text-subtle">
-                  Operación Asíncrona
+                  Async Operation
                 </span>
                 <AvButton
                   variant="scan"
                   loadingText="DECRYPTING..."
                   onClickAsync={async () => {
-                    addLog("[ASYNC]: Conectando con los nodos periféricos...");
+                    addLog("[ASYNC]: Connecting to peripheral nodes...");
                     await new Promise((r) => setTimeout(r, 2000));
-                    addLog("[ASYNC]: Sincronización exitosa. Flujo completado.");
+                    addLog("[ASYNC]: Synchronization successful. Flow completed.");
                   }}
                 >
                   Trigger Async Load
@@ -343,7 +336,7 @@ return (
               {/* Smart Cart Workflow */}
               <div className="flex flex-col items-center gap-3 text-center">
                 <span className="font-mono text-[10px] uppercase tracking-wider text-text-subtle">
-                  Smart Cart (Inmune)
+                  Smart Cart (Immune)
                 </span>
                 <AvButton
                   variant="glass"
@@ -351,7 +344,7 @@ return (
                   autoCart
                   cartDefaultText="ADD TO CART"
                   cartSuccessText="✔ ADDED"
-                  onClick={() => addLog("[CART]: Objeto indexado al carrito automáticamente.")}
+                  onClick={() => addLog("[CART]: Object automatically indexed to cart.")}
                 />
               </div>
 
@@ -360,18 +353,18 @@ return (
               {/* Manual Flux Workflow */}
               <div className="flex flex-col items-center gap-3 text-center">
                 <span className="font-mono text-[10px] uppercase tracking-wider text-text-subtle">
-                  Ciclo de Estado Manual
+                  Manual State Cycle
                 </span>
                 <AvButton
                   variant="terminal"
                   isCart
                   cartSuccess={cartSuccess}
                   onClick={() => {
-                    addLog("[MANUAL FLUX]: Iniciando ciclo secuencial...");
+                    addLog("[MANUAL FLUX]: Starting sequential cycle...");
                     setCartSuccess(true);
                     setTimeout(() => {
                       setCartSuccess(false);
-                      addLog("[MANUAL FLUX]: Reset de estado completado.");
+                      addLog("[MANUAL FLUX]: State reset completed.");
                     }, 2500);
                   }}
                 />
@@ -381,18 +374,18 @@ return (
 
           <div className="space-y-4">
             <h2 className="text-xs font-bold uppercase tracking-widest text-text-muted">
-              Salida de Sistema
+              System Output
             </h2>
             <TerminalConsole logs={logs} />
           </div>
         </section>
       )}
 
-      {/* ─── CATÁLOGO DE VARIANTES ─── */}
+      {/* ─── VARIANT CATALOG ─── */}
       {data.variants.length > 0 && (
         <section className="space-y-6">
           <h3 className="text-center text-xs font-bold uppercase tracking-[0.2em] text-text-muted">
-            Catálogo General de Manifestaciones Visuales
+            General Catalog of Visual Manifestations
           </h3>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
             {data.variants.map((item) => (
@@ -407,7 +400,7 @@ return (
                     text="npm install @alexander_avexly/ui"
                     label="Test"
                     copiedLabel="✔ Copied"
-                    onClick={() => addLog(`Catálogo: Variante [${item.v}] accionada.`)}
+                    onClick={() => addLog(`Catalog: Variant [${item.v}] triggered.`)}
                   >
                     Test
                   </Component>
@@ -422,23 +415,23 @@ return (
         </section>
       )}
 
-      {/* ─── TABLA API ─── */}
+      {/* ─── API TABLE ─── */}
       {data.api.length > 0 && (
         <section className="space-y-6 border-t border-border-main pt-6">
           <div className="flex items-center gap-2">
             <FaBolt className="h-3.5 w-3.5 text-brand-main" />
             <h3 className="text-xs font-bold uppercase tracking-widest text-text-main">
-              Especificaciones de la API
+              API Specifications
             </h3>
           </div>
           <div className="w-full overflow-x-auto rounded-2xl border border-border-main bg-bg-surface shadow-xl">
             <table className="w-full text-left font-mono text-xs">
               <thead>
                 <tr className="border-b border-border-main bg-bg-elevated text-[10px] uppercase tracking-wider text-text-muted">
-                  <th className="px-6 py-4 font-bold">Propiedad</th>
-                  <th className="px-6 py-4 font-bold">Tipo</th>
-                  <th className="px-6 py-4 font-bold">Por Defecto</th>
-                  <th className="px-6 py-4 font-bold">Descripción</th>
+                  <th className="px-6 py-4 font-bold">Property</th>
+                  <th className="px-6 py-4 font-bold">Type</th>
+                  <th className="px-6 py-4 font-bold">Default</th>
+                  <th className="px-6 py-4 font-bold">Description</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border-main text-text-muted">

@@ -1,19 +1,20 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { useEffect } from 'react';
 import { FaMousePointer, FaArrowRight } from 'react-icons/fa';
 import { buttonsData } from './buttonsData';
 
-import { useLocation } from 'react-router-dom';
-import { useEffect, useState } from 'react';
 const ButtonsDocs = () => {
   const buttons = Object.entries(buttonsData).map(([slug, data]) => ({
     slug,
     ...data,
   }));
 
-    const location = useLocation();
+  const location = useLocation();
+
   useEffect(() => {
-    window.scrollTo({top:0, behavior:"smooth"});
-  },[location.pathname, location.search]);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [location.pathname, location.search]);
+
   return (
     <div className="mx-auto w-full max-w-6xl space-y-16 text-text-main antialiased">
       <header className="space-y-4 border-b border-border-main pb-10">
@@ -22,15 +23,16 @@ const ButtonsDocs = () => {
             <FaMousePointer className="h-3.5 w-3.5 text-brand-main" />
           </div>
           <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.4em] text-brand-main">
-            Categoría · Atomic Components
+            Components · Buttons
           </span>
         </div>
         <h1 className="text-4xl font-black tracking-tight text-text-main md:text-6xl">
           Buttons
         </h1>
         <p className="max-w-2xl text-sm leading-relaxed text-text-muted md:text-base">
-          Componentes de acción con microinteracciones. Elige un botón para ver
-          su documentación, playground interactivo y especificaciones de API.
+          Action components built with purposeful micro-interactions. Select a
+          button to explore its documentation, interactive playground, and API
+          specifications.
         </p>
       </header>
 
@@ -74,7 +76,7 @@ const ButtonsDocs = () => {
               </p>
 
               <div className="mt-6 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-main">
-                Ver documentación
+                View documentation
                 <FaArrowRight className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-1" />
               </div>
             </Link>
