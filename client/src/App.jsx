@@ -1,17 +1,17 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import React, { useState } from "react";
-import Layout from "./layouts/Layout";
-import { ModalProvider } from "./context/ModalContext";
-import NotFound from "./pages/NotFound";
-import Projects from "./pages/Projects";
-import About from "./pages/About";
-import Contact from "./pages/Contact";
-import HowWorking from "./pages/HowWorking";
-import Maintenance from "./pages/Maintenance";
-import SplashScreen from "./components/SplashScreen";
+import Layout from "@/layouts/Layout";
+import { ModalProvider } from "@/context/ModalContext";
+import NotFound from "@/pages/NotFound";
+import Projects from "@/pages/Projects";
+import About from "@/pages/About";
+import Contact from "@/pages/Contact";
+import HowWorking from "@/pages/HowWorking";
+import Maintenance from "@/pages/Maintenance";
+import SplashScreen from "@/components/SplashScreen";
 
 // Library
-import { LibraryLayout } from "./library/layout";
+import { LibraryLayout } from "@/library/layout";
 import {
   LibraryHome,
   DesignTokens,
@@ -20,11 +20,13 @@ import {
   ButtonDocs,
   OverlaysDocs,
   ModalDocs,
+  InputDocs,
+  InputsDocs
 
-} from "./library/pages";
+} from "@/library/pages";
 
 // Principal
-import Home from "./pages/Home";
+import Home from "@/pages/Home";
 
 function App() {
   const [loading, setLoading] = useState(true);
@@ -55,8 +57,11 @@ function App() {
             <Route path="buttons" element={<ButtonsDocs />} />
             <Route path="buttons/:slug" element={<ButtonDocs />} />
 
-            <Route path="/library/modals" element={<OverlaysDocs />} />
-            <Route path="/library/modals/:slug" element={<ModalDocs />} />
+            <Route path="modals" element={<OverlaysDocs />} />
+            <Route path="modals/:slug" element={<ModalDocs />} />
+
+            <Route path="inputs" element={<InputsDocs />} />
+            <Route path="inputs/:slug" element={<InputDocs />} />
 
             <Route path="inputs" element={<Maintenance />} />
             <Route path="forms" element={<Maintenance />} />
