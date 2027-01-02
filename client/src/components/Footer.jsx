@@ -243,7 +243,7 @@ const Footer = () => {
         </div>
       </footer>
 
-      {/* ✅ Modal */}
+  
       <Modal
         isOpen={!!activeLegal}
         onClose={closeModal}
