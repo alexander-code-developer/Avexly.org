@@ -1,18 +1,29 @@
-import { Link } from 'react-router-dom';
-import { FaLayerGroup, FaArrowRight } from 'react-icons/fa6';
-import { modalsData } from './modalsData';
-import { useLocation } from 'react-router-dom';
-import { useEffect, useState } from 'react';
+import { Link, useLocation } from "react-router-dom";
+import { FaLayerGroup, FaArrowRight } from "react-icons/fa6";
+import { modalsData } from "@/library/pages/modals/modalsData";
+import { useEffect } from "react";
+import { useScrollToTop } from "@/hooks/ui/useScrollToTop"
 
 const OverlaysDocs = () => {
+  useScrollToTop();
   const overlays = Object.entries(modalsData).map(([slug, data]) => ({
     slug,
     ...data,
   }));
-    const location = useLocation();
+
+  const location = useLocation();
   useEffect(() => {
-    window.scrollTo({top:0, behavior:"smooth"});
-  },[location.pathname, location.search]);
+    const main = document.getElementById("library-main-scroll");
+
+    if (main) {
+      main.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+    } else {
+      window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    }
+  }, [location.pathname, location.search]);
+
   return (
     <div className="mx-auto w-full max-w-6xl space-y-16 text-text-main antialiased">
       <header className="space-y-4 border-b border-border-main pb-10">
@@ -36,7 +47,7 @@ const OverlaysDocs = () => {
       <section className="grid grid-cols-1 gap-6 sm:grid-cols-2">
         {overlays.map((item) => {
           const Icon = item.icon;
-          const isSoon = item.status === 'Soon';
+          const isSoon = item.status === "Soon";
 
           return (
             <Link
@@ -44,8 +55,8 @@ const OverlaysDocs = () => {
               to={`/library/modals/${item.slug}`}
               className={`group relative flex flex-col justify-between rounded-2xl border border-border-main bg-bg-surface p-6 transition-all duration-300 ${
                 isSoon
-                  ? 'opacity-60 hover:opacity-80'
-                  : 'hover:-translate-y-1 hover:border-brand-main/40 hover:shadow-[0_20px_50px_-25px_rgba(123,45,62,0.3)]'
+                  ? "opacity-60 hover:opacity-80"
+                  : "hover:-translate-y-1 hover:border-brand-main/40 hover:shadow-[0_20px_50px_-25px_rgba(123,45,62,0.3)]"
               }`}
             >
               <div className="flex items-start justify-between">
@@ -60,8 +71,8 @@ const OverlaysDocs = () => {
                 <span
                   className={`rounded-full px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider ${
                     isSoon
-                      ? 'bg-bg-elevated text-text-subtle'
-                      : 'bg-brand-success/15 text-brand-success'
+                      ? "bg-bg-elevated text-text-subtle"
+                      : "bg-brand-success/15 text-brand-success"
                   }`}
                 >
                   {item.status}

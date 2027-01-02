@@ -20,6 +20,8 @@ import {
 import { Link, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
 
+import { useScrollToTop } from "@/hooks/ui/useScrollToTop";
+
 const peerDeps = [
   { name: 'react', range: '^18.0.0 || ^19.0.0', required: true },
   { name: 'react-dom', range: '^18.0.0 || ^19.0.0', required: true },
@@ -35,19 +37,9 @@ const availableComponents = [
 ];
 
 const LibraryHome = () => {
+  useScrollToTop();
   const [activeTab, setActiveTab] = useState('npm');
   const [copiedText, setCopiedText] = useState("");
-
-    const location = useLocation();
-  useEffect(() => {
-    window.scrollTo({top:0, behavior:"smooth"});
-  },[location.pathname, location.search]);
-  const copy = (text) => {
-    navigator.clipboard.writeText(text);
-    setCopiedText(text);
-    setTimeout(() => setCopiedText(""), 2000);
-  };
-
   const getInstallCommand = () => {
     const commands = {
       npm: 'npm install @alexander_avexly/ui framer-motion react-icons',

@@ -2,9 +2,9 @@ import { useState, useMemo, useEffect } from 'react';
 import { useParams, Link, Navigate, useLocation } from 'react-router-dom';
 import { FaArrowLeft, FaBolt, FaCopy, FaCheck } from 'react-icons/fa6';
 import { FaSlidersH } from 'react-icons/fa';
-import Modal from '../../components/overlays/Modal';
-import { modalsData } from './modalsData';
-import CodeBlock from '../../components/data-display/CodeBlock';
+import Modal from '@/library/components/overlays/Modal';
+import { modalsData } from '@/library/pages/modals/modalsData';
+import CodeBlock from '@/library/components/data-display/CodeBlock';
 
 const componentMap = {
   Modal,
@@ -39,8 +39,6 @@ const ModalDocs = () => {
   const updateProp = (key, value) => {
     setPlayProps((prev) => ({ ...prev, [key]: value }));
   };
-
-  /* ─── Dynamic code generator ─── */
   const generateDynamicCode = () => {
     const lines = [];
 
@@ -75,9 +73,7 @@ const ModalDocs = () => {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const Icon = data.icon;
-
-  /* ─── Render control by type ─── */
+  const Icon = data.icon; 
   const renderControl = (prop) => {
     const value = playProps[prop.p];
     const type = prop.t;
@@ -159,8 +155,6 @@ const ModalDocs = () => {
       </div>
     );
   };
-
-  /* ─── Group API props (filtra los no editables) ─── */
   const groupedApi = useMemo(() => {
     const groups = {};
     (data.api || [])
@@ -178,7 +172,7 @@ const ModalDocs = () => {
 
   return (
     <div className="mx-auto w-full max-w-6xl space-y-16 text-text-main antialiased">
-      {/* Back */}
+
       <Link
         to="/library/modals"
         className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-text-muted transition-colors hover:text-brand-main"
@@ -187,7 +181,6 @@ const ModalDocs = () => {
         Back to Overlays
       </Link>
 
-      {/* Header */}
       <header className="space-y-4 border-b border-border-main pb-10">
         <div className="flex items-center gap-2">
           <div className="rounded-xl border border-brand-main/20 bg-brand-main/10 p-2 shadow-[0_10px_30px_-15px_rgba(123,45,62,0.3)]">
@@ -220,16 +213,12 @@ const ModalDocs = () => {
           {data.longDescription}
         </p>
       </header>
-
-      {/* Import */}
       <section className="space-y-4">
         <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-text-main">
           Import
         </h2>
         <CodeBlock code={data.componentImport} language="jsx" />
       </section>
-
-      {/* Playground */}
       {data.hasPlayground && (
         <section className="space-y-6">
           <div className="flex items-center gap-3">
@@ -240,12 +229,10 @@ const ModalDocs = () => {
           </div>
 
           <div className="grid grid-cols-1 gap-8 xl:grid-cols-3">
-            {/* Controls — left, sticky */}
             <div className="h-fit space-y-5 rounded-2xl border border-border-main bg-bg-surface p-6 shadow-xl xl:sticky xl:top-6">
               <h3 className="border-b border-border-main pb-3 text-[10px] font-bold uppercase tracking-widest text-text-muted">
                 Configuration
               </h3>
-
               <div className="space-y-6 xl:max-h-[70vh] xl:overflow-y-auto xl:pr-2">
                 {Object.entries(groupedApi).map(([group, props]) => (
                   <div key={group} className="space-y-4">
@@ -258,9 +245,7 @@ const ModalDocs = () => {
                   </div>
                 ))}
               </div>
-            </div>
-
-            {/* Preview & Code — right */}
+            </div> 
             <div className="flex flex-col gap-6 xl:col-span-2">
               <div className="group relative flex min-h-[320px] w-full flex-col items-center justify-center gap-4 overflow-hidden rounded-2xl border border-border-main bg-bg-surface p-12 shadow-inner">
                 <div className="absolute inset-0 bg-gradient-to-br from-accent-rose/10 via-transparent to-accent-mauve/10" />
@@ -302,9 +287,7 @@ const ModalDocs = () => {
           </div>
         </section>
       )}
-
-      {/* Usage by Stack — solo si el componente tiene usageExamples */}
-      {usageExamples.length > 0 && (
+       {usageExamples.length > 0 && (
         <section className="space-y-6 border-t border-border-main pt-6">
           <div className="flex items-center gap-2">
             <FaSlidersH className="h-3.5 w-3.5 text-brand-main" />
@@ -346,7 +329,6 @@ const ModalDocs = () => {
         </section>
       )}
 
-      {/* API Table — full width below, responsive */}
       {data.api?.length > 0 && (
         <section className="space-y-6 border-t border-border-main pt-6">
           <div className="flex items-center gap-2">
@@ -356,7 +338,6 @@ const ModalDocs = () => {
             </h3>
           </div>
 
-          {/* Desktop table */}
           <div className="hidden w-full overflow-x-auto rounded-2xl border border-border-main bg-bg-surface shadow-xl md:block">
             <table className="w-full text-left font-mono text-xs">
               <thead>
@@ -382,7 +363,6 @@ const ModalDocs = () => {
             </table>
           </div>
 
-          {/* Mobile cards */}
           <div className="space-y-3 md:hidden">
             {data.api.map((row, idx) => (
               <div
@@ -408,7 +388,6 @@ const ModalDocs = () => {
         </section>
       )}
 
-      {/* Live Modal */}
       <Component
         isOpen={isOpen}
         onClose={() => setIsOpen(false)}

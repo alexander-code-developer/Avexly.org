@@ -11,14 +11,14 @@ import {
   FaArrowUpRightFromSquare,
 } from "react-icons/fa6";
 import { SiGmail } from "react-icons/si";
-import avexly from "../data/avexly.json";
-import { Modal } from "../library/components/overlays";
-import LegalNoticeContent from "../legal/LegalNoticeContent";
-import PrivacyContent from "../legal/PrivacyContent";
-import CookiesContent from "../legal/CookiesContent";
-import TermsContent from "../legal/TermsContent";
-import NdaContent from "../legal/NdaContent";
-import ServiceAgreementContent from "../legal/ServiceAgreementContent";
+import avexly from "@/data/avexly.json";
+import { Modal } from "@/library/components/overlays";
+import LegalNoticeContent from "@/legal/LegalNoticeContent";
+import PrivacyContent from "@/legal/PrivacyContent";
+import CookiesContent from "@/legal/CookiesContent";
+import TermsContent from "@/legal/TermsContent";
+import NdaContent from "@/legal/NdaContent";
+import ServiceAgreementContent from "@/legal/ServiceAgreementContent";
 
 const legalLinks = [
   { key: "legal", label: "Legal Notice" },

@@ -16,8 +16,8 @@ import {
   FaClock,
 } from "react-icons/fa";
 import { IoSendSharp } from "react-icons/io5";
-import { useContact } from "../hooks/useContact";
-import data from "../data/contact.json";
+import { useContact } from "@/hooks/useContact";
+import data from "@/data/contact.json";
 
 const Contact = () => {
   const location = useLocation();

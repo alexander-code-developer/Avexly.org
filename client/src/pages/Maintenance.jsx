@@ -6,7 +6,7 @@ import {
   FaGithub, FaLinkedin, FaWhatsapp, FaEnvelope,
   FaClock,
 } from 'react-icons/fa6';
-import data from '../data/avexly.json';
+import data from '@/data/avexly.json';
 
 const MAINTENANCE_CONFIG = {
   estimatedHours: 2,

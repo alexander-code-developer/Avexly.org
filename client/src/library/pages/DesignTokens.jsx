@@ -1,14 +1,11 @@
 import { motion } from 'framer-motion';
 import { LuPalette, LuSun, LuBox, LuCopy, LuCheck, LuFingerprint, LuInfo } from "react-icons/lu";
 import { useEffect, useState } from 'react';
-import tokenData from '../theme/DesignTokensData.json';
-import { useLocation } from 'react-router-dom';
+import tokenData from '@/library/theme/DesignTokensData.json';
+import { useScrollToTop } from "@/hooks/ui/useScrollToTop";
 
 const DesignTokens = () => {
-  const location = useLocation();
-  useEffect(() => {
-    window.scrollTo({top:0, behavior:"smooth"});
-  },[location.pathname, location.search]);
+  useScrollToTop();
   const [copied, setCopied] = useState("");
 
   const copyToClipboard = (text) => {

@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect } from "react";
-import data from "../data/projects.json";
+import data from "@/data/projects.json";
 import ProjectModal from "./components/projects/ProjectModal";
 import ProjectsHeader from "./components/projects/ProjectsHeader";
 import ProjectFilters from "./components/projects/ProjectFilters";

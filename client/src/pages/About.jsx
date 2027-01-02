@@ -39,8 +39,8 @@ import {
   SiPostgresql,
 } from "react-icons/si";
 import { GiPoolTriangle } from "react-icons/gi";
-import GlassCard from "../components/ui/GlassCard";
-import data from "../data/about.json";
+import GlassCard from "@/components/ui/GlassCard";
+import data from "@/data/about.json";
 import { useLocation } from "react-router-dom";
 
 const profileImageMain =

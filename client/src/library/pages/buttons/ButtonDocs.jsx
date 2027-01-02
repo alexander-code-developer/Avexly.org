@@ -3,11 +3,11 @@ import React, { useState, useMemo, useEffect } from "react";
 import { useParams, Link, Navigate, useLocation } from "react-router-dom";
 import { FaBolt, FaSlidersH, FaArrowLeft, FaInfoCircle } from "react-icons/fa";
 import { FiCpu, FiTrash2, FiActivity, FiShoppingBag } from "react-icons/fi";
-import AvButton from "../../components/buttons/AvButton";
-import CopyButton from "../../components/buttons/CopyButton";
-import CodeBlock from "../../components/data-display/CodeBlock";
-import TerminalConsole from "../../components/data-display/TerminalConsole";
-import { buttonsData } from "./buttonsData";
+import AvButton from "@/library/components/buttons/AvButton";
+import CopyButton from "@/library/components/buttons/CopyButton";
+import CodeBlock from "@/library/components/data-display/CodeBlock";
+import TerminalConsole from "@/library/components/data-display/TerminalConsole";
+import { buttonsData } from "@/library/pages/buttons/buttonsData";
 
 const iconMap = { None: null, FiCpu, FiShoppingBag, FiTrash2, FiActivity };
 

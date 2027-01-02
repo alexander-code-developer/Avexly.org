@@ -12,10 +12,10 @@ import {
   FaGlobe,
   FaServer,
 } from "react-icons/fa";
-import data from "../data/howWorking.json";
-import GlassCard from "../components/ui/GlassCard";
-import GlassCardInteractive from "../components/ui/GlassCardInteractive";
-import StepPreviewVisual from "../components/ui/StepPreviewVisual";
+import data from "@/data/howWorking.json";
+import GlassCard from "@/components/ui/GlassCard";
+import GlassCardInteractive from "@/components/ui/GlassCardInteractive";
+import StepPreviewVisual from "@/components/ui/StepPreviewVisual";
 
 const HowWorking = () => {
   const { header, intro, workflow, requirements, cta } = data;

@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { SiGmail } from 'react-icons/si';
 import { FaGithub, FaLinkedin, FaWhatsapp, FaShareAlt, FaYoutube } from 'react-icons/fa';
 import { IoClose } from 'react-icons/io5';
-import avexly from '../data/avexly.json';
-import { useModal } from '../context/ModalContext';
+import avexly from '@/data/avexly.json';
+import { useModal } from '@/context/ModalContext';
 
 const socialLinks = [
   { href: avexly.socials.github, icon: FaGithub, color: 'text-text-main', glow: 'shadow-[0_0_20px_rgba(0,0,0,0.08)]', label: 'GitHub' },

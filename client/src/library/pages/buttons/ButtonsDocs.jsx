@@ -1,7 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
 import { FaMousePointer, FaArrowRight } from 'react-icons/fa';
-import { buttonsData } from './buttonsData';
+import { buttonsData } from '@/library/pages/buttons/buttonsData';
 
 const ButtonsDocs = () => {
   const buttons = Object.entries(buttonsData).map(([slug, data]) => ({

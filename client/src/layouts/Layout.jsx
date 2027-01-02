@@ -1,7 +1,7 @@
 import { Outlet, useLocation } from 'react-router-dom';
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
-import SocialSidebar from '../components/SocialSidebar';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
+import SocialSidebar from '@/components/SocialSidebar';
 
 const Layout = () => {
   const location = useLocation();
