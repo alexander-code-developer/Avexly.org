@@ -5,7 +5,7 @@ export const inputsData = {
   input: {
     name: 'Input',
     component: 'Input',
-    version: 'v1.0.0',
+    version: 'v1.0.1',
     status: 'Stable',
     icon: FaKeyboard,
     description:

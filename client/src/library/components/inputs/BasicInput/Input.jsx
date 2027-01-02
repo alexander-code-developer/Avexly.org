@@ -85,6 +85,9 @@ const Input = forwardRef(
     };
     const sizeStyle = sizeMap[size] || sizeMap.md;
 
+    // Separar vertical / horizontal del padding base
+    const [paddingY, paddingX] = sizeStyle.padding.split(" ");
+
     // Variantes visuales
     const variantStyle = (() => {
       switch (variant) {
@@ -187,13 +190,19 @@ const Input = forwardRef(
               ...variantStyle,
               borderColor: computedBorderColor,
               borderRadius: "var(--av-input-radius, 0.875rem)",
-              padding: `var(--av-input-padding, ${sizeStyle.padding})`,
+              // ✅ Longhands explícitos: fallback de un solo valor, nunca undefined
+              paddingTop: `var(--av-input-padding-top, ${paddingY})`,
+              paddingBottom: `var(--av-input-padding-bottom, ${paddingY})`,
+              paddingLeft: leftIcon
+                ? "2.75rem"
+                : `var(--av-input-padding-left, ${paddingX})`,
+              paddingRight: rightIcon
+                ? "2.75rem"
+                : `var(--av-input-padding-right, ${paddingX})`,
               fontSize: `var(--av-input-font-size, ${sizeStyle.fontSize})`,
               lineHeight: 1.4,
               color: "var(--av-input-text, #1a1a1a)",
               boxShadow: computedRing,
-              paddingLeft: leftIcon ? "2.75rem" : undefined,
-              paddingRight: rightIcon ? "2.75rem" : undefined,
               ...inputStyle,
             }}
             {...rest}
